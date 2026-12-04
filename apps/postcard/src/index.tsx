@@ -1,5 +1,5 @@
 import { Download } from "lucide-react";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import "./index.css";
 import { createRoot } from "react-dom/client";
@@ -24,9 +24,12 @@ function App() {
   };
 
   return (
-    <div className="h-screen w-screen bg-[#1c1c1c] text-white flex overflow-hidden">
-      <div className="flex-1 flex flex-col relative">
-        <header className="absolute top-0 left-0 right-0 p-6 flex justify-between items-start pointer-events-none z-10">
+    <div className="h-screen w-screen bg-[#1c1c1c] text-white flex overflow-hidden print:block print:h-auto print:w-auto print:bg-transparent">
+      {/* The printed page is the card, so the PDF has no margins to trim. */}
+      <style>{`@page { size: ${config.dimensions.width}px ${config.dimensions.height}px; margin: 0 }`}</style>
+
+      <div className="flex-1 flex flex-col relative print:block">
+        <header className="absolute top-0 left-0 right-0 p-6 flex justify-between items-start pointer-events-none z-10 print:hidden">
           <div className="pointer-events-auto flex items-center gap-2">
             <span className="text-xs font-bold tracking-widest text-neutral-500 uppercase">
               Postcard.Builder by @totallynotdavid
@@ -46,10 +49,10 @@ function App() {
           </div>
         </header>
 
-        <main className="flex-1 flex items-center justify-center overflow-hidden relative">
+        <main className="flex-1 flex items-center justify-center overflow-hidden relative print:block">
           <div
-            style={{ transform: `scale(${zoom * BASE_SCALE})` }}
-            className="transition-transform duration-200 ease-out origin-center"
+            style={{ "--zoom": zoom * BASE_SCALE } as CSSProperties}
+            className="scale-(--zoom) transition-[scale] duration-200 ease-out origin-center print:scale-none print:transition-none"
           >
             <PostcardCanvas
               config={config}
@@ -58,10 +61,10 @@ function App() {
             />
           </div>
 
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 print:hidden">
             <ViewToolbar
               zoom={zoom}
-              onZoomIn={() => setZoom((z) => Math.min(z + 0.25, 2.0))}
+              onZoomIn={() => setZoom((z) => Math.min(z + 0.25, 1.5))}
               onZoomOut={() => setZoom((z) => Math.max(z - 0.25, 0.5))}
               showTexture={showTexture}
               onToggleTexture={() => setShowTexture(!showTexture)}
@@ -70,7 +73,7 @@ function App() {
         </main>
       </div>
 
-      <aside className="w-80 bg-neutral-900 border-l border-neutral-800 h-screen flex flex-col z-20 shadow-2xl">
+      <aside className="w-80 bg-neutral-900 border-l border-neutral-800 h-screen flex flex-col z-20 shadow-2xl print:hidden">
         <div className="p-6 overflow-y-auto custom-scrollbar">
           <ConfigPanel
             config={config}

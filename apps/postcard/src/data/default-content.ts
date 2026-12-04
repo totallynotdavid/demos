@@ -5,6 +5,7 @@ import { LAYOUT_PRESETS } from "./layout-presets";
 export const DEFAULT_CONTENT: PostcardContent = {
   title: "Serenity",
   subtitle: "SPA & WELLNESS",
+  established: "Est. 2024",
   services: [
     "Swedish massage",
     "Deep Tissue Therapy",

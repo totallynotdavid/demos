@@ -20,7 +20,7 @@ select = ["E4", "E7", "E9", "F", "B", "I", "UP", "SIM", "RUF"]
 [dependency-groups]
 dev = [
     "pytest",
-    "ruff>=0.17.1",
+    "ruff>=0.17.6",
 ]
 
 [build-system]

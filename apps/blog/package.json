@@ -12,13 +12,13 @@
   "devDependencies": {
     "@fontsource/kosugi": "^5.3.0",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.2.0",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@sveltejs/kit": "^3.5.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@typescript/native": "npm:typescript@7",
-    "mdsvex": "^0.12.8",
-    "svelte": "^5.57.3",
-    "svelte-check": "^4.7.8",
+    "mdsvex": "^1.2.0",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "typescript": "~6",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   }
 }

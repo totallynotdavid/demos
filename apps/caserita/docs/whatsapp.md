@@ -2,8 +2,8 @@
 
 A spare phone number linked to Caserita. A person messages that number from
 their own WhatsApp, by text or voice note, and gets the reply in the same chat.
-The code is in [`whatsapp.ts`](../server/src/whatsapp.ts), started by
-[`server.ts`](../server/src/server.ts).
+The code is in [`whatsapp.ts`](../src/whatsapp.ts), started by
+[`server.ts`](../src/server.ts).
 
 Baileys is an unofficial WhatsApp client. WhatsApp can ban a number that uses
 it. Link a spare number, never the shop's own.
@@ -13,8 +13,8 @@ it. Link a spare number, never the shop's own.
 - One-to-one chats only. Groups, status, broadcast lists, channels and messages
   sent by the linked number itself are ignored.
 - A text message goes to `handle` as text. A voice note is downloaded and goes
-  to `handle` as audio, and [`transcribe.ts`](../server/src/transcribe.ts) turns
-  it into text. Any other kind of message is ignored.
+  to `handle` as audio, and [`transcribe.ts`](../src/transcribe.ts) turns it
+  into text. Any other kind of message is ignored.
 - The WhatsApp message id is the message id, so a redelivered message adds no
   row and gets the first reply again.
 - While it works the chat shows "escribiendo…". The reply is a plain message
@@ -48,7 +48,7 @@ restricted.
 1. Start the server with `WHATSAPP=on`:
 
    ```sh
-   WHATSAPP=on node server/src/server.ts
+   WHATSAPP=on node src/server.ts
    ```
 
 2. With no saved session, the log prints a line `whatsapp qr: <text>` and the
@@ -68,7 +68,7 @@ session, and start again to get a new QR:
 
 ```sh
 rm -r data/whatsapp
-WHATSAPP=on node server/src/server.ts
+WHATSAPP=on node src/server.ts
 ```
 
 The channel also stops when another client takes the session (close code 440,

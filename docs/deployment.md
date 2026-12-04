@@ -75,10 +75,9 @@ project. See its [deployment guide](../apps/dokploy-status/docs/deployment.md).
 `astra` is not a Vercel project. Its published demo is a Cloudflare Worker that
 serves only static assets. See its [site guide](../apps/astra/docs/site.md).
 
-## caserita
+## Not deployed
 
-`caserita` is not a Vercel project. Its Node server and Cloudflare Worker use
-Docker Compose and Wrangler from `apps/caserita`. See its
-[deployment guide](../apps/caserita/docs/deploy.md).
+`caserita` is a server that runs on one machine and listens there only. See its
+[readme](../apps/caserita/readme.md).
 
 `cronbach-lab` produces local analysis outputs and has no deployment target.

@@ -94,22 +94,6 @@ export class Store {
     this.#db = new DatabaseSync(ruta);
     this.#db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
     this.#db.exec(ESQUEMA);
-    this.#agregarCreadoEn();
-  }
-
-  /**
-   * A file made before rows had a time lacks the column. SQLite cannot add a
-   * column whose default is a function call, so its old rows get the time of
-   * this upgrade and every insert writes the time itself.
-   */
-  #agregarCreadoEn(): void {
-    const columnas = this.#db
-      .prepare("SELECT name FROM pragma_table_info('transacciones')")
-      .all() as { name: string }[];
-    if (columnas.some((c) => c.name === "creado_en")) return;
-    this.#db.exec(
-      "ALTER TABLE transacciones ADD COLUMN creado_en TEXT NOT NULL DEFAULT ''; UPDATE transacciones SET creado_en = datetime('now');",
-    );
   }
 
   close(): void {

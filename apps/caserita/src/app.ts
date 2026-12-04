@@ -1,13 +1,16 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { join } from "node:path";
 
+import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
+import { z } from "zod";
 
 import { aFila, creditosAbiertos, estimarCuota } from "./book.ts";
 import { escribirFilas, leerMensajes } from "./csv.ts";
 import type { Manejador } from "./handle.ts";
 import { aCentavos, formatoMonto } from "./money.ts";
-import { NO_PUDE, textoCuota } from "./reply.ts";
+import { NO_PUDE, textoCuota, textoResumen } from "./reply.ts";
 import type { Store } from "./store.ts";
 import { AUDIO_MAXIMO, extensionDe, tipoBase } from "./transcribe.ts";
 
@@ -40,30 +43,40 @@ function idDeParametro(valor: string): number | null {
   return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-function cantidadDeCuerpo(valor: unknown): number | undefined | null {
-  if (valor === undefined) return undefined;
-  if (
-    typeof valor !== "number" ||
-    !Number.isFinite(valor) ||
-    valor <= 0 ||
-    valor > 1_000_000
-  )
-    return null;
-  return valor;
-}
+const MensajeDeTexto = z.object({
+  texto: z.string().refine((texto) => texto.trim() !== ""),
+  // An unusable id is ignored, not rejected: the message is still booked.
+  id: z.string().min(1).optional().catch(undefined),
+});
 
-function montoDeCuerpo(valor: unknown): number | undefined | null {
-  if (valor === undefined) return undefined;
-  if (
-    typeof valor !== "string" ||
-    !/^\d+(?:\.\d{1,2})?$/.test(valor) ||
-    Number(valor) <= 0 ||
-    Number(valor) > 1_000_000 ||
-    !Number.isFinite(Number(valor))
+const MAXIMO = 1_000_000;
+const SIN_CAMBIOS = "Indique la cantidad o el monto";
+const CANTIDAD_INVALIDA = "La cantidad debe ser un número mayor que cero";
+const MONTO_INVALIDO = "El monto debe ser soles positivos, por ejemplo 12.50";
+
+const numeroEnRango = (error: string) =>
+  z.number(error).positive(error).max(MAXIMO, error);
+
+const Correccion = z
+  .object(
+    {
+      cantidad: numeroEnRango(CANTIDAD_INVALIDA).optional(),
+      monto: z
+        .string(MONTO_INVALIDO)
+        .regex(/^\d+(?:\.\d{1,2})?$/, MONTO_INVALIDO)
+        .transform(Number)
+        .pipe(numeroEnRango(MONTO_INVALIDO))
+        .transform(aCentavos)
+        .optional(),
+    },
+    SIN_CAMBIOS,
   )
-    return null;
-  return aCentavos(Number(valor));
-}
+  .refine(
+    (c) => c.cantidad !== undefined || c.monto !== undefined,
+    SIN_CAMBIOS,
+  );
+
+const PAGINA = join(import.meta.dirname, "..", "public");
 
 export function crearApp(deps: AppDeps): Hono {
   const app = new Hono();
@@ -106,16 +119,11 @@ export function crearApp(deps: AppDeps): Hono {
         await deps.manejador.handle({ id, audio: { bytes, mime: audio.type } }),
       );
     }
-    const cuerpo = (await c.req.json().catch(() => null)) as {
-      texto?: unknown;
-      id?: unknown;
-    } | null;
-    if (typeof cuerpo?.texto !== "string" || cuerpo.texto.trim() === "") {
-      return c.json({ error: "Falta 'texto'" }, 400);
-    }
-    const id =
-      typeof cuerpo.id === "string" && cuerpo.id !== "" ? cuerpo.id : undefined;
-    return c.json(await deps.manejador.handle({ id, texto: cuerpo.texto }));
+    const cuerpo = MensajeDeTexto.safeParse(
+      await c.req.json().catch(() => null),
+    );
+    if (!cuerpo.success) return c.json({ error: "Falta 'texto'" }, 400);
+    return c.json(await deps.manejador.handle(cuerpo.data));
   });
 
   app.post("/api/semana", async (c) => {
@@ -142,27 +150,11 @@ export function crearApp(deps: AppDeps): Hono {
   app.patch("/api/movimientos/:id", async (c) => {
     const id = idDeParametro(c.req.param("id"));
     if (id === null) return c.json({ error: "El id no es válido" }, 400);
-    const cuerpo = (await c.req.json().catch(() => null)) as {
-      cantidad?: unknown;
-      monto?: unknown;
-    } | null;
-    if (
-      !cuerpo ||
-      (cuerpo.cantidad === undefined && cuerpo.monto === undefined)
-    )
-      return c.json({ error: "Indique la cantidad o el monto" }, 400);
-    const cantidad = cantidadDeCuerpo(cuerpo.cantidad);
-    const centavos = montoDeCuerpo(cuerpo.monto);
-    if (cantidad === null)
-      return c.json(
-        { error: "La cantidad debe ser un número mayor que cero" },
-        400,
-      );
-    if (centavos === null)
-      return c.json(
-        { error: "El monto debe ser soles positivos, por ejemplo 12.50" },
-        400,
-      );
+    const cuerpo = Correccion.safeParse(await c.req.json().catch(() => null));
+    if (!cuerpo.success) {
+      return c.json({ error: cuerpo.error.issues[0]?.message }, 400);
+    }
+    const { cantidad, monto: centavos } = cuerpo.data;
     const existe = deps.store.transaccion(() =>
       deps.store.actualizarMovimiento(id, { cantidad, centavos }),
     );
@@ -196,14 +188,14 @@ export function crearApp(deps: AppDeps): Hono {
   app.get("/api/resumen", (c) => {
     const txs = deps.store.transacciones();
     const e = estimarCuota(txs);
+    const fiados = creditosAbiertos(txs).reduce((s, x) => s + x.restante, 0);
     return c.json({
+      texto: textoResumen(e, e.pendientes, fiados),
       ventas: formatoMonto(e.ventas),
       cobros_fiado: formatoMonto(e.cobros),
       gastos: formatoMonto(e.gastos),
       flujo_semanal: formatoMonto(e.flujo),
-      fiado_abierto: formatoMonto(
-        creditosAbiertos(txs).reduce((s, x) => s + x.restante, 0),
-      ),
+      fiado_abierto: formatoMonto(fiados),
       pendientes: e.pendientes.map(aFila),
       estimacion: {
         flujo_mensual: formatoMonto(e.mensual),
@@ -212,6 +204,8 @@ export function crearApp(deps: AppDeps): Hono {
       },
     });
   });
+
+  app.use("*", serveStatic({ root: PAGINA }));
 
   return app;
 }

@@ -19,9 +19,13 @@ const manejador = crearManejador(
 );
 const app = crearApp({ manejador, store, adminToken: config.adminToken, log });
 
-serve({ fetch: app.fetch, port: config.port }, (info) => {
-  log.info({ port: info.port, db: config.dbPath }, "caserita escuchando");
-});
+// Loopback only: the page reads, edits and clears the account with no login.
+serve(
+  { fetch: app.fetch, hostname: "127.0.0.1", port: config.port },
+  (info) => {
+    log.info({ port: info.port, db: config.dbPath }, "caserita escuchando");
+  },
+);
 
 if (config.whatsapp) {
   await iniciarWhatsapp({

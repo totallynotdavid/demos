@@ -154,21 +154,6 @@ function sumarSoles(...montos) {
   return `${signo}${Math.floor(valor / 100)}.${String(valor % 100).padStart(2, "0")}`;
 }
 
-function textoResumen(r) {
-  const lineas = [
-    `Esta semana: ventas ${soles(r.ventas)}, cobros de fiado ${soles(r.cobros_fiado)} y gastos ${soles(r.gastos)}. Su flujo de caja es ${soles(r.flujo_semanal)}.`,
-  ];
-  if (Number(r.fiado_abierto) > 0) {
-    lineas.push(`Le deben ${soles(r.fiado_abierto)} en fiados.`);
-  }
-  if (r.pendientes.length > 0) {
-    lineas.push(
-      `Faltan montos en ${r.pendientes.length} anotaciones, y no las conté.`,
-    );
-  }
-  return lineas.join("\n");
-}
-
 async function pedir(url, opciones) {
   let respuesta;
   try {
@@ -236,7 +221,7 @@ async function enviarAudio(blob) {
 async function pedirResumen() {
   agregar("yo", "Resumen de la semana");
   await conEspera(async () => {
-    agregar("ella", textoResumen(await pedir("/api/resumen")));
+    agregar("ella", (await pedir("/api/resumen")).texto);
   });
 }
 

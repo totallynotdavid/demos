@@ -72,6 +72,6 @@ if (perfecto) {
     join(FIXTURES, "extracciones.json"),
     `${JSON.stringify(grabadas, null, 2)}\n`,
   );
-  console.log("Extracciones guardadas en server/fixtures/extracciones.json");
+  console.log("Extracciones guardadas en fixtures/extracciones.json");
 }
 process.exit(perfecto ? 0 : 1);

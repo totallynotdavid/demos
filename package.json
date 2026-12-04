@@ -4,9 +4,7 @@
   "workspaces": [
     "apps/*",
     "apps/astra/tools/contract",
-    "apps/astra/web",
-    "apps/caserita/server",
-    "apps/caserita/web"
+    "apps/astra/web"
   ],
   "scripts": {
     "lint": "oxlint --deny-warnings --report-unused-disable-directives . && oxfmt --check .",

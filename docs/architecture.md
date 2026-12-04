@@ -1,16 +1,14 @@
 # Architecture
 
 The repository is a Bun workspace. It includes `apps/*` plus the nested astra
-and caserita packages listed in `package.json`. Each folder in `apps/` is an
-independent demo. The apps share tooling and nothing else: no app imports from
-another, and there is no shared package.
+packages listed in `package.json`. Each folder in `apps/` is an independent
+demo. The apps share tooling and nothing else: no app imports from another, and
+there is no shared package.
 
 ```text
 apps/<name>/          one demo: its own package.json, scripts and readme
 apps/astra/web        astra's React package
 apps/astra/tools/     astra's contract type generator
-apps/caserita/server  caserita's Bun server package
-apps/caserita/web     caserita's Cloudflare Worker package
 package.json          the Bun workspace and the repository's scripts
 .oxlintrc.json        lint rules for every app
 .oxfmtrc.json         format settings for every app
@@ -32,7 +30,7 @@ takes the package name.
 | astra          | `astra`           | Python, uv, React, ESP32    | `server/src`, `web/src`, `firmware`          |
 | blog           | `another-blog`    | SvelteKit, Svelte 5, mdsvex | `src/routes`                                 |
 | calendario     | `calendario`      | Vite, TypeScript            | `src/main.ts` (page), `src/core` (generator) |
-| caserita       | `caserita`        | Bun workspace, Hono, Worker | `server/src`, `web/src`                      |
+| caserita       | `caserita`        | Node, Hono, SQLite          | `src/server.ts`, `public/`, `bin/`           |
 | cronbach-lab   | —                 | Python, uv, pytest, R       | `src/cronbach_lab`, `r/crosscheck.R`         |
 | dev3pack2      | `dev3pack2`       | Vite, React, Tailwind       | `src/main.tsx`                               |
 | dokploy-status | `dokploy-status`  | Bun, no dependencies        | `src/index.ts`                               |

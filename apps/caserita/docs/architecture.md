@@ -1,8 +1,8 @@
 # Architecture
 
 One Node 26 process runs TypeScript directly (type stripping, no build step).
-`server/` holds the logic. `web/` is a Cloudflare Worker that serves the chat
-page and forwards `/api/*` to the server. See [the web channel](web.md).
+`src/` holds the logic. The same process serves the chat page in `public/`. See
+[the web channel](web.md).
 
 The model reads. The code decides. The language model turns a message into
 items; every amount, name rule and credit balance comes from the code.
@@ -19,7 +19,7 @@ flowchart LR
   H --> R[reply.ts]
 ```
 
-## Modules in `server/src`
+## Modules in `src`
 
 | File            | Owns                                                                                                                                             |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -30,14 +30,13 @@ flowchart LR
 | `book.ts`       | The rules as pure functions: amounts in cents, the credit ledger, cash flow, the payment estimate. See [rules](rules.md).                        |
 | `store.ts`      | SQLite (`node:sqlite`): rows, ids of processed messages, and the pending question.                                                               |
 | `reply.ts`      | Every sentence sent to Doña Rosa, in plain Spanish.                                                                                              |
-| `app.ts`        | The Hono routes. See [the API](api.md).                                                                                                          |
+| `app.ts`        | The Hono routes and the chat page. See [the API](api.md).                                                                                        |
 | `whatsapp.ts`   | The WhatsApp channel: a linked number's one-to-one chats in, `handle` replies out. See [WhatsApp](whatsapp.md).                                  |
-| `server.ts`     | Wires the real model, Whisper and SQLite to the app and listens on `PORT`. Starts the WhatsApp channel when `WHATSAPP=on`.                       |
+| `server.ts`     | Wires the real model, Whisper and SQLite to the app and listens on `127.0.0.1:PORT`. Starts the WhatsApp channel when `WHATSAPP=on`.             |
 | `csv.ts`        | The input and output CSV formats.                                                                                                                |
 | `score.ts`      | Compares rows with an answer key for the eval.                                                                                                   |
 
-`server/bin/batch.ts` and `server/bin/eval.ts` call the same `handle.ts` as the
-server.
+`bin/batch.ts` and `bin/eval.ts` call the same `handle.ts` as the server.
 
 ## One message
 
@@ -68,8 +67,7 @@ answers.
 
 ## Tests
 
-`server/test` drives `handle`, the HTTP app and the WhatsApp message handler
-(with recorded Baileys messages) with a stand-in extractor and temporary SQLite
-files. `web/test` drives the Worker's fetch handler with fake bindings.
+`test/` drives `handle`, the HTTP app and the WhatsApp message handler (with
+recorded Baileys messages) with a stand-in extractor and temporary SQLite files.
 `ejemplos.test.ts` replays the extractions that `bun run eval` recorded from the
 real model for the 30 examples and requires the exact answer key.

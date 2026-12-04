@@ -33,7 +33,6 @@ updates:
 
   - package-ecosystem: docker
     directories:
-      - /apps/caserita
       - /apps/dokploy-status
     schedule:
       interval: weekly

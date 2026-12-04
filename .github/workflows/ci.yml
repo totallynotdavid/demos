@@ -48,30 +48,20 @@ jobs:
 
       - run: mise run check
 
-  images:
+  image:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - app: caserita
-            port: 8787
-            path: /api/resumen
-          - app: dokploy-status
-            port: 3000
-            path: /api/stats
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - run: docker build -f apps/${{ matrix.app }}/Dockerfile -t app .
+      - run: docker build -f apps/dokploy-status/Dockerfile -t app .
 
       # A missing runtime dependency shows only when the server starts.
       - run: |
-          docker run -d --name app -e GROQ_API_KEY=ci -p 127.0.0.1:8080:${{ matrix.port }} app
+          docker run -d --name app -p 127.0.0.1:8080:3000 app
           curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-all-errors \
-            http://127.0.0.1:8080${{ matrix.path }} > /dev/null || { docker logs app; exit 1; }
+            http://127.0.0.1:8080/api/stats > /dev/null || { docker logs app; exit 1; }
 
   cronbach-lab:
     runs-on: ubuntu-latest

@@ -10,7 +10,7 @@ trail is a labelled example.
 
 ## Build
 
-From the repository root:
+From `apps/astra`:
 
 ```sh
 mise run site
@@ -26,6 +26,17 @@ The task has two steps:
 Upload `web/dist-site/` to any static host. Neither `web/dist-site/` nor the
 files the export writes (`web/public/sessions/` and `web/public/crew/`) are
 tracked: the task rebuilds them.
+
+## Deploy
+
+The published demo is the Cloudflare Worker `astra`, which only serves static
+files. [`wrangler.jsonc`](../wrangler.jsonc) describes it. After a build, run
+this from `apps/astra` with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+set:
+
+```sh
+bunx wrangler@4 deploy
+```
 
 ## What the export writes
 
@@ -124,7 +135,7 @@ every value on the site is simulated, so no single value carries a source label.
 The screens are the ones the [web app](web.md) describes. The static source
 refuses a review or a finding change.
 
-## Add a session recorded at the event
+## Add a recorded session
 
 A recorded session is the serial output of the board, one JSON line per second,
 as described in [the contract](contract.md).

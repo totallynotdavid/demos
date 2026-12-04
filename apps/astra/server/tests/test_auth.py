@@ -15,12 +15,12 @@ from starlette.websockets import WebSocketDisconnect
 
 from astra.app import create_app
 from astra.auth import COOKIE_NAME, SESSION_TTL
-from astra.contract import ModelRun, UserRole
 from astra.ingest import Pipeline
 from astra.passwords import hash_password, verify_password
 from astra.simulator import crew_lines
 from astra.store import Store
 from astra.users import main as users_main
+from astra_contract import ModelRun, UserRole
 
 LAB_TOKEN = "lab-token-for-tests"
 ROLES = ("admin", "doctor", "astronaut", "jury")

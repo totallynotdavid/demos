@@ -1,9 +1,9 @@
 from collections.abc import Callable
 
 import pytest
+from astra_contract import FindingLabel
 
 from astra_vision.analysis import analyze
-from astra_vision.server_contract import FindingLabel
 from astra_vision.simulator import simulate
 from astra_vision.track import Landmark, PoseFrame, PoseTrack, TrackedPerson
 
@@ -12,9 +12,9 @@ from astra_vision.track import Landmark, PoseFrame, PoseTrack, TrackedPerson
     ("scenario", "expected"),
     (
         ("normal-shift", set()),
-        ("fall", {FindingLabel.possible_fall}),
-        ("isolation", {FindingLabel.isolation}),
-        ("inactive", {FindingLabel.prolonged_inactivity}),
+        ("fall", {FindingLabel.POSSIBLE_FALL}),
+        ("isolation", {FindingLabel.ISOLATION}),
+        ("inactive", {FindingLabel.PROLONGED_INACTIVITY}),
     ),
     ids=("normal-shift has no findings", "fall", "isolation", "inactive"),
 )
@@ -28,7 +28,7 @@ def test_track_mapping_is_carried_to_person_findings() -> None:
     findings = analyze(simulate("fall", seed=3), {0: "AZ-1"})
 
     possible_fall = next(
-        finding for finding in findings if finding.label is FindingLabel.possible_fall
+        finding for finding in findings if finding.label is FindingLabel.POSSIBLE_FALL
     )
 
     assert possible_fall.crew_member_id == "AZ-1"
@@ -39,7 +39,7 @@ def test_unmapped_person_is_named_without_an_internal_id() -> None:
     findings = analyze(simulate("fall", seed=3))
 
     possible_fall = next(
-        finding for finding in findings if finding.label is FindingLabel.possible_fall
+        finding for finding in findings if finding.label is FindingLabel.POSSIBLE_FALL
     )
 
     assert possible_fall.crew_member_id is None
@@ -76,7 +76,7 @@ def test_fall_survives_a_single_missing_frame() -> None:
 
     findings = analyze(track)
 
-    assert FindingLabel.possible_fall in {finding.label for finding in findings}
+    assert FindingLabel.POSSIBLE_FALL in {finding.label for finding in findings}
 
 
 def test_inactivity_survives_a_single_missing_frame() -> None:
@@ -84,7 +84,7 @@ def test_inactivity_survives_a_single_missing_frame() -> None:
 
     findings = analyze(track)
 
-    assert FindingLabel.prolonged_inactivity in {finding.label for finding in findings}
+    assert FindingLabel.PROLONGED_INACTIVITY in {finding.label for finding in findings}
 
 
 def test_interaction_requires_a_pair_to_stay_close() -> None:
@@ -94,7 +94,7 @@ def test_interaction_requires_a_pair_to_stay_close() -> None:
 
     findings = analyze(track)
 
-    assert [finding.label for finding in findings] == [FindingLabel.interaction]
+    assert [finding.label for finding in findings] == [FindingLabel.INTERACTION]
     assert findings[0].start_s == 0
     assert findings[0].end_s == 3
     assert findings[0].crew_member_id is None
@@ -107,7 +107,7 @@ def test_isolation_uses_distance_in_both_axes() -> None:
 
     findings = analyze(track)
 
-    assert FindingLabel.isolation in {finding.label for finding in findings}
+    assert FindingLabel.ISOLATION in {finding.label for finding in findings}
 
 
 def test_abrupt_movement_compares_with_the_persons_baseline() -> None:
@@ -124,7 +124,7 @@ def test_abrupt_movement_compares_with_the_persons_baseline() -> None:
 
     findings = analyze(track)
 
-    assert [finding.label for finding in findings] == [FindingLabel.abrupt_movement]
+    assert [finding.label for finding in findings] == [FindingLabel.ABRUPT_MOVEMENT]
     assert findings[0].start_s == 2
     assert findings[0].end_s == 2.1
 

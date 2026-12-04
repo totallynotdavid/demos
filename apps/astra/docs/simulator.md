@@ -28,8 +28,9 @@ uv run python -m astra.simulator --scenario fall --seed 1
 
 One line comes every second, paced by `uptime_ms`. The run ends with the
 scenario. Every line is built from the `DeviceSample` model in
-[`contract.py`](../server/src/astra/contract.py) and formatted as the firmware
-formats it. [`simulator.py`](../server/src/astra/simulator.py) holds the code.
+[`astra_contract`](../contract/src/astra_contract/__init__.py) and formatted as
+the firmware formats it. [`simulator.py`](../server/src/astra/simulator.py)
+holds the code.
 
 ## Options
 

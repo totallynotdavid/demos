@@ -11,7 +11,8 @@ from fastapi.testclient import TestClient
 from pydantic import TypeAdapter
 
 from astra.app import create_app
-from astra.contract import (
+from astra.ingest import Pipeline
+from astra_contract import (
     DeviceStatus,
     Event,
     Insight,
@@ -19,7 +20,6 @@ from astra.contract import (
     Session,
     Source,
 )
-from astra.ingest import Pipeline
 
 READINGS = TypeAdapter(list[Reading])
 SESSIONS = TypeAdapter(list[Session])

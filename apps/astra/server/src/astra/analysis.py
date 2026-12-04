@@ -10,8 +10,8 @@ from collections.abc import Callable
 from contextlib import suppress
 from typing import Protocol
 
-from astra.contract import Insight, Method, Reading
 from astra.rules import Rules
+from astra_contract import Insight, Method, Reading
 
 ML_TIMEOUT_S = 0.2
 

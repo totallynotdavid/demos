@@ -17,8 +17,8 @@ from starlette.testclient import WebSocketTestSession
 
 from astra.analysis import Analyzer
 from astra.app import create_app
-from astra.contract import LinkStatus, RiskLevel
 from astra.ingest import Pipeline
+from astra_contract import LinkStatus, RiskLevel
 
 
 class Clock:

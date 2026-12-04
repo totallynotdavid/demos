@@ -9,9 +9,9 @@ existing database is left as it is.
 from datetime import datetime
 from uuid import uuid4
 
-from astra.contract import CrewMember, CrewRole, MissionStatus
 from astra.nasa import load_snapshot
 from astra.store import Store
+from astra_contract import CrewMember, CrewRole, MissionStatus
 
 MISSION_NAME = "AZRIEL-1"
 

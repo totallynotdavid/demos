@@ -8,7 +8,9 @@ alerts still open. It decides nothing new and adds no rule.
 from datetime import datetime
 from statistics import mean, median
 
-from astra.contract import (
+from astra.rules import BASELINE_SAMPLES
+from astra.store import Store
+from astra_contract import (
     AssessmentFinding,
     AssessmentSignal,
     CrewAssessment,
@@ -24,8 +26,6 @@ from astra.contract import (
     SignalQuality,
     Source,
 )
-from astra.rules import BASELINE_SAMPLES
-from astra.store import Store
 
 _REASON_VARIABLES: dict[ReasonCode, list[str]] = {
     ReasonCode.BASELINE_PENDING: ["heart_rate_bpm"],

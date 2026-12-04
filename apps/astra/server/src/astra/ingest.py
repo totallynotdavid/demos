@@ -19,7 +19,9 @@ from pydantic import ValidationError
 
 from astra.alerts import alert_for_insight
 from astra.analysis import Analyzer, AnalyzerFactory, new_analyzer
-from astra.contract import (
+from astra.hub import Hub
+from astra.store import Store
+from astra_contract import (
     SCHEMA_VERSION,
     DeviceSample,
     DeviceStatus,
@@ -42,8 +44,6 @@ from astra.contract import (
     StorageStatus,
     TelemetryMessage,
 )
-from astra.hub import Hub
-from astra.store import Store
 
 BAUD_RATE = 115200
 READ_TIMEOUT_SECONDS = 0.2

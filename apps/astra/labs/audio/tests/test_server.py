@@ -9,8 +9,7 @@ from typing import Any
 
 import httpx
 import pytest
-
-from astra_audio.server_contract import Modality, ModelRun, Source
+from astra_contract import Modality, ModelRun, Source
 
 SERVER_DIR = Path(__file__).resolve().parents[3] / "server"
 LAB_TOKEN = "lab-token-for-tests"
@@ -74,7 +73,7 @@ def test_a_simulated_run_is_stored_with_its_finding_and_opens_an_alert(
         crew = {m["code"]: m["id"] for m in client.get("/api/v1/crew").json()}
         alerts = client.get("/api/v1/alerts").json()
     stored = next(run for run in runs if run.id == posted["id"])
-    assert stored.modality is Modality.audio
+    assert stored.modality is Modality.AUDIO
     assert stored.source is Source.SYNTHETIC
     assert stored.scenario == "distress-phrase"
     assert [finding.label.value for finding in stored.findings] == [

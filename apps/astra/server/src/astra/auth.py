@@ -14,9 +14,9 @@ from typing import Annotated
 from fastapi import Depends, HTTPException, Request, WebSocket
 from fastapi.security import APIKeyCookie, HTTPAuthorizationCredentials, HTTPBearer
 
-from astra.contract import User, UserRole
 from astra.passwords import hash_password, verify_password
 from astra.store import Store
+from astra_contract import User, UserRole
 
 COOKIE_NAME = "astra_session"
 SESSION_TTL = timedelta(hours=8)

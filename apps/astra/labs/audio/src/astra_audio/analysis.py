@@ -4,10 +4,10 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
+from astra_contract import Evidence, FindingKind, FindingLabel, NewFinding
 from pydantic import BaseModel, ConfigDict
 
 from astra_audio.segments import Segment
-from astra_audio.server_contract import Evidence, FindingKind, FindingLabel, NewFinding
 
 ISOLATION_WINDOW_S = 30.0
 ISOLATION_MIN_WINDOW_TALK_S = 10.0
@@ -176,8 +176,8 @@ def _isolation_finding(
     mean_ratio = sum(ratios) / len(ratios)
     return NewFinding(
         crew_member_id=crew.get(speaker),
-        kind=FindingKind.speech,
-        label=FindingLabel.isolation,
+        kind=FindingKind.SPEECH,
+        label=FindingLabel.ISOLATION,
         confidence=round(0.6 + 0.3 * (1 - mean_ratio / ISOLATION_MAX_RATIO), 2),
         start_s=start_s,
         end_s=end_s,
@@ -200,8 +200,8 @@ def _find_long_silences(segments: Sequence[Segment]) -> list[NewFinding]:
             findings.append(
                 NewFinding(
                     crew_member_id=None,
-                    kind=FindingKind.speech,
-                    label=FindingLabel.long_silence,
+                    kind=FindingKind.SPEECH,
+                    label=FindingLabel.LONG_SILENCE,
                     confidence=round(min(0.95, 0.6 + (gap - LONG_SILENCE_S) / 120), 2),
                     start_s=spoken_until,
                     end_s=segment.start_s,
@@ -267,8 +267,8 @@ def _find_interruptions(
             findings.append(
                 NewFinding(
                     crew_member_id=crew.get(speaker),
-                    kind=FindingKind.speech,
-                    label=FindingLabel.frequent_interruptions,
+                    kind=FindingKind.SPEECH,
+                    label=FindingLabel.FREQUENT_INTERRUPTIONS,
                     confidence=round(
                         0.6 + min(0.3, 0.05 * (len(group) - INTERRUPTION_MIN_COUNT)), 2
                     ),
@@ -318,8 +318,8 @@ def _find_distress_phrases(
         findings.append(
             NewFinding(
                 crew_member_id=crew.get(segment.speaker),
-                kind=FindingKind.speech,
-                label=FindingLabel.explicit_distress_phrase,
+                kind=FindingKind.SPEECH,
+                label=FindingLabel.EXPLICIT_DISTRESS_PHRASE,
                 confidence=round(confidence, 2),
                 start_s=segment.start_s,
                 end_s=segment.end_s,

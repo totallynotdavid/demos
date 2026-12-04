@@ -3,7 +3,8 @@ from math import hypot
 from statistics import median
 from typing import cast
 
-from astra_vision.server_contract import Evidence, FindingKind, FindingLabel, NewFinding
+from astra_contract import Evidence, FindingKind, FindingLabel, NewFinding
+
 from astra_vision.track import Landmark, PoseFrame, PoseTrack, TrackedPerson
 
 HIP_LEFT = 23
@@ -97,8 +98,8 @@ def _find_falls(track: PoseTrack, crew: Mapping[int, str]) -> list[NewFinding]:
             findings.append(
                 NewFinding(
                     crew_member_id=crew.get(track_id),
-                    kind=FindingKind.activity,
-                    label=FindingLabel.possible_fall,
+                    kind=FindingKind.ACTIVITY,
+                    label=FindingLabel.POSSIBLE_FALL,
                     confidence=confidence,
                     start_s=track.frames[index - 1].timestamp_s,
                     end_s=track.frames[hold_end].timestamp_s,
@@ -123,7 +124,7 @@ def _find_abrupt_movements(
     fall_ranges = [
         (finding.start_s - 1.0, finding.end_s)
         for finding in existing
-        if finding.label is FindingLabel.possible_fall
+        if finding.label is FindingLabel.POSSIBLE_FALL
     ]
     findings: list[NewFinding] = []
     for track_id, person_frames in _people_by_track(track.frames).items():
@@ -159,8 +160,8 @@ def _find_abrupt_movements(
             findings.append(
                 NewFinding(
                     crew_member_id=crew.get(track_id),
-                    kind=FindingKind.activity,
-                    label=FindingLabel.abrupt_movement,
+                    kind=FindingKind.ACTIVITY,
+                    label=FindingLabel.ABRUPT_MOVEMENT,
                     confidence=min(0.99, 0.55 + min(0.4, ratio / 20)),
                     start_s=track.frames[index - 1].timestamp_s,
                     end_s=timestamp,
@@ -200,8 +201,8 @@ def _find_inactivity(track: PoseTrack, crew: Mapping[int, str]) -> list[NewFindi
                     findings.append(
                         NewFinding(
                             crew_member_id=crew.get(track_id),
-                            kind=FindingKind.activity,
-                            label=FindingLabel.prolonged_inactivity,
+                            kind=FindingKind.ACTIVITY,
+                            label=FindingLabel.PROLONGED_INACTIVITY,
                             confidence=min(0.99, 0.7 + min(0.25, duration / 40)),
                             start_s=track.frames[quiet_start].timestamp_s,
                             end_s=track.frames[index].timestamp_s,
@@ -256,8 +257,8 @@ def _find_interactions(track: PoseTrack, crew: Mapping[int, str]) -> list[NewFin
                         findings.append(
                             NewFinding(
                                 crew_member_id=None,
-                                kind=FindingKind.interaction,
-                                label=FindingLabel.interaction,
+                                kind=FindingKind.INTERACTION,
+                                label=FindingLabel.INTERACTION,
                                 confidence=min(0.99, 0.7 + min(0.24, duration / 30)),
                                 start_s=track.frames[start].timestamp_s,
                                 end_s=track.frames[index].timestamp_s,
@@ -313,8 +314,8 @@ def _find_isolation(track: PoseTrack, crew: Mapping[int, str]) -> list[NewFindin
                     findings.append(
                         NewFinding(
                             crew_member_id=crew.get(track_id),
-                            kind=FindingKind.activity,
-                            label=FindingLabel.isolation,
+                            kind=FindingKind.ACTIVITY,
+                            label=FindingLabel.ISOLATION,
                             confidence=min(0.99, 0.7 + min(0.24, duration / 40)),
                             start_s=track.frames[start].timestamp_s,
                             end_s=track.frames[index].timestamp_s,

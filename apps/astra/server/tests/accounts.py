@@ -5,9 +5,9 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from astra.auth import COOKIE_NAME
-from astra.contract import NewUser, User, UserRole
 from astra.ingest import Pipeline
 from astra.users import create_user
+from astra_contract import NewUser, User, UserRole
 
 
 def password_of(username: str) -> str:

@@ -5,15 +5,16 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from astra_vision.analysis import analyze
-from astra_vision.server import Server
-from astra_vision.server_contract import (
+from astra_contract import (
     Modality,
     ModelRunStatus,
     NewFinding,
     NewModelRun,
     Source,
 )
+
+from astra_vision.analysis import analyze
+from astra_vision.server import Server
 from astra_vision.simulator import SCENARIOS, simulate
 from astra_vision.track import PoseTrack, load_track
 
@@ -108,9 +109,9 @@ def _new_run(
     return NewModelRun(
         model_name="astra-vision-pose",
         model_version="0.1.0",
-        status=ModelRunStatus.completed,
+        status=ModelRunStatus.COMPLETED,
         source=source,
-        modality=Modality.video,
+        modality=Modality.VIDEO,
         crew_member_id=None,
         scenario=scenario,
         input_duration_s=(track.frames[-1].timestamp_s - track.frames[0].timestamp_s)

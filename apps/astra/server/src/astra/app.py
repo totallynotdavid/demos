@@ -47,7 +47,13 @@ from astra.auth import (
     session_valid,
     socket_access,
 )
-from astra.contract import (
+from astra.hub import Hub
+from astra.ingest import Pipeline, SerialReader
+from astra.scope import member_run, owns_device, view_message
+from astra.seed import seed
+from astra.store import Store
+from astra.users import UserError, change_user, create_user, seed_demo_users
+from astra_contract import (
     SCHEMA_VERSION,
     Alert,
     AlertReview,
@@ -76,12 +82,6 @@ from astra.contract import (
     User,
     UserPatch,
 )
-from astra.hub import Hub
-from astra.ingest import Pipeline, SerialReader
-from astra.scope import member_run, owns_device, view_message
-from astra.seed import seed
-from astra.store import Store
-from astra.users import UserError, change_user, create_user, seed_demo_users
 
 SOCKET_RECHECK_SECONDS = 30
 

@@ -22,7 +22,11 @@ from pydantic import BaseModel
 
 from astra.alerts import alerts_for_run
 from astra.assessment import build_assessment
-from astra.contract import (
+from astra.hub import Hub
+from astra.ingest import DISCONNECT_AFTER, STALE_AFTER, Pipeline
+from astra.seed import seed
+from astra.store import Store
+from astra_contract import (
     Alert,
     AlertReview,
     AlertStatus,
@@ -39,10 +43,6 @@ from astra.contract import (
     Source,
     UserRole,
 )
-from astra.hub import Hub
-from astra.ingest import DISCONNECT_AFTER, STALE_AFTER, Pipeline
-from astra.seed import seed
-from astra.store import Store
 
 REPO = Path(__file__).resolve().parents[3]
 SESSIONS_DIR = REPO / "sessions"

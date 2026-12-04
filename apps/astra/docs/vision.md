@@ -130,14 +130,8 @@ video writer.
 
 ## Contract boundary
 
-`src/astra_vision/server_contract.py` is generated from the server's
-`contract/openapi.json`. Regenerate it after a contract change with:
-
-```sh
-mise run lab:vision:generate-contract
-```
-
-The runner validates the post body as the generated `NewModelRun` model before
-HTTPX sends it to `POST /api/v1/model-runs`. The server owns persistence,
-finding IDs and alert creation. The lab does not copy or redefine server payload
-models.
+The lab imports the payload models from the `astra_contract` package in
+[`contract/`](../contract), which the server imports too. The runner validates
+the post body as `NewModelRun` before HTTPX sends it to
+`POST /api/v1/model-runs`. The server owns persistence, finding IDs and alert
+creation.

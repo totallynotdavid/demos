@@ -15,9 +15,9 @@ from uuid import uuid4
 
 from pydantic import ValidationError
 
-from astra.contract import NewUser, User, UserPatch, UserRole
 from astra.passwords import hash_password
 from astra.store import Store, UsernameTaken
+from astra_contract import NewUser, User, UserPatch, UserRole
 
 
 class UserError(Exception):

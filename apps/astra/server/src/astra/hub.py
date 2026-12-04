@@ -17,7 +17,7 @@ from dataclasses import dataclass
 
 from fastapi import WebSocket
 
-from astra.contract import (
+from astra_contract import (
     DeviceStatusMessage,
     ErrorMessage,
     InsightMessage,

@@ -126,7 +126,7 @@ They see only their own data, because the server returns nothing else.
 
 One interface, `AstraSource` in
 [`web/src/data/source.ts`](../web/src/data/source.ts), feeds the dashboard
-store. Three implementations exist. `selectBackend` in
+store. Two implementations exist. `selectBackend` in
 [`web/src/data/index.ts`](../web/src/data/index.ts) pairs each with its user.
 
 - **api** (default): reads the REST routes of [the contract](contract.md) once,
@@ -138,10 +138,6 @@ store. Three implementations exist. `selectBackend` in
   Error messages from the server appear as a banner over the screens. A 401 ends
   the session. Implemented in [`web/src/data/api.ts`](../web/src/data/api.ts).
 
-- **fixture**: generates readings, insights and device statuses in the browser,
-  labelled `SYNTHETIC`, for work without a server. It has no login and runs as a
-  doctor. Implemented in
-  [`web/src/data/fixture.ts`](../web/src/data/fixture.ts).
 - **static**: reads the exported files with no server. It shows the crew, the
   profiles, the alerts with their review trail, the vision and audio runs and
   the evaluation from `crew/mission.json`, and plays one exported session back
@@ -160,20 +156,9 @@ from them, so a finding reviewed on any screen changes in all of them. A profile
 reloads its assessment and the member's recent readings when a `model_run`
 arrives, when the member's alerts change and every 10 seconds. On-demand calls
 (the assessment, the readings behind the chart, the review trail, posting a
-review, patching a finding) go through `source.crew`. It is `null` on the
-fixture source, so the crew screens show their empty states there. On the static
-source it answers from the mission file and the session files, and refuses a
-review or a finding change.
+review, patching a finding) go through `source.crew`. On the static source it
+answers from the mission file and the session files, and refuses a review or a
+finding change. It stays `null` there when the build has no mission file.
 
-`VITE_ASTRA_SOURCE=fixture` or `static` selects the source at build or dev time.
-A `?source=fixture` query parameter overrides the variable on a running app, and
-`?source=api` forces the API on a fixture build.
-
-```sh
-cd web && VITE_ASTRA_SOURCE=fixture bun run dev
-```
-
-The fixture takes a `?scenario=` parameter that puts the screen in each state it
-can show: `live` (default), `loading`, `empty`, `stale`, `disconnected`,
-`low-signal`, `warming-up`, `model-down`, `replay` and `error`. Example:
-`http://localhost:5173/?source=fixture&scenario=stale`.
+`VITE_ASTRA_SOURCE=static` selects the static source at build or dev time. A
+`?source=static` or `?source=api` query parameter overrides it on a running app.

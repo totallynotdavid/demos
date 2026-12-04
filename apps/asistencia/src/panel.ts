@@ -1,14 +1,10 @@
 import type { Attendance } from "../api/_lib/attendance.ts";
+import type { FormMeta } from "../api/_lib/form.ts";
 import { ApiFailure, byId, request } from "./api.ts";
 import { type Filter, type SortKey, visibleEntries } from "./entries.ts";
 
 interface Snapshot extends Attendance {
   updatedAt: string;
-}
-
-interface FormMeta {
-  heading: string;
-  details: string[];
 }
 
 const POLL_MS = 30_000;

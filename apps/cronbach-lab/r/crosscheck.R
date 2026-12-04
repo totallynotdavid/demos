@@ -1,6 +1,6 @@
 # Cross-check Python's alpha against psych::alpha.
 #
-#   Rscript r/crosscheck.R results/datasets     compare every dataset to python_alpha.csv
+#   Rscript r/crosscheck.R out/datasets         compare every dataset to python_alpha.csv
 #   Rscript r/crosscheck.R some_items.csv       just print psych's alpha for one dataset
 #
 # Exits with status 1 if any value differs from Python by more than 1e-6.
@@ -9,7 +9,7 @@ suppressPackageStartupMessages(library(psych))
 
 tolerance <- 1e-6
 args <- commandArgs(trailingOnly = TRUE)
-target <- if (length(args) >= 1) args[1] else "results/datasets"
+target <- if (length(args) >= 1) args[1] else "out/datasets"
 
 # check.keys = FALSE: do not flip items that correlate negatively. Python does
 # not either, and psych would otherwise change the scale being compared.

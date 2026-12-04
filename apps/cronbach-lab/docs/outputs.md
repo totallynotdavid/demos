@@ -3,7 +3,7 @@
 The `run` command writes this layout below its `--out` directory:
 
 ```text
-results/
+out/
 ├── results.csv
 ├── findings.md
 ├── plots/
@@ -11,8 +11,13 @@ results/
 └── xlsx/
 ```
 
-The repository keeps a generated `results/` tree so readers can inspect an
-example without running the full lab.
+The repository tracks the table, findings and plots of one run in
+[`results/`](../results), so readers can inspect them without running the lab.
+It does not track datasets or workbooks. Update the tracked report with:
+
+```sh
+uv run cronbach-lab run --out results
+```
 
 ## Results table
 

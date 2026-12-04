@@ -1,10 +1,5 @@
+import type { FormMeta } from "../api/_lib/form.ts";
 import { ApiFailure, byId, request } from "./api.ts";
-
-interface FormMeta {
-  title: string;
-  heading: string;
-  details: string[];
-}
 
 const header = byId("event");
 const heading = byId("event-heading");

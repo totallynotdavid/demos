@@ -97,12 +97,5 @@ Linking and the risks are in [the WhatsApp guide](docs/whatsapp.md).
 
 ## Check
 
-Run this from `apps/caserita`:
-
-```sh
-bun run check
-```
-
-The root check runs the same app typecheck and tests along with the other Bun
-packages. The app check also runs the repository `oxlint` and `oxfmt`
-configuration.
+Run `bun run check` at the repository root. To run only this app's typecheck and
+tests, run `bun run typecheck` and `bun run test` from `apps/caserita`.

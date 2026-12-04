@@ -308,9 +308,10 @@ def test_alert_reviews_are_an_immutable_trail(service: TestClient) -> None:
 
 
 def test_assessment_aggregates_one_crew_member_over_a_fall(
-    service: TestClient,
+    clocked: tuple[TestClient, Clock],
 ) -> None:
-    feed_crew(service, "normal,fall,normal,normal")
+    service, clock = clocked
+    feed_clocked(service, clock, "normal,fall,normal,normal")
     az2 = member(service, "AZ-2")
     service.post(
         "/api/v1/model-runs",

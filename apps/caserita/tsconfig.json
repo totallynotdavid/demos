@@ -1,18 +1,15 @@
 {
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "target": "ESNext",
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "lib": ["ESNext"],
     "types": ["node"],
-    "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true,
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "skipLibCheck": true
+    "verbatimModuleSyntax": true
   },
   "include": ["server", "vitest.config.ts"]
 }

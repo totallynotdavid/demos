@@ -20,5 +20,4 @@ export interface SearchState {
   isActive: boolean;
   results: SearchResult[];
   totalMatches: number;
-  isSearching: boolean;
 }

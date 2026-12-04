@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { formatPostDate } from "$lib/utils/date";
+
   let {
     title,
     excerpt,
@@ -15,13 +17,7 @@
     matchCount?: number;
   } = $props();
 
-  let formattedDate = $derived(
-    new Date(date).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }),
-  );
+  let formattedDate = $derived(formatPostDate(date));
 </script>
 
 <article class="card">

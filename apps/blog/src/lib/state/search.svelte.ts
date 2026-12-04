@@ -7,10 +7,8 @@ function createSearchState() {
     isActive: false,
     results: [],
     totalMatches: 0,
-    isSearching: false,
   });
 
-  let abortController: AbortController | null = null;
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 
   return {
@@ -32,48 +30,21 @@ function createSearchState() {
     get totalMatches() {
       return state.totalMatches;
     },
-    get isSearching() {
-      return state.isSearching;
-    },
 
     search(posts: Post[], debounce = 300) {
       if (debounceTimer) clearTimeout(debounceTimer);
-      if (abortController) abortController.abort();
 
       if (!state.query.trim()) {
         state.results = [];
         state.totalMatches = 0;
-        state.isSearching = false;
         return;
       }
 
-      state.isSearching = true;
-      abortController = new AbortController();
-      const signal = abortController.signal;
-
       debounceTimer = setTimeout(() => {
-        if (signal.aborted) return;
-
         const results = searchPosts(posts, state.query);
-        const totalMatches = results.reduce((sum, r) => sum + r.matchCount, 0);
-
-        if (!signal.aborted) {
-          state.results = results;
-          state.totalMatches = totalMatches;
-          state.isSearching = false;
-        }
+        state.results = results;
+        state.totalMatches = results.reduce((sum, r) => sum + r.matchCount, 0);
       }, debounce);
-    },
-
-    clear() {
-      if (debounceTimer) clearTimeout(debounceTimer);
-      if (abortController) abortController.abort();
-
-      state.query = "";
-      state.isActive = false;
-      state.results = [];
-      state.totalMatches = 0;
-      state.isSearching = false;
     },
   };
 }

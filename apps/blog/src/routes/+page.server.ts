@@ -1,4 +1,7 @@
 import type { Post } from "$lib/types";
+import { postBodyText } from "$lib/utils/text";
+import type { Component } from "svelte";
+import { render } from "svelte/server";
 
 import type { PageServerLoad } from "./$types";
 
@@ -11,17 +14,12 @@ interface PostMetadata {
 }
 
 interface PostModule {
+  default: Component;
   metadata?: PostMetadata;
 }
 
 const postModules = import.meta.glob<PostModule>("./blog/*/+page.svx", {
   eager: true,
-});
-
-const rawContent = import.meta.glob<string>("./blog/*/+page.svx", {
-  eager: true,
-  query: "?raw",
-  import: "default",
 });
 
 export const load: PageServerLoad = async () => {
@@ -34,7 +32,6 @@ export const load: PageServerLoad = async () => {
     if (metadata.published === false) continue;
 
     const slug = path.replace(/^\.\/blog\//, "").replace(/\/\+page\.svx$/, "");
-    const content = rawContent[path] || "";
 
     posts.push({
       slug,
@@ -43,7 +40,7 @@ export const load: PageServerLoad = async () => {
       date: metadata.date || new Date().toISOString(),
       tags: metadata.tags || [],
       published: true,
-      content,
+      content: postBodyText(render(module.default).body),
     });
   }
 

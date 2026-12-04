@@ -11,7 +11,7 @@ dependencies = [
 [project.optional-dependencies]
 transcribe = [
     "faster-whisper>=1.2,<2",
-    "av>=16,<19",
+    "av>=16,<20",
     "sounddevice>=0.5,<1",
 ]
 diarize = [

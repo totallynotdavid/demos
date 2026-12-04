@@ -28,10 +28,12 @@ what each script does. To work on a single app, run its scripts from its folder,
 for example `cd apps/calendario && bun run test`. From the root,
 `bun run --filter calendario test` does the same by package name.
 
-CI (`.github/workflows/ci.yml`) runs `bun install --frozen-lockfile` and
-`bun run check` on every pull request and on pushes to `master`. Commit
-`bun.lock` with any dependency change, or the frozen install fails. Dependabot
-opens grouped weekly updates for dependencies and workflow actions.
+CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to
+`master`. It runs `bun install --frozen-lockfile` and `bun run check`, runs the
+astra and cronbach-lab checks, and builds each Docker image and requests a page
+from the started container. Commit `bun.lock` with any dependency change, or the
+frozen install fails. Dependabot opens grouped weekly updates for dependencies
+and workflow actions.
 
 ## Add a demo
 

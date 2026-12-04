@@ -23,6 +23,8 @@ RUN groupadd --system --gid 10001 caserita \
   && chown -R caserita:caserita /app
 
 COPY --from=dependencies --chown=caserita:caserita /app/node_modules ./node_modules
+# Bun links each workspace's dependencies into that workspace's own node_modules.
+COPY --from=dependencies --chown=caserita:caserita /app/apps/caserita/server/node_modules ./apps/caserita/server/node_modules
 COPY --chown=caserita:caserita apps/caserita/package.json ./apps/caserita/package.json
 COPY --chown=caserita:caserita apps/caserita/server/package.json ./apps/caserita/server/package.json
 COPY --chown=caserita:caserita apps/caserita/server/src ./apps/caserita/server/src

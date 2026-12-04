@@ -10,7 +10,7 @@ dependencies = [
 
 [project.optional-dependencies]
 camera = [
-    "mediapipe==1.2.2",
+    "mediapipe==1.2.3",
 ]
 
 [dependency-groups]

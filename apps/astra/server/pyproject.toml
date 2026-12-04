@@ -4,18 +4,18 @@ version = "0.1.0"
 description = "Local ingest, rules and API service for the ASTRA wearable"
 requires-python = ">=3.15"
 dependencies = [
-    "fastapi>=0.162.4",
-    "pydantic>=2.14.3",
+    "fastapi>=0.165.0",
+    "pydantic>=2.14.4",
     "pyserial>=3.5",
     "uvicorn[standard]>=0.54.0",
 ]
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.16.0",
+    "httpx2>=2.16.2",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
-    "ruff>=0.17.4",
+    "ruff>=0.17.6",
     "types-pyserial>=3.5.0.20261104",
 ]
 

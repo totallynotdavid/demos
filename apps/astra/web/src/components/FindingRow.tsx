@@ -36,7 +36,9 @@ export function FindingRow({
     try {
       await onPatch?.(patch);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "No se pudo guardar el cambio.");
+      setError(
+        err instanceof Error ? err.message : "No se pudo guardar el cambio.",
+      );
     } finally {
       setBusy(false);
     }
@@ -85,7 +87,9 @@ export function FindingRow({
                 className="h-8 rounded-sm border border-border-strong bg-raised px-2 text-sm text-text"
                 value={finding.crew_member_id ?? ""}
                 disabled={busy}
-                onChange={(e) => void run({ crew_member_id: e.target.value || null })}
+                onChange={(e) =>
+                  void run({ crew_member_id: e.target.value || null })
+                }
               >
                 <option value="">Sin asignar</option>
                 {members.map((m) => (

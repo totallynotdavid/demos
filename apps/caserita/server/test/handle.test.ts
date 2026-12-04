@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { TranscripcionError } from "../src/transcribe.ts";
 import {
   guion,

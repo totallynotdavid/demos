@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
+
 import { collectSnapshot, NO_PHYSICAL_NIC_REASON } from "../src/stats";
 import { diskstats, FakeFs, netDev, PROC_MEMINFO, PROC_STAT } from "./fixture";
 

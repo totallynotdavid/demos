@@ -10,10 +10,12 @@ trap 'rm -rf "$scratch"' EXIT
 cd "$root/tools/contract"
 bun --bun openapi-typescript "$scratch/openapi.json" -o "$scratch/api.ts" > /dev/null
 cd "$root"
-bunx oxfmt "$scratch/api.ts" > /dev/null
+# The stdin path makes oxfmt apply the repository's settings to the scratch copy.
+bunx oxfmt --stdin-filepath="$root/web/src/contract/api.ts" \
+  < "$scratch/api.ts" > "$scratch/api.formatted.ts"
 
 status=0
 diff -u contract/openapi.json "$scratch/openapi.json" || status=1
-diff -u web/src/contract/api.ts "$scratch/api.ts" || status=1
+diff -u web/src/contract/api.ts "$scratch/api.formatted.ts" || status=1
 [ "$status" -eq 0 ] || echo "contract files are stale: run mise run generate" >&2
 exit "$status"

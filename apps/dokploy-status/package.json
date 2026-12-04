@@ -1,9 +1,9 @@
 {
   "name": "dokploy-status",
   "version": "1.0.0",
-  "module": "src/index.ts",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "module": "src/index.ts",
   "scripts": {
     "dev": "bun --watch src/index.ts",
     "start": "bun run src/index.ts",

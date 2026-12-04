@@ -37,9 +37,13 @@ export function SystemStatus({
           {formatTime(device?.last_seen_at ?? latest?.received_at ?? null)}
         </dd>
         <dt className="text-muted">Contacto del sensor</dt>
-        <dd>{latest ? ppgContactText[latest.quality.ppg_contact] : "Sin registro"}</dd>
+        <dd>
+          {latest ? ppgContactText[latest.quality.ppg_contact] : "Sin registro"}
+        </dd>
         <dt className="text-muted">Movimiento brusco</dt>
-        <dd>{latest?.quality.motion_artifact ? "Detectado" : "Sin detectar"}</dd>
+        <dd>
+          {latest?.quality.motion_artifact ? "Detectado" : "Sin detectar"}
+        </dd>
       </dl>
       {health && (
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 border-t border-border pt-3 text-sm">

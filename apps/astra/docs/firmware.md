@@ -52,8 +52,8 @@ All three sensors share one I2C bus at 400 kHz and run at 3.3 V.
 | MAX30205 | `0x48`      | `A0`, `A1` and `A2` to `GND` |
 | MPU6050  | `0x68`      | `AD0` to `GND`               |
 
-The MAX30102 `INT` pin and the MPU6050 `INT` pin stay unconnected. The
-firmware polls.
+The MAX30102 `INT` pin and the MPU6050 `INT` pin stay unconnected. The firmware
+polls.
 
 ## Where each field comes from
 

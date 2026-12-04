@@ -1,5 +1,6 @@
 import { KeyRound } from "lucide-react";
 import { type FormEvent, useState } from "react";
+
 import { type Account, parseLogin } from "@/lib/account";
 
 interface Props {
@@ -57,7 +58,7 @@ export function ConnectCard({ initial, onConnect, onCancel }: Props) {
           spellCheck={false}
           aria-invalid={invalid}
           aria-describedby={invalid ? "login-error" : undefined}
-          // biome-ignore lint/a11y/noAutofocus: the form has one purpose
+          // oxlint-disable-next-line jsx-a11y/no-autofocus -- the form has one purpose
           autoFocus
         />
         {invalid && (

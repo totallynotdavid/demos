@@ -2,10 +2,12 @@ import { EventEmitter } from "node:events";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import type { WAMessage } from "baileys";
 import { DisconnectReason } from "baileys";
 import pino from "pino";
 import { afterEach, describe, expect, test, vi } from "vitest";
+
 import type { SocketAbierto } from "../src/whatsapp.ts";
 import {
   crearReceptor,

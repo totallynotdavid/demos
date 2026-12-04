@@ -1,4 +1,12 @@
-import type { AstraSource, CrewApi, Event, Mission, Reading, Session, Sink } from "./source";
+import type {
+  AstraSource,
+  CrewApi,
+  Event,
+  Mission,
+  Reading,
+  Session,
+  Sink,
+} from "./source";
 import { buildTimeline, play, type SessionFile } from "./timeline";
 
 async function get<T>(path: string): Promise<T> {
@@ -11,20 +19,28 @@ const READ_ONLY = "Esta vista es de solo lectura.";
 
 function readOnlyCrew(mission: Mission): CrewApi {
   const sessionOf = new Map(
-    Object.values(mission.latest).map((link) => [link.device_id, link.reading.session_id]),
+    Object.values(mission.latest).map((link) => [
+      link.device_id,
+      link.reading.session_id,
+    ]),
   );
   return {
     async assessment(memberId) {
       const assessment = mission.assessments[memberId];
-      if (!assessment) throw new Error("Esta persona no tiene evaluación guardada.");
+      if (!assessment)
+        throw new Error("Esta persona no tiene evaluación guardada.");
       return assessment;
     },
     async readings(deviceId, start, limit) {
       const sessionId = sessionOf.get(deviceId);
       if (!sessionId) return [];
-      const file = await get<SessionFile>(`sessions/${encodeURIComponent(sessionId)}.json`);
+      const file = await get<SessionFile>(
+        `sessions/${encodeURIComponent(sessionId)}.json`,
+      );
       const from = Date.parse(start);
-      return file.readings.filter((r) => Date.parse(r.received_at) >= from).slice(-limit);
+      return file.readings
+        .filter((r) => Date.parse(r.received_at) >= from)
+        .slice(-limit);
     },
     async reviews(alertId) {
       return mission.reviews[alertId] ?? [];
@@ -41,7 +57,8 @@ function readOnlyCrew(mission: Mission): CrewApi {
 async function loadMission(): Promise<Mission | null> {
   const response = await fetch("crew/mission.json");
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`GET crew/mission.json respondió ${response.status}`);
+  if (!response.ok)
+    throw new Error(`GET crew/mission.json respondió ${response.status}`);
   return (await response.json()) as Mission;
 }
 
@@ -54,7 +71,14 @@ export function createStaticSource(): AstraSource {
 
   function publish(next: Session[]) {
     sessions = next;
-    sink?.ready({ health: null, devices: [], sessions, events: [], readings: [], insights: [] });
+    sink?.ready({
+      health: null,
+      devices: [],
+      sessions,
+      events: [],
+      readings: [],
+      insights: [],
+    });
   }
 
   function mark(session: Session) {
@@ -110,8 +134,11 @@ export function createStaticSource(): AstraSource {
       stopPlayback = null;
     },
     async startReplay(sessionId: string, speed: number): Promise<Session> {
-      const file = await get<SessionFile>(`sessions/${encodeURIComponent(sessionId)}.json`);
-      if (stopped || !sink) throw new Error("La fuente de datos está detenida.");
+      const file = await get<SessionFile>(
+        `sessions/${encodeURIComponent(sessionId)}.json`,
+      );
+      if (stopped || !sink)
+        throw new Error("La fuente de datos está detenida.");
       const target = sink;
       stopPlayback?.();
       const entries = buildTimeline(file);

@@ -56,7 +56,9 @@ export function App({
   const { path, params } = useHashRoute();
   const own = ownProfile(user);
   const redirect =
-    own !== null && (path === "#/" || path === "#/crew") ? own : (redirects[path] ?? null);
+    own !== null && (path === "#/" || path === "#/crew")
+      ? own
+      : (redirects[path] ?? null);
   useEffect(() => {
     if (redirect) {
       const query = params.toString();
@@ -67,7 +69,9 @@ export function App({
   const crewState = useCrew(crew);
   const deviceId = primaryDeviceId(state.devices, state.readings);
   const device = state.devices.find((d) => d.device_id === deviceId) ?? null;
-  const replay = source.replayOnly ? replayPhase(state.sessions, state.readings) : null;
+  const replay = source.replayOnly
+    ? replayPhase(state.sessions, state.readings)
+    : null;
   const hasCrew = crewState.members.length > 0;
   const metodo = path === "#/metodo";
 
@@ -98,7 +102,9 @@ export function App({
       <Senales state={state} replay={replay} replayOnly={source.replayOnly} />
     );
   } else if (path === "#/senales") {
-    screen = <Senales state={state} replay={replay} replayOnly={source.replayOnly} />;
+    screen = (
+      <Senales state={state} replay={replay} replayOnly={source.replayOnly} />
+    );
   } else if (path === "#/alertas") {
     screen = (
       <Alerts
@@ -120,7 +126,9 @@ export function App({
       />
     );
   } else if (path === "#/sesiones" && canReplay(user, source.replayOnly)) {
-    screen = <Sesiones state={state} source={source} store={store} replay={replay} />;
+    screen = (
+      <Sesiones state={state} source={source} store={store} replay={replay} />
+    );
   } else {
     screen = hasCrew ? (
       <Crew state={state} crew={crewState} recorded={source.replayOnly} />
@@ -161,7 +169,9 @@ export function App({
       </main>
       {source.replayOnly && (
         <footer className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
-          <p className="text-xs text-muted">Todos los datos de este sitio son simulados.</p>
+          <p className="text-xs text-muted">
+            Todos los datos de este sitio son simulados.
+          </p>
         </footer>
       )}
     </div>

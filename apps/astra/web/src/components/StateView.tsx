@@ -21,7 +21,13 @@ export function LoadingView() {
   );
 }
 
-export function EmptyView({ title, children }: { title: string; children: ReactNode }) {
+export function EmptyView({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-panel bg-surface p-12 text-center shadow-raised">
       <Satellite aria-hidden="true" className="h-8 w-8 text-muted" />
@@ -38,7 +44,9 @@ export function ErrorView({ message }: { message: string }) {
       className="flex flex-col items-center gap-3 rounded-panel border border-critical/30 bg-surface p-12 text-center shadow-raised"
     >
       <CloudOff aria-hidden="true" className="h-8 w-8 text-critical" />
-      <h2 className="text-base font-medium">No se pudo conectar con el servidor</h2>
+      <h2 className="text-base font-medium">
+        No se pudo conectar con el servidor
+      </h2>
       <p className="max-w-md text-sm text-muted">{message}</p>
       <Button variant="outline" onClick={() => location.reload()}>
         Reintentar

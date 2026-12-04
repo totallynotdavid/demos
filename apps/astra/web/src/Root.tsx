@@ -56,7 +56,8 @@ export function Root({ backend }: { backend: Backend }) {
       .me()
       .then((me) => current && setUser(me))
       .catch((error: unknown) => {
-        if (current) setFailure(error instanceof Error ? error.message : String(error));
+        if (current)
+          setFailure(error instanceof Error ? error.message : String(error));
       })
       .finally(() => current && setChecking(false));
     return () => {
@@ -76,7 +77,20 @@ export function Root({ backend }: { backend: Backend }) {
   if (checking) return <LoadingView />;
   if (!user) {
     if (!auth) return null;
-    return <Login onLogin={(username, password) => auth.login(username, password).then(setUser)} />;
+    return (
+      <Login
+        onLogin={(username, password) =>
+          auth.login(username, password).then(setUser)
+        }
+      />
+    );
   }
-  return <Session backend={backend} user={user} onEnd={end} onLogout={auth ? logout : null} />;
+  return (
+    <Session
+      backend={backend}
+      user={user}
+      onEnd={end}
+      onLogout={auth ? logout : null}
+    />
+  );
 }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import worker from "../src/index.ts";
 
 function fake(name: string) {

@@ -10,9 +10,9 @@ script and serves the result.
 
 Vercel's built-in skipping of unaffected projects only recognises changes inside
 the workspace definition (`apps/*`). A change outside it, such as `docs/`,
-`readme.md`, `mise.toml` or `biome.json`, counts as global and rebuilds every
-project. Each app's `vercel.json` sets an `ignoreCommand` that overrides the
-dashboard's Ignored Build Step:
+`readme.md`, `mise.toml` or `.oxlintrc.json`, counts as global and rebuilds
+every project. Each app's `vercel.json` sets an `ignoreCommand` that overrides
+the dashboard's Ignored Build Step:
 
 ```sh
 git diff --quiet "${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}" HEAD -- . ../../bun.lock ../../package.json ../../tsconfig.base.json

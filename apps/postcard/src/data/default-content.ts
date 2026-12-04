@@ -1,4 +1,5 @@
 import type { PostcardConfig, PostcardContent } from "@/types/config";
+
 import { LAYOUT_PRESETS } from "./layout-presets";
 
 export const DEFAULT_CONTENT: PostcardContent = {

@@ -36,12 +36,15 @@ export function Alerts({
     .filter(
       (a) =>
         (member === "" ||
-          (member === UNASSIGNED ? a.crew_member_id === null : a.crew_member_id === member)) &&
+          (member === UNASSIGNED
+            ? a.crew_member_id === null
+            : a.crew_member_id === member)) &&
         (priority === "" || a.priority === priority),
     )
     .sort(
       (a, b) =>
-        RANK[a.priority] - RANK[b.priority] || Date.parse(b.created_at) - Date.parse(a.created_at),
+        RANK[a.priority] - RANK[b.priority] ||
+        Date.parse(b.created_at) - Date.parse(a.created_at),
     );
 
   const signature = list.map((a) => `${a.id}:${a.status}`).join(",");
@@ -53,14 +56,17 @@ export function Alerts({
   }, [signature, tick, source.crew, store]);
 
   if (crew.phase === "error") {
-    return <ErrorView message={crew.error ?? "No se pudieron cargar las alertas."} />;
+    return (
+      <ErrorView message={crew.error ?? "No se pudieron cargar las alertas."} />
+    );
   }
   if (crew.phase === "loading") return <LoadingView />;
   const api = source.crew;
   if (!api) {
     return (
       <EmptyView title="Alertas no disponibles">
-        Esta fuente de datos no tiene servidor, así que no hay alertas que revisar.
+        Esta fuente de datos no tiene servidor, así que no hay alertas que
+        revisar.
       </EmptyView>
     );
   }
@@ -74,7 +80,10 @@ export function Alerts({
 
   return (
     <div className="space-y-6">
-      <PageHead title={title} note="Cada alerta muestra los hallazgos que la produjeron." />
+      <PageHead
+        title={title}
+        note="Cada alerta muestra los hallazgos que la produjeron."
+      />
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs text-muted">Persona</span>
         <Segmented label="Filtrar por persona">
@@ -82,21 +91,35 @@ export function Alerts({
             Todas
           </SegmentedButton>
           {crew.members.map((m) => (
-            <SegmentedButton key={m.id} active={member === m.id} onClick={() => setMember(m.id)}>
+            <SegmentedButton
+              key={m.id}
+              active={member === m.id}
+              onClick={() => setMember(m.id)}
+            >
               {m.code}
             </SegmentedButton>
           ))}
-          <SegmentedButton active={member === UNASSIGNED} onClick={() => setMember(UNASSIGNED)}>
+          <SegmentedButton
+            active={member === UNASSIGNED}
+            onClick={() => setMember(UNASSIGNED)}
+          >
             Sin asignar
           </SegmentedButton>
         </Segmented>
         <span className="text-xs text-muted">Prioridad</span>
         <Segmented label="Filtrar por prioridad">
-          <SegmentedButton active={priority === ""} onClick={() => setPriority("")}>
+          <SegmentedButton
+            active={priority === ""}
+            onClick={() => setPriority("")}
+          >
             Todas
           </SegmentedButton>
           {(["high", "medium", "low"] as const).map((p) => (
-            <SegmentedButton key={p} active={priority === p} onClick={() => setPriority(p)}>
+            <SegmentedButton
+              key={p}
+              active={priority === p}
+              onClick={() => setPriority(p)}
+            >
               {alertPriorityText[p]}
             </SegmentedButton>
           ))}
@@ -112,7 +135,10 @@ export function Alerts({
             <div key={alert.id} style={{ "--i": i } as React.CSSProperties}>
               <AlertCard
                 alert={alert}
-                member={crew.members.find((m) => m.id === alert.crew_member_id) ?? null}
+                member={
+                  crew.members.find((m) => m.id === alert.crew_member_id) ??
+                  null
+                }
                 members={crew.members}
                 store={store}
                 api={api}

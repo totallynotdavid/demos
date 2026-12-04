@@ -8,18 +8,18 @@ returns the rules analyzer in
 `Insight` per reading with `method: rules` and version `1.0`.
 
 `risk_level` is `review` when a rule fires, `normal` when none does, and
-`unavailable` when the reading has nothing a rule can judge: a valid heart
-rate sample, a contact temperature, or both acceleration bounds. A null
-measurement never counts as a value, and a heart rate sample with
-`motion_artifact` or without `ppg_contact: ok` is not valid. Every threshold
-is a review signal for a person, not a clinical limit.
+`unavailable` when the reading has nothing a rule can judge: a valid heart rate
+sample, a contact temperature, or both acceleration bounds. A null measurement
+never counts as a value, and a heart rate sample with `motion_artifact` or
+without `ppg_contact: ok` is not valid. Every threshold is a review signal for a
+person, not a clinical limit.
 
 ## The baseline
 
 The baseline is the median heart rate of the first 120 valid samples of the
 session. A valid sample has a heart rate, `ppg_contact: ok` and no
-`motion_artifact`. Until it is set, every insight carries `BASELINE_PENDING`
-and the `HR_ABOVE_PERSONAL_BASELINE` rule cannot fire.
+`motion_artifact`. Until it is set, every insight carries `BASELINE_PENDING` and
+the `HR_ABOVE_PERSONAL_BASELINE` rule cannot fire.
 
 ## Reason codes
 
@@ -38,19 +38,19 @@ bound, leaves the same answer.
 | `PPG_CONTACT_LOST`                 | `ppg_contact` is `lost`.                                                                                                                                                                                                                                              | Sin contacto del sensor PPG no hay medición de frecuencia cardíaca.                                       |
 
 `BASELINE_PENDING` reports analyzer state, so it does not raise the risk level
-on its own. `PPG_CONTACT_LOST` judges the reading's quality, so it can fire on
-a reading that carries no measurements at all.
+on its own. `PPG_CONTACT_LOST` judges the reading's quality, so it can fire on a
+reading that carries no measurements at all.
 
 ## Plugging in a model
 
-`new_analyzer(model)` wraps the model in the `MlAdapter`. A model is a
-callable that takes a `Reading` and returns an `Insight`, with a `version`
-attribute naming the model build. The adapter marks the returned insight
-`method: ml` with the model's version.
+`new_analyzer(model)` wraps the model in the `MlAdapter`. A model is a callable
+that takes a `Reading` and returns an `Insight`, with a `version` attribute
+naming the model build. The adapter marks the returned insight `method: ml` with
+the model's version.
 
-When the model raises, does not answer within 200 ms, or is still working on
-an earlier reading, the adapter answers the rules insight for that reading
-instead. The model runs on a single daemon worker thread, so a model that
-hangs costs one thread and cannot block ingest or hold the process open. The
-wrapped rules analyzer sees every reading, so a fallback insight keeps the
-session state, such as the baseline.
+When the model raises, does not answer within 200 ms, or is still working on an
+earlier reading, the adapter answers the rules insight for that reading instead.
+The model runs on a single daemon worker thread, so a model that hangs costs one
+thread and cannot block ingest or hold the process open. The wrapped rules
+analyzer sees every reading, so a fallback insight keeps the session state, such
+as the baseline.

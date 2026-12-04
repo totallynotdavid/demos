@@ -9,15 +9,13 @@
     "apps/caserita/web"
   ],
   "scripts": {
-    "lint": "bun run lint:code && bun run lint:docs",
-    "lint:code": "biome check --error-on-warnings .",
-    "lint:docs": "oxfmt --check '**/*.{md,yml,yaml}'",
-    "fix": "biome check --write . && oxfmt '**/*.{md,yml,yaml}'",
+    "lint": "oxlint --deny-warnings --report-unused-disable-directives . && oxfmt --check .",
+    "fix": "oxlint --fix . && oxfmt .",
     "check": "bun run lint && bun run --filter '*' typecheck && bun run --filter '*' test && bun run --filter '*' build"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7",
-    "oxfmt": "0.78.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
     "typescript": "^7.0.2"
   }
 }

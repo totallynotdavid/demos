@@ -29,13 +29,19 @@ export function formatSeconds(totalSeconds: number): string {
   return minutes > 0 ? `${minutes} min ${seconds % 60} s` : `${seconds} s`;
 }
 
-export function formatDuration(startIso: string, endIso: string | null): string {
+export function formatDuration(
+  startIso: string,
+  endIso: string | null,
+): string {
   if (!endIso) return "En curso";
   const seconds = (Date.parse(endIso) - Date.parse(startIso)) / 1000;
   return Number.isNaN(seconds) ? "Sin registro" : formatSeconds(seconds);
 }
 
-const nameList = new Intl.ListFormat("es", { style: "long", type: "conjunction" });
+const nameList = new Intl.ListFormat("es", {
+  style: "long",
+  type: "conjunction",
+});
 
 export function formatList(items: string[]): string {
   return nameList.format(items);

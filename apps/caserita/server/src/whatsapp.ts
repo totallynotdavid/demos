@@ -1,5 +1,6 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+
 import type { WAMessage, WAMessageKey } from "baileys";
 import makeWASocket, {
   DisconnectReason,
@@ -11,6 +12,7 @@ import makeWASocket, {
   useMultiFileAuthState,
 } from "baileys";
 import type { Logger } from "pino";
+
 import type { Manejador } from "./handle.ts";
 import { AUDIO_ILEGIBLE, NO_PUDE } from "./reply.ts";
 import type { Audio } from "./types.ts";
@@ -203,6 +205,7 @@ async function abrirReal({
   carpeta,
   logger,
 }: AperturaSocket): Promise<SocketAbierto> {
+  // oxlint-disable-next-line react/rules-of-hooks -- a Baileys helper, not a React hook
   const { state, saveCreds } = await useMultiFileAuthState(carpeta);
   const socket = makeWASocket({
     auth: state,

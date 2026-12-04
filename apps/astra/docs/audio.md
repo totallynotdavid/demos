@@ -42,8 +42,9 @@ run from a file has none. `--username` and `--password` also read
 
 A lab with no account sends the [lab token](auth.md#lab-token) in
 `ASTRA_LAB_TOKEN`. The token opens only `POST /api/v1/model-runs`, so it cannot
-read the crew list. Without `--speakers`, every finding has `crew_member_id:
-null`, and the doctor assigns it later with `PATCH /api/v1/findings/{id}`.
+read the crew list. Without `--speakers`, every finding has
+`crew_member_id: null`, and the doctor assigns it later with
+`PATCH /api/v1/findings/{id}`.
 
 | Input           | Source in the run | What it does                                                |
 | --------------- | ----------------- | ----------------------------------------------------------- |
@@ -87,10 +88,9 @@ hand-written or simulated segment leaves it out. Any other field is rejected.
 `given`, `pyannote` or `single-speaker`. The run's `model_version` is the lab
 version plus the diarization, such as `0.1.0+single-speaker`.
 
-`--speakers` maps a segment's speaker to a crew code, such as
-`SPEAKER_00=AZ-1`. A speaker that is not mapped gives findings with
-`crew_member_id: null`. A mapped speaker with no segment counts as a speaker
-who did not talk.
+`--speakers` maps a segment's speaker to a crew code, such as `SPEAKER_00=AZ-1`.
+A speaker that is not mapped gives findings with `crew_member_id: null`. A
+mapped speaker with no segment counts as a speaker who did not talk.
 
 ## Findings
 
@@ -121,13 +121,12 @@ One speaker talks far less than the others, for long enough.
 
 ### `frequent_interruptions`
 
-- An interruption is a segment that starts at least
-  `INTERRUPTION_MIN_OVERLAP_S` (`0.3` s) before another speaker's segment ends,
-  and ends after it.
+- An interruption is a segment that starts at least `INTERRUPTION_MIN_OVERLAP_S`
+  (`0.3` s) before another speaker's segment ends, and ends after it.
 - The finding needs `INTERRUPTION_MIN_COUNT` (`4`) interruptions by one speaker
   within `INTERRUPTION_WINDOW_S` (`120` s).
-- Crew member: the interrupting speaker. Interval: the first interruption to
-  the end of the last overlapped segment.
+- Crew member: the interrupting speaker. Interval: the first interruption to the
+  end of the last overlapped segment.
 
 ### `explicit_distress_phrase`
 
@@ -144,8 +143,8 @@ no tone. `Gracias por la ayuda` does not match; `¡Ayuda!` does.
 
 Confidence for the first three labels grows with how far the pattern passes its
 threshold, from `0.6`. A distress phrase has `DISTRESS_BASE_CONFIDENCE` (`0.9`),
-or `0.6 + 0.35 × confidence` when the segment has one. The server opens an
-alert for a finding at `0.6` or more (see [contract.md](contract.md)).
+or `0.6 + 0.35 × confidence` when the segment has one. The server opens an alert
+for a finding at `0.6` or more (see [contract.md](contract.md)).
 
 Participation is the share of talk time of each speaker over the run. It is
 printed with the findings and is not posted: the contract has no label for it.

@@ -8,7 +8,11 @@ type Event = components["schemas"]["Event"];
 type Reading = components["schemas"]["Reading"];
 
 function device(status: DeviceStatus["status"]): DeviceStatus {
-  return { device_id: "astra-01", status, last_seen_at: "2026-11-11T10:00:00Z" };
+  return {
+    device_id: "astra-01",
+    status,
+    last_seen_at: "2026-11-11T10:00:00Z",
+  };
 }
 
 const liveReading: Reading = {
@@ -56,13 +60,21 @@ describe("linkView", () => {
 
 describe("readingFreshness", () => {
   it("is outdated when the link is stale or disconnected, even for a LIVE reading", () => {
-    expect(readingFreshness(device("connected"), liveReading, "open")).toBe("current");
-    expect(readingFreshness(device("stale"), liveReading, "open")).toBe("outdated");
-    expect(readingFreshness(device("disconnected"), liveReading, "open")).toBe("outdated");
+    expect(readingFreshness(device("connected"), liveReading, "open")).toBe(
+      "current",
+    );
+    expect(readingFreshness(device("stale"), liveReading, "open")).toBe(
+      "outdated",
+    );
+    expect(readingFreshness(device("disconnected"), liveReading, "open")).toBe(
+      "outdated",
+    );
   });
 
   it("is outdated while the channel is not open, even for a connected device", () => {
-    expect(readingFreshness(device("connected"), liveReading, "connecting")).toBe("outdated");
+    expect(
+      readingFreshness(device("connected"), liveReading, "connecting"),
+    ).toBe("outdated");
   });
 
   it("is current when there is no device status or no reading", () => {
@@ -82,7 +94,12 @@ describe("replayPhase", () => {
   const done = "2026-11-13T00:03:00Z";
 
   it.each([
-    { name: "no readings", sessions: [session(done)], readings: [], phase: "idle" },
+    {
+      name: "no readings",
+      sessions: [session(done)],
+      readings: [],
+      phase: "idle",
+    },
     {
       name: "a running session",
       sessions: [session(null)],

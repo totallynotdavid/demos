@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { ago, formatCount, until } from "../src/lib/format";
 
 describe("formatCount", () => {

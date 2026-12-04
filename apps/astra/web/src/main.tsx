@@ -1,8 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { Root } from "./Root";
 import { selectBackend } from "./data";
+import { Root } from "./Root";
+
 import "./styles.css";
 
 const root = document.getElementById("root");

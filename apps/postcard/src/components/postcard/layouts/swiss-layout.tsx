@@ -1,4 +1,5 @@
 import type { PostcardContent } from "@/types/config";
+
 import { GridLines } from "../shared/grid-lines";
 
 interface SwissLayoutProps {

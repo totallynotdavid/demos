@@ -1,7 +1,7 @@
 <script lang="ts">
-import Header from "$lib/components/layout/Header.svelte";
+  import Header from "$lib/components/layout/Header.svelte";
 
-let { children } = $props();
+  let { children } = $props();
 </script>
 
 <svelte:head>
@@ -11,7 +11,7 @@ let { children } = $props();
 <div class="container">
   <Header />
   {@render children()}
-  
+
   <footer>
     <p>
       Built with <a href="https://svelte.dev/">Svelte</a> · Powered by curiosity
@@ -21,17 +21,18 @@ let { children } = $props();
 
 <style>
   @font-face {
-    font-family: 'Kosugi';
+    font-family: "Kosugi";
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('@fontsource/kosugi/files/kosugi-latin-400-normal.woff2') format('woff2');
+    src: url("@fontsource/kosugi/files/kosugi-latin-400-normal.woff2")
+      format("woff2");
   }
 
   :global(body) {
     background-color: #fff;
     color: #000;
-    font-family: 'Kosugi', sans-serif;
+    font-family: "Kosugi", sans-serif;
     font-size: 1.1rem;
     line-height: 1.6;
     margin: 0;

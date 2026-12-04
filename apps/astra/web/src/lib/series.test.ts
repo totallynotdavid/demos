@@ -7,7 +7,11 @@ type Reading = components["schemas"]["Reading"];
 type Source = components["schemas"]["Source"];
 
 let seq = 0;
-function reading(tMs: number, hr: number | null, source: Source = "LIVE"): Reading {
+function reading(
+  tMs: number,
+  hr: number | null,
+  source: Source = "LIVE",
+): Reading {
   seq += 1;
   return {
     schema_version: "1.0",
@@ -27,7 +31,10 @@ function reading(tMs: number, hr: number | null, source: Source = "LIVE"): Readi
       accel_max_m_s2: 10,
       accel_mean_m_s2: 9.8,
     },
-    quality: { ppg_contact: hr === null ? "lost" : "ok", motion_artifact: false },
+    quality: {
+      ppg_contact: hr === null ? "lost" : "ok",
+      motion_artifact: false,
+    },
     missing: hr === null ? { heart_rate_bpm: "no_contact" } : {},
   };
 }
@@ -35,7 +42,11 @@ function reading(tMs: number, hr: number | null, source: Source = "LIVE"): Readi
 describe("toSeries", () => {
   it("keeps null values as gaps instead of zeroes", () => {
     const now = 1_000_000;
-    const readings = [reading(now - 3000, 70), reading(now - 2000, null), reading(now - 1000, 72)];
+    const readings = [
+      reading(now - 3000, 70),
+      reading(now - 2000, null),
+      reading(now - 1000, 72),
+    ];
     const series = toSeries(readings, "heart_rate_bpm", now);
     expect(series.map((p) => p.value)).toEqual([70, null, 72]);
   });
@@ -64,7 +75,9 @@ describe("splitBySource", () => {
     ]);
     expect(groups).toHaveLength(2);
     for (const group of groups) {
-      expect(new Set(group.readings.map((r) => r.source))).toEqual(new Set([group.source]));
+      expect(new Set(group.readings.map((r) => r.source))).toEqual(
+        new Set([group.source]),
+      );
     }
     const live = groups.find((g) => g.source === "LIVE");
     expect(live?.readings).toHaveLength(2);

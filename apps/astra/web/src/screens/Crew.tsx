@@ -2,9 +2,9 @@ import { CrewCard } from "../components/CrewCard";
 import { PageHead } from "../components/PageHead";
 import { SourceBadge } from "../components/SourceBadge";
 import { EmptyView, ErrorView, LoadingView } from "../components/StateView";
-import { describeHealth, toneClass } from "../health";
 import type { CrewState } from "../data/crew";
 import type { DashboardState } from "../data/store";
+import { describeHealth, toneClass } from "../health";
 
 export function Crew({
   state,
@@ -16,14 +16,17 @@ export function Crew({
   recorded?: boolean;
 }) {
   if (crew.phase === "error") {
-    return <ErrorView message={crew.error ?? "No se pudo cargar la tripulación."} />;
+    return (
+      <ErrorView message={crew.error ?? "No se pudo cargar la tripulación."} />
+    );
   }
   if (crew.phase === "loading") return <LoadingView />;
   if (crew.members.length === 0) {
     return (
       <EmptyView title="Sin tripulación registrada">
-        Cuando la misión registre su tripulación, aquí aparece una tarjeta por persona con su
-        dispositivo, sus últimas mediciones y sus alertas abiertas.
+        Cuando la misión registre su tripulación, aquí aparece una tarjeta por
+        persona con su dispositivo, sus últimas mediciones y sus alertas
+        abiertas.
       </EmptyView>
     );
   }
@@ -50,7 +53,9 @@ export function Crew({
       <PageHead
         title="Tripulación"
         note={note}
-        aside={uniform && !recorded ? <SourceBadge source={uniform} /> : undefined}
+        aside={
+          uniform && !recorded ? <SourceBadge source={uniform} /> : undefined
+        }
       />
       {problems.length > 0 && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -64,7 +69,8 @@ export function Crew({
       <div className="stagger grid gap-4 sm:grid-cols-2">
         {crew.members.map((member, i) => {
           const link = crew.latest[member.id];
-          const device = state.devices.find((d) => d.device_id === link?.deviceId) ?? null;
+          const device =
+            state.devices.find((d) => d.device_id === link?.deviceId) ?? null;
           const mixed = uniform === null;
           return (
             <CrewCard

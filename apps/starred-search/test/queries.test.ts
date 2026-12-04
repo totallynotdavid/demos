@@ -1,5 +1,6 @@
 import { validate } from "@octokit/graphql-schema";
 import { describe, expect, it } from "vitest";
+
 import {
   LIST_ITEMS_QUERY,
   LISTS_QUERY,

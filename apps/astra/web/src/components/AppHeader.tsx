@@ -29,14 +29,17 @@ function links(user: User, replayOnly: boolean): NavLink[] {
     { hash: "#/alertas", label: "Alertas" },
     { hash: "#/senales", label: "Señales" },
     { hash: "#/laboratorios", label: "Laboratorios" },
-    ...(canReplay(user, replayOnly) ? [{ hash: "#/sesiones", label: "Sesiones" }] : []),
+    ...(canReplay(user, replayOnly)
+      ? [{ hash: "#/sesiones", label: "Sesiones" }]
+      : []),
     { hash: "#/metodo", label: "Método", quiet: true },
   ];
 }
 
 function active(route: string, hash: string): boolean {
   const current = route === "" ? "#/" : route;
-  if (hash === "#/") return current === "#/" || current === "#" || current.startsWith("#/crew/");
+  if (hash === "#/")
+    return current === "#/" || current === "#" || current.startsWith("#/crew/");
   return current.startsWith(hash);
 }
 
@@ -87,12 +90,20 @@ export function AppHeader({
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-3">
-          {channel !== "open" && <output className="text-xs text-review">Reconectando…</output>}
+          {channel !== "open" && (
+            <output className="text-xs text-review">Reconectando…</output>
+          )}
           {replay !== "idle" && <LinkPill status={device} replay={replay} />}
           {onLogout && (
             <div className="flex items-center gap-2">
-              <span className="hidden text-sm text-text md:inline">{user.username}</span>
-              <Button variant="ghost" className="h-8 px-2.5 text-sm" onClick={onLogout}>
+              <span className="hidden text-sm text-text md:inline">
+                {user.username}
+              </span>
+              <Button
+                variant="ghost"
+                className="h-8 px-2.5 text-sm"
+                onClick={onLogout}
+              >
                 Cerrar sesión
               </Button>
             </div>

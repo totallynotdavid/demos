@@ -50,7 +50,9 @@ export function MetricCard({
     ? Math.max(0, Math.floor((now - Date.parse(reading.received_at)) / 60000))
     : 0;
   const footnote = outdated
-    ? [staleAgeText(minutes), reason ? missingReasonText[reason] : null].filter(Boolean).join(" ")
+    ? [staleAgeText(minutes), reason ? missingReasonText[reason] : null]
+        .filter(Boolean)
+        .join(" ")
     : reason
       ? missingReasonText[reason]
       : "";

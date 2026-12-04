@@ -1,20 +1,21 @@
 <script lang="ts">
-import { page } from "$app/state";
-import { searchState } from "$lib/state/search.svelte";
-import SearchCount from "../search/SearchCount.svelte";
+  import { page } from "$app/state";
+  import { searchState } from "$lib/state/search.svelte";
 
-let searchInput: HTMLInputElement;
+  import SearchCount from "../search/SearchCount.svelte";
 
-function activateSearch() {
-  searchState.isActive = true;
-  setTimeout(() => searchInput?.focus(), 0);
-}
+  let searchInput: HTMLInputElement;
 
-function deactivateSearch() {
-  if (!searchState.query) {
-    searchState.isActive = false;
+  function activateSearch() {
+    searchState.isActive = true;
+    setTimeout(() => searchInput?.focus(), 0);
   }
-}
+
+  function deactivateSearch() {
+    if (!searchState.query) {
+      searchState.isActive = false;
+    }
+  }
 </script>
 
 <nav>

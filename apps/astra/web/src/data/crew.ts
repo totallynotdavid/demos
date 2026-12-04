@@ -64,7 +64,11 @@ function indexFindings(runs: ModelRun[]): Record<number, FindingRef> {
   const index: Record<number, FindingRef> = {};
   for (const run of runs) {
     for (const finding of run.findings) {
-      index[finding.id] = { finding, modality: run.modality, model_name: run.model_name };
+      index[finding.id] = {
+        finding,
+        modality: run.modality,
+        model_name: run.model_name,
+      };
     }
   }
   return index;
@@ -105,7 +109,10 @@ export class CrewStore implements CrewSink {
       next.findings = indexFindings(patch.runs);
     }
     if (patch.findings)
-      next.findings = { ...(next.findings ?? this.state.findings), ...patch.findings };
+      next.findings = {
+        ...(next.findings ?? this.state.findings),
+        ...patch.findings,
+      };
     this.set(next);
   }
 
@@ -117,18 +124,23 @@ export class CrewStore implements CrewSink {
         this.set({
           latest: {
             ...this.state.latest,
-            [member]: { deviceId: message.reading.device_id, reading: message.reading },
+            [member]: {
+              deviceId: message.reading.device_id,
+              reading: message.reading,
+            },
           },
         });
         break;
       }
       case "model_run": {
         const run = message.model_run;
-        const runs = [...this.state.runs.filter((known) => known.id !== run.id), run].sort(
-          newestFirst,
-        );
+        const runs = [
+          ...this.state.runs.filter((known) => known.id !== run.id),
+          run,
+        ].sort(newestFirst);
         const findings = { ...this.state.findings };
-        for (const old of this.state.runs.find((known) => known.id === run.id)?.findings ?? []) {
+        for (const old of this.state.runs.find((known) => known.id === run.id)
+          ?.findings ?? []) {
           delete findings[old.id];
         }
         this.set({
@@ -158,7 +170,12 @@ export class CrewStore implements CrewSink {
       readings: [],
       error: null,
     };
-    this.set({ assessments: { ...this.state.assessments, [key]: { ...current, ...entry } } });
+    this.set({
+      assessments: {
+        ...this.state.assessments,
+        [key]: { ...current, ...entry },
+      },
+    });
   }
 
   async loadAssessment(
@@ -180,11 +197,22 @@ export class CrewStore implements CrewSink {
         Date.parse(assessment.end) - CHART_WINDOW_MS,
       );
       const series = deviceId
-        ? await api.readings(deviceId, new Date(chartStart).toISOString(), CHART_LIMIT)
+        ? await api.readings(
+            deviceId,
+            new Date(chartStart).toISOString(),
+            CHART_LIMIT,
+          )
         : [];
-      const readings = series.filter((reading) => reading.crew_member_id === memberId);
+      const readings = series.filter(
+        (reading) => reading.crew_member_id === memberId,
+      );
       if (!this.latest(`assessment:${key}`, request)) return;
-      this.setAssessment(key, { phase: "ready", assessment, readings, error: null });
+      this.setAssessment(key, {
+        phase: "ready",
+        assessment,
+        readings,
+        error: null,
+      });
     } catch (error) {
       if (!this.latest(`assessment:${key}`, request)) return;
       const detail = error instanceof Error ? error.message : String(error);
@@ -226,7 +254,9 @@ export class CrewStore implements CrewSink {
     if (ref && this.latest(topic, request)) {
       const runs = this.state.runs.map((run) => ({
         ...run,
-        findings: run.findings.map((known) => (known.id === findingId ? finding : known)),
+        findings: run.findings.map((known) =>
+          known.id === findingId ? finding : known,
+        ),
       }));
       this.set({
         runs,

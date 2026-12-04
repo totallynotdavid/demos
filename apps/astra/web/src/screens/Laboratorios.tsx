@@ -36,7 +36,11 @@ export function Laboratorios({
         aside={
           <SegmentedNav label="Laboratorio">
             {tabs.map((t) => (
-              <SegmentedLink key={t.id} href={`#/laboratorios/${t.id}`} active={t.id === active}>
+              <SegmentedLink
+                key={t.id}
+                href={`#/laboratorios/${t.id}`}
+                active={t.id === active}
+              >
                 {t.label}
               </SegmentedLink>
             ))}
@@ -45,10 +49,20 @@ export function Laboratorios({
       />
       <div key={active} className="page-enter">
         {active === "vision" && (
-          <Vision crew={crew} store={store} source={source} reviewer={reviewer} />
+          <Vision
+            crew={crew}
+            store={store}
+            source={source}
+            reviewer={reviewer}
+          />
         )}
         {active === "audio" && (
-          <Audio crew={crew} store={store} source={source} reviewer={reviewer} />
+          <Audio
+            crew={crew}
+            store={store}
+            source={source}
+            reviewer={reviewer}
+          />
         )}
         {active === "evaluacion" && <Evaluation crew={crew} source={source} />}
       </div>

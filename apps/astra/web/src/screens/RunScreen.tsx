@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 
-import { laneTitle, RunTimeline } from "../components/RunTimeline";
 import { FindingRow } from "../components/FindingRow";
+import { laneTitle, RunTimeline } from "../components/RunTimeline";
 import { SourceBadge } from "../components/SourceBadge";
 import { EmptyView, ErrorView, LoadingView } from "../components/StateView";
 import { Badge } from "../components/ui/badge";
@@ -21,7 +21,8 @@ const statusVariant = {
 
 const stateText = {
   failed: "El modelo no terminó esta ejecución. No hay hallazgos que revisar.",
-  unavailable: "El modelo no estaba disponible en esta ejecución. No hay hallazgos que revisar.",
+  unavailable:
+    "El modelo no estaba disponible en esta ejecución. No hay hallazgos que revisar.",
 } as const;
 
 export interface RunScreenCopy {
@@ -63,8 +64,12 @@ function RunItem({
         }`}
       >
         <span className="text-sm text-text">{runLabel(run)}</span>
-        <span className="text-xs text-muted tabular-nums">{formatDateTime(run.started_at)}</span>
-        {showModel && <span className="text-xs text-muted">{modelOf(run)}</span>}
+        <span className="text-xs text-muted tabular-nums">
+          {formatDateTime(run.started_at)}
+        </span>
+        {showModel && (
+          <span className="text-xs text-muted">{modelOf(run)}</span>
+        )}
         {showSource && (
           <span>
             <SourceBadge source={run.source} />
@@ -95,21 +100,34 @@ export function RunScreen({
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const api = source.crew;
   if (crew.phase === "error") {
-    return <ErrorView message={crew.error ?? "No se pudieron cargar las ejecuciones."} />;
+    return (
+      <ErrorView
+        message={crew.error ?? "No se pudieron cargar las ejecuciones."}
+      />
+    );
   }
   if (!api) {
-    return <EmptyView title={`${copy.title} no disponible`}>{copy.unavailable}</EmptyView>;
+    return (
+      <EmptyView title={`${copy.title} no disponible`}>
+        {copy.unavailable}
+      </EmptyView>
+    );
   }
   if (crew.phase === "loading") return <LoadingView />;
   const runs = runsOf(crew.runs, modality);
   if (runs.length === 0) {
-    return <EmptyView title={`Sin ejecuciones de ${copy.title}`}>{copy.empty}</EmptyView>;
+    return (
+      <EmptyView title={`Sin ejecuciones de ${copy.title}`}>
+        {copy.empty}
+      </EmptyView>
+    );
   }
   const run = runs.find((candidate) => candidate.id === selectedId) ?? runs[0];
   if (!run) return null;
   const lanes = timeline(run, crew.members);
   const mixedModels = new Set(runs.map(modelOf)).size > 1;
-  const mixedSources = new Set(runs.map((candidate) => candidate.source)).size > 1;
+  const mixedSources =
+    new Set(runs.map((candidate) => candidate.source)).size > 1;
 
   return (
     <div className="grid gap-4 lg:grid-cols-[17rem_1fr]">
@@ -134,15 +152,20 @@ export function RunScreen({
             <CardTitle>{copy.runTitle}</CardTitle>
             {run.source !== "SYNTHETIC" && <SourceBadge source={run.source} />}
             {run.status !== "completed" && (
-              <Badge variant={statusVariant[run.status]}>{runStatusText[run.status]}</Badge>
+              <Badge variant={statusVariant[run.status]}>
+                {runStatusText[run.status]}
+              </Badge>
             )}
           </div>
           <p className="mt-1 text-sm text-muted">
             Inicio {formatDateTime(run.started_at)}.
-            {run.input_duration_s != null && ` Duración ${formatSeconds(run.input_duration_s)}.`}
+            {run.input_duration_s != null &&
+              ` Duración ${formatSeconds(run.input_duration_s)}.`}
           </p>
           {run.status !== "completed" && (
-            <output className="mt-2 block text-sm text-review">{stateText[run.status]}</output>
+            <output className="mt-2 block text-sm text-review">
+              {stateText[run.status]}
+            </output>
           )}
         </Card>
         {extra?.(run)}
@@ -155,7 +178,11 @@ export function RunScreen({
             <Card className="p-4">
               <CardTitle>Hallazgos</CardTitle>
               {lanes.lanes.map((lane) => (
-                <section key={lane.key} className="mt-3" aria-label={laneTitle(lane)}>
+                <section
+                  key={lane.key}
+                  className="mt-3"
+                  aria-label={laneTitle(lane)}
+                >
                   <h3 className="text-sm font-medium">{laneTitle(lane)}</h3>
                   <ul>
                     {lane.rows
@@ -172,7 +199,10 @@ export function RunScreen({
                           members={crew.members}
                           title={findingLabelText[finding.label]}
                           onPatch={
-                            reviewer ? (patch) => store.patchFinding(api, finding.id, patch) : null
+                            reviewer
+                              ? (patch) =>
+                                  store.patchFinding(api, finding.id, patch)
+                              : null
                           }
                         />
                       ))}
@@ -186,7 +216,8 @@ export function RunScreen({
           <Card className="p-4">
             <CardTitle>Sin hallazgos</CardTitle>
             <p className="mt-1 text-sm text-muted">
-              El modelo terminó y no encontró patrones que señalar en esta entrada.
+              El modelo terminó y no encontró patrones que señalar en esta
+              entrada.
             </p>
           </Card>
         )}

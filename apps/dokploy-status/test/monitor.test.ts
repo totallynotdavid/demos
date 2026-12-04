@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { computeSample } from "../src/monitor";
 import type { Snapshot } from "../src/stats";
 

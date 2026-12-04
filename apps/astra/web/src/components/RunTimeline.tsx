@@ -33,11 +33,16 @@ export function RunTimeline({ timeline }: { timeline: Timeline }) {
     <>
       <div aria-hidden="true">
         {timeline.lanes.map((lane) => (
-          <div key={lane.key} className="border-t border-border/50 py-2 first:border-t-0">
+          <div
+            key={lane.key}
+            className="border-t border-border/50 py-2 first:border-t-0"
+          >
             <p className="text-sm text-text">{laneTitle(lane)}</p>
             {lane.rows.map((row) => (
               <div key={row.label} className={`${columns} mt-1`}>
-                <span className="truncate text-xs text-muted">{findingLabelText[row.label]}</span>
+                <span className="truncate text-xs text-muted">
+                  {findingLabelText[row.label]}
+                </span>
                 <div className="relative h-4 rounded-sm bg-raised">
                   {row.bars.map((bar) => (
                     <span
@@ -72,7 +77,8 @@ export function RunTimeline({ timeline }: { timeline: Timeline }) {
       </div>
       {timeline.quiet.length > 0 && (
         <p className="mt-3 text-sm text-muted">
-          Sin hallazgos: {formatList(timeline.quiet.map((member) => member.code))}.
+          Sin hallazgos:{" "}
+          {formatList(timeline.quiet.map((member) => member.code))}.
         </p>
       )}
     </>

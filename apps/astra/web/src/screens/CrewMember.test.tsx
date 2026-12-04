@@ -1,5 +1,13 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { components } from "../contract/api";
@@ -68,7 +76,10 @@ const assessment: CrewAssessment = {
         confidence: 0.82,
         start_s: 0,
         end_s: 12,
-        evidence: { description: "Silencio de 12 s en el canal", media_ref: null },
+        evidence: {
+          description: "Silencio de 12 s en el canal",
+          media_ref: null,
+        },
         review_status: "pending",
       },
     },
@@ -83,7 +94,12 @@ const assessment: CrewAssessment = {
       confidence: null,
       evidence: null,
       review_status: null,
-      quality: { missing: [], motion_artifact: true, ppg_contact: "ok", source: "SYNTHETIC" },
+      quality: {
+        missing: [],
+        motion_artifact: true,
+        ppg_contact: "ok",
+        source: "SYNTHETIC",
+      },
     },
     {
       id: 3,
@@ -92,9 +108,17 @@ const assessment: CrewAssessment = {
       variables: ["speech"],
       origin: "finding",
       confidence: 0.82,
-      evidence: { description: "Silencio de 12 s en el canal", media_ref: null },
+      evidence: {
+        description: "Silencio de 12 s en el canal",
+        media_ref: null,
+      },
       review_status: "pending",
-      quality: { missing: [], motion_artifact: false, ppg_contact: null, source: "SYNTHETIC" },
+      quality: {
+        missing: [],
+        motion_artifact: false,
+        ppg_contact: null,
+        source: "SYNTHETIC",
+      },
     },
   ],
 };
@@ -171,8 +195,14 @@ describe("crew profile", () => {
   it("shows the assessment with baseline, findings, signal source and the public profile apart", async () => {
     const { store, crewApi } = setup(vi.fn(async () => assessment));
     await screen.findByText("Línea base");
-    expect(crewApi.readings).toHaveBeenCalledWith("astra-01", "2026-11-11T09:00:00.000Z", 8000);
-    expect(store.getSnapshot().assessments["m1|all"]?.readings.map((r) => r.id)).toEqual([1]);
+    expect(crewApi.readings).toHaveBeenCalledWith(
+      "astra-01",
+      "2026-11-11T09:00:00.000Z",
+      8000,
+    );
+    expect(
+      store.getSnapshot().assessments["m1|all"]?.readings.map((r) => r.id),
+    ).toEqual([1]);
     expect(screen.getByText("70.0 lpm")).toBeTruthy();
     expect(screen.getByText("Silencio de 12 s en el canal")).toBeTruthy();
     const patterns = screen.getByText("Patrones señalados").parentElement!;
@@ -183,26 +213,35 @@ describe("crew profile", () => {
     expect(screen.queryByText(/voz-1/)).toBeNull();
     expect(screen.getByText("Simulado")).toBeTruthy();
     expect(screen.queryByText("En vivo")).toBeNull();
-    expect(screen.getByText("Revisar").getAttribute("href")).toBe("#/alertas?member=m1");
+    expect(screen.getByText("Revisar").getAttribute("href")).toBe(
+      "#/alertas?member=m1",
+    );
 
     const profile = screen.getByText("Perfil público").parentElement!;
     expect(
-      within(profile).getByText("Datos públicos de la agencia, no mediciones de esta persona."),
+      within(profile).getByText(
+        "Datos públicos de la agencia, no mediciones de esta persona.",
+      ),
     ).toBeTruthy();
-    expect(within(profile).getByText("Fuente pública").getAttribute("href")).toBe(
-      "https://example.org/perfil",
-    );
+    expect(
+      within(profile).getByText("Fuente pública").getAttribute("href"),
+    ).toBe("https://example.org/perfil");
     expect(within(profile).queryByText("lpm")).toBeNull();
     expect(within(profile).queryByText("Biografía oficial.")).toBeNull();
   });
 
   it("asks for a window when the period changes", async () => {
-    const fn = vi.fn(async (_id: string, _start: string | null, _end: string | null) => assessment);
+    const fn = vi.fn(
+      async (_id: string, _start: string | null, _end: string | null) =>
+        assessment,
+    );
     setup(fn);
     await screen.findByText("Línea base");
     expect(fn).toHaveBeenLastCalledWith("m1", null, null);
     fireEvent.click(
-      within(screen.getByRole("group", { name: "Periodo de la evaluación" })).getByRole("button", {
+      within(
+        screen.getByRole("group", { name: "Periodo de la evaluación" }),
+      ).getByRole("button", {
         name: "30 minutos",
       }),
     );
@@ -212,7 +251,10 @@ describe("crew profile", () => {
   });
 
   it("reloads the assessment when a model run arrives", async () => {
-    const fn = vi.fn(async (_id: string, _start: string | null, _end: string | null) => assessment);
+    const fn = vi.fn(
+      async (_id: string, _start: string | null, _end: string | null) =>
+        assessment,
+    );
     const { store } = setup(fn);
     await screen.findByText("Línea base");
     const run: ModelRun = {

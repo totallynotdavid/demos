@@ -1,7 +1,9 @@
-import { useState } from "react";
-import { createRoot } from "react-dom/client";
-import "./index.css";
 import { Download } from "lucide-react";
+import { useState } from "react";
+
+import "./index.css";
+import { createRoot } from "react-dom/client";
+
 import { ConfigPanel } from "@/components/editor/config-panel";
 import { ViewToolbar } from "@/components/editor/view-toolbar";
 import { PostcardCanvas } from "@/components/postcard/postcard-canvas";

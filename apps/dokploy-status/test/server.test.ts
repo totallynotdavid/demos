@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, test } from "bun:test";
+
 import { createServer } from "../src/server";
 
 const server = createServer(0);

@@ -4,6 +4,7 @@
 //                     [--authenticated 5000] [--window <seconds to reset>]
 //   VITE_GITHUB_API_URL=http://127.0.0.1:4010 bun run dev
 import { parseArgs } from "node:util";
+
 import { FakeGitHub, makeStars } from "./fake-github";
 
 const { values } = parseArgs({

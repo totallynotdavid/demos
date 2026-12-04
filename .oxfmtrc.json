@@ -1,5 +1,18 @@
 {
   "printWidth": 80,
   "proseWrap": "always",
-  "ignorePatterns": ["**/.agents/**", "**/.claude/**"]
+  "sortImports": true,
+  "svelte": true,
+  "ignorePatterns": [
+    "**/.agents/**",
+    "**/.claude/**",
+    "**/.devin/**",
+    "**/skills-lock.json",
+    "**/*.svg",
+    "**/*.toml",
+    "apps/asistencia/test/fixtures/**",
+    "apps/astra/contract/openapi.json",
+    "apps/astra/server/fixtures/**",
+    "apps/cronbach-lab/results/**"
+  ]
 }

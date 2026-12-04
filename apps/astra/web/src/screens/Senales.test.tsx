@@ -34,7 +34,10 @@ const reading: Reading = {
   missing: {},
 };
 
-function insight(seq: number, reason: Insight["reason_codes"][number]): Insight {
+function insight(
+  seq: number,
+  reason: Insight["reason_codes"][number],
+): Insight {
   return {
     schema_version: "1.0",
     id: seq,
@@ -69,7 +72,13 @@ function dash(over: Partial<DashboardState> = {}): DashboardState {
     error: null,
     channel: "open",
     health: null,
-    devices: [{ device_id: "astra-01", status: "connected", last_seen_at: "2026-01-01T10:00:09Z" }],
+    devices: [
+      {
+        device_id: "astra-01",
+        status: "connected",
+        last_seen_at: "2026-01-01T10:00:09Z",
+      },
+    ],
     sessions: [],
     events: [],
     readings: [],
@@ -124,7 +133,10 @@ describe("signals analysis history", () => {
     view(
       dash({
         readings: [reading],
-        insights: [insight(1, "HR_ABOVE_PERSONAL_BASELINE"), insight(2, "FALL_PATTERN")],
+        insights: [
+          insight(1, "HR_ABOVE_PERSONAL_BASELINE"),
+          insight(2, "FALL_PATTERN"),
+        ],
         events: [event(1, "device_status", "El enlace se restableció")],
       }),
     );
@@ -139,17 +151,28 @@ describe("signals analysis history", () => {
   });
 
   it("keeps a long session short and puts open alerts before the history", () => {
-    const insights = Array.from({ length: 30 }, (_, i) => insight(i + 1, "FALL_PATTERN"));
-    const alert = { ...event(1, "alert", "Posible caída de AZ-1"), severity: "critical" as const };
+    const insights = Array.from({ length: 30 }, (_, i) =>
+      insight(i + 1, "FALL_PATTERN"),
+    );
+    const alert = {
+      ...event(1, "alert", "Posible caída de AZ-1"),
+      severity: "critical" as const,
+    };
     view(dash({ readings: [reading], insights, events: [alert] }));
 
-    expect(screen.getAllByText("Lo que este análisis no puede afirmar")).toHaveLength(1);
+    expect(
+      screen.getAllByText("Lo que este análisis no puede afirmar"),
+    ).toHaveLength(1);
     const history = screen.getByRole("list", { name: "Análisis anteriores" });
     expect(history.querySelectorAll("li")).toHaveLength(10);
-    expect(screen.getByText("Se muestran los 10 más recientes de 29.")).toBeTruthy();
+    expect(
+      screen.getByText("Se muestran los 10 más recientes de 29."),
+    ).toBeTruthy();
 
     const alerts = screen.getByText("Alertas abiertas");
-    const order = alerts.compareDocumentPosition(screen.getByText("Análisis anteriores"));
+    const order = alerts.compareDocumentPosition(
+      screen.getByText("Análisis anteriores"),
+    );
     expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -161,12 +184,19 @@ describe("signals analysis history", () => {
     view(dash({ readings: [reading], events }));
     expect(screen.getByText("Evento 15")).toBeTruthy();
     expect(screen.queryByText("Evento 5")).toBeNull();
-    expect(screen.getByText("Se muestran los 10 más recientes de 15.")).toBeTruthy();
+    expect(
+      screen.getByText("Se muestran los 10 más recientes de 15."),
+    ).toBeTruthy();
   });
 
   it("lists only the analyses of the wearer on screen", () => {
     const other = { ...insight(2, "HR_OUT_OF_RANGE"), device_id: "astra-02" };
-    view(dash({ readings: [reading], insights: [insight(1, "FALL_PATTERN"), other] }));
+    view(
+      dash({
+        readings: [reading],
+        insights: [insight(1, "FALL_PATTERN"), other],
+      }),
+    );
     expect(screen.queryByText(/fuera del rango esperado/)).toBeNull();
     expect(screen.getByText(/posible caída/)).toBeTruthy();
   });

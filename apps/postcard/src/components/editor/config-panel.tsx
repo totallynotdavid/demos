@@ -1,5 +1,7 @@
 import { RotateCcw } from "lucide-react";
+
 import type { LayoutId, PostcardConfig, PostcardStyle } from "@/types/config";
+
 import { ColorPicker } from "./controls/color-picker";
 import { Select } from "./controls/select";
 import { Slider } from "./controls/slider";

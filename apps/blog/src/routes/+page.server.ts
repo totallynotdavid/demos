@@ -1,4 +1,5 @@
 import type { Post } from "$lib/types";
+
 import type { PageServerLoad } from "./$types";
 
 interface PostMetadata {

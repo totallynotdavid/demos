@@ -8,7 +8,8 @@ const copy = {
   title: "Visión",
   empty:
     "Cuando el laboratorio de vídeo publique una ejecución, aparecerá aquí con sus hallazgos y su línea de tiempo.",
-  unavailable: "Esta fuente de datos no tiene servidor, así que no hay ejecuciones de vídeo.",
+  unavailable:
+    "Esta fuente de datos no tiene servidor, así que no hay ejecuciones de vídeo.",
   runTitle: "Análisis de vídeo",
 };
 

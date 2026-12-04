@@ -1,8 +1,10 @@
 import { Star } from "lucide-react";
 import { memo, useMemo } from "react";
+
 import { day, formatCount } from "@/lib/format";
 import { snippets } from "@/lib/search";
 import type { Repo } from "@/lib/types";
+
 import { Marked } from "./marked";
 
 interface Props {

@@ -4,6 +4,7 @@ import type { components } from "../contract/api";
 import type { CrewStore } from "../data/crew";
 import { useCrew } from "../data/crew";
 import type { CrewApi } from "../data/source";
+import { userRoleText } from "../lib/access";
 import {
   alertPriorityText,
   alertReasonText,
@@ -11,7 +12,6 @@ import {
   crewRoleText,
   findingLabelText,
 } from "../lib/copy";
-import { userRoleText } from "../lib/access";
 import { formatDateTime } from "../lib/format";
 import { FindingRow } from "./FindingRow";
 import { Badge } from "./ui/badge";
@@ -55,7 +55,9 @@ export function AlertCard({
 }) {
   const crew = useCrew(store);
   const live = crew.alerts.find((a) => a.id === alert.id) ?? alert;
-  const findings = alert.finding_ids.map((id) => crew.findings[id]).filter((f) => f !== undefined);
+  const findings = alert.finding_ids
+    .map((id) => crew.findings[id])
+    .filter((f) => f !== undefined);
   const reviews = crew.reviews[alert.id];
   const [status, setStatus] = useState<AlertStatus>(
     alert.status === "resolved" ? "resolved" : "acknowledged",
@@ -78,7 +80,11 @@ export function AlertCard({
       setComment("");
       setAction("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "No se pudo registrar la revisión.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "No se pudo registrar la revisión.",
+      );
     } finally {
       setBusy(false);
     }
@@ -87,13 +93,17 @@ export function AlertCard({
   return (
     <Card className="p-5">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="text-base font-medium text-text">{alertReasonText(alert.reason)}</h2>
+        <h2 className="text-base font-medium text-text">
+          {alertReasonText(alert.reason)}
+        </h2>
         <Badge variant={priorityVariant[alert.priority]}>
           <span className="sr-only">Prioridad </span>
           {alertPriorityText[alert.priority]}
         </Badge>
         {live.status !== "open" && (
-          <Badge variant={statusVariant[live.status]}>{alertStatusText[live.status]}</Badge>
+          <Badge variant={statusVariant[live.status]}>
+            {alertStatusText[live.status]}
+          </Badge>
         )}
         <span className="ml-auto text-xs text-muted tabular-nums">
           {formatDateTime(alert.created_at)}
@@ -112,9 +122,15 @@ export function AlertCard({
               refData={ref}
               members={members}
               title={
-                ref.finding.label === alert.reason ? undefined : findingLabelText[ref.finding.label]
+                ref.finding.label === alert.reason
+                  ? undefined
+                  : findingLabelText[ref.finding.label]
               }
-              onPatch={reviewer ? (patch) => store.patchFinding(api, ref.finding.id, patch) : null}
+              onPatch={
+                reviewer
+                  ? (patch) => store.patchFinding(api, ref.finding.id, patch)
+                  : null
+              }
             />
           ))}
         </ul>
@@ -127,7 +143,10 @@ export function AlertCard({
           <form onSubmit={(e) => void submit(e)} className="mt-2">
             <p className="text-xs text-muted">Se registra como {reviewer}.</p>
             <div className="mt-2">
-              <label htmlFor={`status-${alert.id}`} className="mb-1 block text-sm text-muted">
+              <label
+                htmlFor={`status-${alert.id}`}
+                className="mb-1 block text-sm text-muted"
+              >
                 Nuevo estado
               </label>
               <select
@@ -142,7 +161,10 @@ export function AlertCard({
               </select>
             </div>
             <div className="mt-3">
-              <label htmlFor={`comment-${alert.id}`} className="mb-1 block text-sm text-muted">
+              <label
+                htmlFor={`comment-${alert.id}`}
+                className="mb-1 block text-sm text-muted"
+              >
                 Comentario
               </label>
               <textarea
@@ -154,7 +176,10 @@ export function AlertCard({
               />
             </div>
             <div className="mt-3">
-              <label htmlFor={`action-${alert.id}`} className="mb-1 block text-sm text-muted">
+              <label
+                htmlFor={`action-${alert.id}`}
+                className="mb-1 block text-sm text-muted"
+              >
                 Acción tomada (opcional)
               </label>
               <input
@@ -185,13 +210,17 @@ export function AlertCard({
                   <Badge variant={statusVariant[review.status]}>
                     {alertStatusText[review.status]}
                   </Badge>
-                  <span className="text-text">{userRoleText[review.actor_role]}</span>
+                  <span className="text-text">
+                    {userRoleText[review.actor_role]}
+                  </span>
                   <span className="text-xs text-muted tabular-nums">
                     {formatDateTime(review.created_at)}
                   </span>
                 </div>
                 <p className="mt-1 text-muted">{review.comment}</p>
-                {review.action && <p className="text-muted">Acción: {review.action}</p>}
+                {review.action && (
+                  <p className="text-muted">Acción: {review.action}</p>
+                )}
               </li>
             ))}
           </ul>

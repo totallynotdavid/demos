@@ -1,6 +1,6 @@
-import type { components } from "../contract/api";
 import { PageHead } from "../components/PageHead";
 import { Card, CardTitle } from "../components/ui/card";
+import type { components } from "../contract/api";
 import { reasonCodeText, ruleThresholdText } from "../lib/copy";
 
 type ReasonCode = components["schemas"]["ReasonCode"];
@@ -60,7 +60,9 @@ export function Metodo({ replayOnly }: { replayOnly: boolean }) {
               <div key={sensor.chip} className="py-3 first:pt-0 last:pb-0">
                 <dt className="flex items-baseline gap-2 text-sm">
                   <span className="font-medium">{sensor.measures}</span>
-                  <span className="text-xs text-muted tabular-nums">{sensor.chip}</span>
+                  <span className="text-xs text-muted tabular-nums">
+                    {sensor.chip}
+                  </span>
                 </dt>
                 <dd className="mt-1 text-sm text-muted">{sensor.how}</dd>
               </div>
@@ -79,7 +81,8 @@ export function Metodo({ replayOnly }: { replayOnly: boolean }) {
       <Card>
         <CardTitle>Reglas que marcan un patrón para revisar</CardTitle>
         <p className="mt-1 text-sm text-muted">
-          Cada umbral es una señal para que una persona revise. No es un límite clínico.
+          Cada umbral es una señal para que una persona revise. No es un límite
+          clínico.
         </p>
         <table className="mt-3 w-full text-sm">
           <thead>
@@ -90,7 +93,10 @@ export function Metodo({ replayOnly }: { replayOnly: boolean }) {
           </thead>
           <tbody>
             {rules.map((code) => (
-              <tr key={code} className="border-b border-border/60 align-top last:border-0">
+              <tr
+                key={code}
+                className="border-b border-border/60 align-top last:border-0"
+              >
                 <td className="py-2 pr-4">{reasonCodeText[code]}</td>
                 <td className="py-2 text-muted">{ruleThresholdText[code]}</td>
               </tr>
@@ -110,16 +116,21 @@ export function Metodo({ replayOnly }: { replayOnly: boolean }) {
         <Card className="h-fit">
           <CardTitle>De dónde vienen los datos</CardTitle>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
-            <li>Una sesión simulada viene del simulador de ASTRA y se marca como Simulado.</li>
-            <li>Una sesión grabada con la placa real se marca como Repetición.</li>
             <li>
-              Solo una lectura que llega de la placa en el momento en que se mide se marca como En
-              vivo.
+              Una sesión simulada viene del simulador de ASTRA y se marca como
+              Simulado.
+            </li>
+            <li>
+              Una sesión grabada con la placa real se marca como Repetición.
+            </li>
+            <li>
+              Solo una lectura que llega de la placa en el momento en que se
+              mide se marca como En vivo.
             </li>
             {replayOnly && (
               <li>
-                En este sitio todas las sesiones son simuladas o grabadas. Ninguna es una medición
-                en vivo.
+                En este sitio todas las sesiones son simuladas o grabadas.
+                Ninguna es una medición en vivo.
               </li>
             )}
           </ul>

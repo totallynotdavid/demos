@@ -1,5 +1,6 @@
 import type OpenAI from "openai";
 import { toFile } from "openai";
+
 import type { Audio } from "./types.ts";
 
 export const MODELO_VOZ = "whisper-large-v3";

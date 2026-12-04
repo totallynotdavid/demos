@@ -6,7 +6,8 @@ const copy = {
   title: "Audio",
   empty:
     "Cuando el laboratorio de audio publique una ejecución, aparecerá aquí con sus hallazgos y su línea de tiempo.",
-  unavailable: "Esta fuente de datos no tiene servidor, así que no hay ejecuciones de audio.",
+  unavailable:
+    "Esta fuente de datos no tiene servidor, así que no hay ejecuciones de audio.",
   runTitle: "Análisis de audio",
 };
 

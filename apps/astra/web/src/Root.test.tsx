@@ -1,11 +1,17 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Root } from "./Root";
 import type { Backend } from "./data";
 import { LoginRefused, type AuthApi } from "./data/auth";
 import type { AstraSource, Sink, User } from "./data/source";
+import { Root } from "./Root";
 
 afterEach(() => {
   cleanup();
@@ -62,8 +68,12 @@ describe("sign in", () => {
     render(<Root backend={backendWith(auth)} />);
 
     await screen.findByRole("heading", { name: "Iniciar sesión" });
-    fireEvent.change(screen.getByLabelText("Usuario"), { target: { value: " doctor " } });
-    fireEvent.change(screen.getByLabelText("Contraseña"), { target: { value: "secreto-1234" } });
+    fireEvent.change(screen.getByLabelText("Usuario"), {
+      target: { value: " doctor " },
+    });
+    fireEvent.change(screen.getByLabelText("Contraseña"), {
+      target: { value: "secreto-1234" },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Iniciar sesión" }));
 
     await screen.findByRole("button", { name: "Cerrar sesión" });
@@ -82,18 +92,32 @@ describe("sign in", () => {
     render(<Root backend={backendWith(auth)} />);
 
     await screen.findByLabelText("Usuario");
-    fireEvent.change(screen.getByLabelText("Usuario"), { target: { value: "doctor" } });
-    fireEvent.change(screen.getByLabelText("Contraseña"), { target: { value: "mala" } });
+    fireEvent.change(screen.getByLabelText("Usuario"), {
+      target: { value: "doctor" },
+    });
+    fireEvent.change(screen.getByLabelText("Contraseña"), {
+      target: { value: "mala" },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Iniciar sesión" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert.textContent).toContain("El usuario o la contraseña no coinciden");
-    expect((screen.getByLabelText("Usuario") as HTMLInputElement).value).toBe("doctor");
-    expect((screen.getByLabelText("Contraseña") as HTMLInputElement).value).toBe("");
+    expect(alert.textContent).toContain(
+      "El usuario o la contraseña no coinciden",
+    );
+    expect((screen.getByLabelText("Usuario") as HTMLInputElement).value).toBe(
+      "doctor",
+    );
+    expect(
+      (screen.getByLabelText("Contraseña") as HTMLInputElement).value,
+    ).toBe("");
   });
 
   it("goes straight to the workspace when the session is still valid", async () => {
-    const auth: AuthApi = { me: async () => doctor, login: vi.fn(), logout: vi.fn() };
+    const auth: AuthApi = {
+      me: async () => doctor,
+      login: vi.fn(),
+      logout: vi.fn(),
+    };
     render(<Root backend={backendWith(auth)} />);
     await screen.findByRole("button", { name: "Cerrar sesión" });
     expect(screen.queryByLabelText("Contraseña")).toBeNull();
@@ -105,10 +129,16 @@ describe("sign out", () => {
     const logout = vi.fn(async () => {});
     const stop = vi.fn();
     const auth: AuthApi = { me: async () => doctor, login: vi.fn(), logout };
-    const backend: Backend = { auth, user: null, createSource: () => emptySource(stop) };
+    const backend: Backend = {
+      auth,
+      user: null,
+      createSource: () => emptySource(stop),
+    };
     render(<Root backend={backend} />);
 
-    fireEvent.click(await screen.findByRole("button", { name: "Cerrar sesión" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Cerrar sesión" }),
+    );
 
     await screen.findByLabelText("Contraseña");
     expect(logout).toHaveBeenCalledOnce();
@@ -117,7 +147,11 @@ describe("sign out", () => {
 
   it("returns to the sign in screen when the server ends the session", async () => {
     let end: () => void = () => {};
-    const auth: AuthApi = { me: async () => doctor, login: vi.fn(), logout: vi.fn() };
+    const auth: AuthApi = {
+      me: async () => doctor,
+      login: vi.fn(),
+      logout: vi.fn(),
+    };
     const backend: Backend = {
       auth,
       user: null,
@@ -131,14 +165,20 @@ describe("sign out", () => {
 
     end();
 
-    await waitFor(() => expect(screen.getByLabelText("Contraseña")).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getByLabelText("Contraseña")).toBeTruthy(),
+    );
   });
 });
 
 describe("no accounts", () => {
   it("opens the workspace as the fixed user, with no sign out", async () => {
     const jury: User = { ...doctor, username: "jurado", role: "jury" };
-    const backend: Backend = { auth: null, user: jury, createSource: () => emptySource() };
+    const backend: Backend = {
+      auth: null,
+      user: jury,
+      createSource: () => emptySource(),
+    };
     render(<Root backend={backend} />);
     await screen.findByRole("navigation", { name: "Pantallas" });
     expect(screen.queryByRole("button", { name: "Cerrar sesión" })).toBeNull();

@@ -8,7 +8,9 @@ export const userRoleText: Record<UserRole, string> = {
 };
 
 export function reviewerLabel(user: User): string | null {
-  return user.role === "admin" || user.role === "doctor" ? userRoleText[user.role] : null;
+  return user.role === "admin" || user.role === "doctor"
+    ? userRoleText[user.role]
+    : null;
 }
 
 export function canReplay(user: User, replayOnly: boolean): boolean {

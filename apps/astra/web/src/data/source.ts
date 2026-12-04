@@ -62,10 +62,17 @@ export interface CrewPatch extends Partial<CrewSnapshot> {
 }
 
 export interface CrewApi {
-  assessment(memberId: string, start: string | null, end: string | null): Promise<CrewAssessment>;
+  assessment(
+    memberId: string,
+    start: string | null,
+    end: string | null,
+  ): Promise<CrewAssessment>;
   readings(deviceId: string, start: string, limit: number): Promise<Reading[]>;
   reviews(alertId: number): Promise<AlertReview[]>;
-  postReview(alertId: number, request: AlertReviewRequest): Promise<AlertReview>;
+  postReview(
+    alertId: number,
+    request: AlertReviewRequest,
+  ): Promise<AlertReview>;
   patchFinding(findingId: number, patch: FindingPatch): Promise<Finding>;
 }
 

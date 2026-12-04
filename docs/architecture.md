@@ -12,7 +12,8 @@ apps/astra/tools/     astra's contract type generator
 apps/caserita/server  caserita's Bun server package
 apps/caserita/web     caserita's Cloudflare Worker package
 package.json          the Bun workspace and the repository's scripts
-biome.json            lint and format rules for every app
+.oxlintrc.json        lint rules for every app
+.oxfmtrc.json         format settings for every app
 tsconfig.base.json    compiler options the TypeScript apps extend
 mise.toml             pinned tool versions
 bun.lock              the one lockfile
@@ -56,26 +57,23 @@ app opts in by defining the script in its `package.json`:
 | `build`     | every app except `dokploy-status`, which runs from source                                  |
 
 `lint` and `fix` run once over the whole repository, not per app. `lint` runs
-`biome check --error-on-warnings .` and checks Markdown and YAML with `oxfmt`.
-`fix` applies Biome's safe fixes and formats Markdown and YAML. `check` runs
-`lint`, `typecheck`, `test` and `build`. Only `fix` changes tracked files.
+`oxlint` and `oxfmt --check`. `fix` applies `oxlint`'s safe fixes and formats
+with `oxfmt`. `check` runs `lint`, `typecheck`, `test` and `build`. Only `fix`
+changes tracked files.
 
 ## Shared configuration
 
-- **Lint and format**: the root `biome.json` applies to every app. It reads
-  `.gitignore` and skips `.agents`, `.claude`, `.devin`, `skills-lock.json`,
-  Markdown, SCSS and SVG files. An app can relax rules in its own `biome.json`
-  with `"extends": "//"`. `blog`, `dev3pack2` and `tim-apple` do, and
-  `asistencia` skips its captured test fixtures; read their files for what they
-  change.
+- **Lint and format**: the root `.oxlintrc.json` and `.oxfmtrc.json` apply to
+  every app. Each lists the generated files, fixtures and vendored folders it
+  skips. A rule that differs for some files goes in `overrides` in
+  `.oxlintrc.json`.
 - **TypeScript**: each app's `tsconfig.json` extends `tsconfig.base.json`. The
   SvelteKit apps also extend `$app/tsconfig` and typecheck with `svelte-check`.
   The other apps typecheck with TypeScript 7. `svelte-check` and SvelteKit need
   the TypeScript 6 API, so `blog` and `tim-apple` install `typescript@~6`, and
   `blog` adds TypeScript 7 as `@typescript/native` for `svelte-check --tsgo`.
-- **Markdown and YAML**: `.oxfmtrc.json` sets the width and skips `.agents` and
-  `.claude`.
-- **Tools**: `mise.toml` pins `bun` and `node`. `bun.lock` pins Biome and oxfmt.
+- **Tools**: `mise.toml` pins `bun` and `node`. `package.json` pins `oxlint` and
+  `oxfmt`.
 
 ## asistencia: shared caches
 

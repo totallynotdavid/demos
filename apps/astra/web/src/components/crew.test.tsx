@@ -1,13 +1,21 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { components } from "../contract/api";
 import { CrewStore, useCrew } from "../data/crew";
 import type { AstraSource, CrewApi, Reading } from "../data/source";
 import type { DashboardState } from "../data/store";
-import { Crew } from "../screens/Crew";
 import { Alerts } from "../screens/Alerts";
+import { Crew } from "../screens/Crew";
 import { AlertCard } from "./AlertCard";
 
 type Alert = components["schemas"]["Alert"];
@@ -127,12 +135,16 @@ describe("crew overview", () => {
   it("shows a member without a device and no alerts", () => {
     const store = new CrewStore();
     store.syncCrew({
-      members: [{ ...member, id: "m2", code: "AZ-2", display_name: "Diego Salas" }],
+      members: [
+        { ...member, id: "m2", code: "AZ-2", display_name: "Diego Salas" },
+      ],
       alerts: [],
       latest: {},
       findings: {},
     });
-    render(<Crew state={{ ...dashState, devices: [] }} crew={store.getSnapshot()} />);
+    render(
+      <Crew state={{ ...dashState, devices: [] }} crew={store.getSnapshot()} />,
+    );
     expect(screen.getByText("Sin dispositivo")).toBeTruthy();
     expect(screen.getByText("Sin alertas")).toBeTruthy();
   });
@@ -145,7 +157,13 @@ describe("alert list", () => {
       members: [member],
       alerts: [
         { ...alert, id: 7, crew_member_id: "m1" },
-        { ...alert, id: 8, crew_member_id: null, reason: "UNOWNED_ALERT", finding_ids: [] },
+        {
+          ...alert,
+          id: 8,
+          crew_member_id: null,
+          reason: "UNOWNED_ALERT",
+          finding_ids: [],
+        },
       ],
       latest: {},
       findings: {},
@@ -160,20 +178,31 @@ describe("alert list", () => {
         reviewer="Diego"
       />,
     );
-    expect(screen.getAllByText("Registrar revisión", { selector: "h3" })).toHaveLength(2);
+    expect(
+      screen.getAllByText("Registrar revisión", { selector: "h3" }),
+    ).toHaveLength(2);
     fireEvent.click(
-      within(screen.getByRole("group", { name: "Filtrar por persona" })).getByRole("button", {
+      within(
+        screen.getByRole("group", { name: "Filtrar por persona" }),
+      ).getByRole("button", {
         name: "Sin asignar",
       }),
     );
-    expect(screen.getAllByText("Registrar revisión", { selector: "h3" })).toHaveLength(1);
+    expect(
+      screen.getAllByText("Registrar revisión", { selector: "h3" }),
+    ).toHaveLength(1);
     expect(screen.getByText("UNOWNED_ALERT")).toBeTruthy();
     expect(screen.queryByText("Patrón de posible caída")).toBeNull();
   });
 
   it("shows a review posted elsewhere when the alert status changes", async () => {
     const store = new CrewStore();
-    store.syncCrew({ members: [member], alerts: [alert], latest: {}, findings: {} });
+    store.syncCrew({
+      members: [member],
+      alerts: [alert],
+      latest: {},
+      findings: {},
+    });
     const remote = {
       id: 4,
       alert_id: 7,
@@ -185,7 +214,9 @@ describe("alert list", () => {
       created_at: "2026-11-11T10:09:00Z",
     };
     let trail: (typeof remote)[] = [];
-    const source = { crew: api({ reviews: vi.fn(async () => trail) }) } as AstraSource;
+    const source = {
+      crew: api({ reviews: vi.fn(async () => trail) }),
+    } as AstraSource;
     function Connected() {
       return (
         <Alerts
@@ -201,7 +232,9 @@ describe("alert list", () => {
     await waitFor(() => expect(source.crew?.reviews).toHaveBeenCalledTimes(1));
     expect(screen.queryByText("Revisado desde otra pantalla")).toBeNull();
     trail = [remote];
-    act(() => store.syncCrew({ alerts: [{ ...alert, status: "acknowledged" }] }));
+    act(() =>
+      store.syncCrew({ alerts: [{ ...alert, status: "acknowledged" }] }),
+    );
     await screen.findByText("Revisado desde otra pantalla");
   });
 });
@@ -239,7 +272,8 @@ describe("overlapping requests", () => {
     const store = crewStore();
     const resolvers: ((value: (typeof posted)[]) => void)[] = [];
     const reviews = vi.fn(
-      () => new Promise<(typeof posted)[]>((resolve) => resolvers.push(resolve)),
+      () =>
+        new Promise<(typeof posted)[]>((resolve) => resolvers.push(resolve)),
     );
     const first = store.loadReviews(api({ reviews }), 7);
     const second = store.loadReviews(api({ reviews }), 7);
@@ -253,14 +287,22 @@ describe("overlapping requests", () => {
   it("keeps the newest finding when two patches resolve out of order", async () => {
     const store = crewStore();
     const resolvers: ((value: Finding) => void)[] = [];
-    const patchFinding = vi.fn(() => new Promise<Finding>((resolve) => resolvers.push(resolve)));
-    const first = store.patchFinding(api({ patchFinding }), 3, { review_status: "dismissed" });
-    const second = store.patchFinding(api({ patchFinding }), 3, { review_status: "confirmed" });
+    const patchFinding = vi.fn(
+      () => new Promise<Finding>((resolve) => resolvers.push(resolve)),
+    );
+    const first = store.patchFinding(api({ patchFinding }), 3, {
+      review_status: "dismissed",
+    });
+    const second = store.patchFinding(api({ patchFinding }), 3, {
+      review_status: "confirmed",
+    });
     resolvers[1]?.({ ...finding, review_status: "confirmed" });
     await second;
     resolvers[0]?.({ ...finding, review_status: "dismissed" });
     await first;
-    expect(store.getSnapshot().findings[3]?.finding.review_status).toBe("confirmed");
+    expect(store.getSnapshot().findings[3]?.finding.review_status).toBe(
+      "confirmed",
+    );
   });
 });
 
@@ -294,7 +336,9 @@ describe("alert review", () => {
         reviewer={null}
       />,
     );
-    expect(screen.queryByText("Registrar revisión", { selector: "h3" })).toBeNull();
+    expect(
+      screen.queryByText("Registrar revisión", { selector: "h3" }),
+    ).toBeNull();
     expect(screen.queryByRole("button", { name: "Confirmar" })).toBeNull();
     expect(screen.getByText("Patrón de posible caída")).toBeTruthy();
     expect(screen.getByText("Silencio prolongado")).toBeTruthy();
@@ -317,7 +361,9 @@ describe("alert review", () => {
       actor_role: "doctor" as const,
       created_at: "2026-11-11T10:05:00Z",
     };
-    const postReview = vi.fn(async (_id: number, _req: AlertReviewRequest) => review);
+    const postReview = vi.fn(
+      async (_id: number, _req: AlertReviewRequest) => review,
+    );
     render(
       <AlertCard
         alert={alert}
@@ -336,7 +382,9 @@ describe("alert review", () => {
     fireEvent.change(screen.getByLabelText("Acción tomada (opcional)"), {
       target: { value: "Revisión visual" },
     });
-    const form = screen.getByRole("button", { name: "Registrar revisión" }).closest("form");
+    const form = screen
+      .getByRole("button", { name: "Registrar revisión" })
+      .closest("form");
     fireEvent.submit(form!);
     await waitFor(() => expect(postReview).toHaveBeenCalled());
     expect(postReview.mock.calls[0]?.[1]).toEqual({

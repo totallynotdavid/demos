@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+
 import { seededRng } from "./random.ts";
 
 const take = (seed: number, count: number) => {

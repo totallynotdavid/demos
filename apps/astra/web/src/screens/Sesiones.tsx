@@ -29,7 +29,9 @@ export function Sesiones({
   const [error, setError] = useState<string | null>(null);
   const sessions = source.replayOnly
     ? state.sessions
-    : [...state.sessions].sort((a, b) => Date.parse(b.started_at) - Date.parse(a.started_at));
+    : [...state.sessions].sort(
+        (a, b) => Date.parse(b.started_at) - Date.parse(a.started_at),
+      );
   const kinds = [...new Set(sessions.map((s) => s.source))];
   const uniform = kinds.length === 1 ? kinds[0] : null;
 
@@ -43,7 +45,9 @@ export function Sesiones({
         if (source.replayOnly) location.hash = "#/";
       })
       .catch((e: unknown) =>
-        setError(e instanceof Error ? e.message : "No se pudo iniciar la repetición."),
+        setError(
+          e instanceof Error ? e.message : "No se pudo iniciar la repetición.",
+        ),
       )
       .finally(() => setStarting(null));
   }
@@ -52,13 +56,22 @@ export function Sesiones({
     <div className="space-y-8">
       <PageHead
         title="Sesiones"
-        note={replay === "playing" ? replayPhaseText.playing : "Reproduce una sesión grabada."}
-        aside={uniform && !source.replayOnly ? <SourceBadge source={uniform} /> : undefined}
+        note={
+          replay === "playing"
+            ? replayPhaseText.playing
+            : "Reproduce una sesión grabada."
+        }
+        aside={
+          uniform && !source.replayOnly ? (
+            <SourceBadge source={uniform} />
+          ) : undefined
+        }
       />
       {sessions.length === 0 ? (
         <Card>
           <EmptyView title="Sin sesiones">
-            Cuando el servidor guarde una sesión, aquí puedes volver a reproducirla.
+            Cuando el servidor guarde una sesión, aquí puedes volver a
+            reproducirla.
           </EmptyView>
         </Card>
       ) : (
@@ -69,14 +82,21 @@ export function Sesiones({
             </span>
             <Segmented label="Velocidad">
               {source.speeds.map((s) => (
-                <SegmentedButton key={s} active={s === speed} onClick={() => setSpeed(s)}>
+                <SegmentedButton
+                  key={s}
+                  active={s === speed}
+                  onClick={() => setSpeed(s)}
+                >
                   {s}x
                 </SegmentedButton>
               ))}
             </Segmented>
           </div>
           {error && (
-            <p role="alert" className="border-b border-border px-5 py-3 text-sm text-critical">
+            <p
+              role="alert"
+              className="border-b border-border px-5 py-3 text-sm text-critical"
+            >
               {error}
             </p>
           )}
@@ -93,7 +113,10 @@ export function Sesiones({
                       ? formatDuration(session.started_at, session.ended_at)
                       : `${formatDateTime(session.started_at)} · ${
                           session.ended_at
-                            ? formatDuration(session.started_at, session.ended_at)
+                            ? formatDuration(
+                                session.started_at,
+                                session.ended_at,
+                              )
                             : "En curso"
                         }`}
                   </p>

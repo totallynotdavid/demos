@@ -1,7 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 
-import { chromium, type Browser, type Locator, type Page } from "playwright-core";
+import {
+  chromium,
+  type Browser,
+  type Locator,
+  type Page,
+} from "playwright-core";
 import { preview, type PreviewServer } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -31,7 +36,11 @@ beforeAll(async () => {
   page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.on("request", (request) => {
     const { pathname, protocol } = new URL(request.url());
-    if (pathname.startsWith("/api/") || pathname === "/health" || protocol.startsWith("ws")) {
+    if (
+      pathname.startsWith("/api/") ||
+      pathname === "/health" ||
+      protocol.startsWith("ws")
+    ) {
       backendRequests.push(request.url());
     }
   });
@@ -69,11 +78,15 @@ describe("the published demo, read from static files with no server", () => {
     await page.getByRole("heading", { name: "Valeria Ramos" }).waitFor();
     await see(page.getByText("Patrón de posible caída"));
     await see(page.getByText("Patrones señalados"));
-    await see(page.getByText(/Gráfica de frecuencia cardíaca de los últimos 4 minutos/));
+    await see(
+      page.getByText(/Gráfica de frecuencia cardíaca de los últimos 4 minutos/),
+    );
     await count(page.getByLabel("Periodo de la evaluación"), 0);
 
     await open("#/alertas");
-    await page.getByRole("heading", { name: "Historial de revisiones" }).waitFor();
+    await page
+      .getByRole("heading", { name: "Historial de revisiones" })
+      .waitFor();
     await see(page.getByText("Ejemplo de revisión: el médico vio"));
     await count(page.getByRole("button", { name: "Registrar revisión" }), 0);
 
@@ -81,12 +94,17 @@ describe("the published demo, read from static files with no server", () => {
     await page.getByRole("heading", { name: "Línea de tiempo" }).waitFor();
     await see(page.getByText("Inactividad prolongada").first());
     await see(page.getByText("Sin hallazgos: AZ-1, AZ-3 y AZ-4."));
-    await count(page.getByText("Todos los datos de este sitio son simulados."), 1);
+    await count(
+      page.getByText("Todos los datos de este sitio son simulados."),
+      1,
+    );
 
     await open("#/laboratorios/audio");
     await page.getByRole("heading", { name: "Línea de tiempo" }).waitFor();
     await see(page.getByText("Interrupciones frecuentes"));
-    await page.getByRole("button", { name: /Frase de alarma explícita/ }).click();
+    await page
+      .getByRole("button", { name: /Frase de alarma explícita/ })
+      .click();
     await see(page.getByText(/AZ-4 dijo «me duele»/));
 
     await open("#/laboratorios/evaluacion");

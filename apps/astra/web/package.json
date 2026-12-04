@@ -30,7 +30,6 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "happy-dom": "18",
-    "oxlint": "^1.93.0",
     "playwright-core": "^1.65.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",

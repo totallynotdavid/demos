@@ -6,6 +6,7 @@ import {
   expect,
   test,
 } from "bun:test";
+
 import { clearFormCache } from "../api/_lib/form.ts";
 import { type Env, form } from "../api/_lib/handlers.ts";
 import { startFakeGoogle } from "./google.ts";
@@ -86,7 +87,8 @@ const handler = (env: Env): Route => {
 // evaluation time.
 let loads = 0;
 async function openPage() {
-  await import(`../src/register.ts?load=${loads++}`);
+  loads += 1;
+  await import(`../src/register.ts?load=${loads}`);
   await settle();
 }
 

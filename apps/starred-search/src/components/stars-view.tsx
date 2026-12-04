@@ -16,6 +16,7 @@ import {
   useRef,
   useState,
 } from "react";
+
 import { useNow } from "@/hooks/use-now";
 import type { Starred } from "@/hooks/use-starred";
 import { ago, clock, formatCount, until } from "@/lib/format";
@@ -32,6 +33,7 @@ import {
   type View,
   viewToSearch,
 } from "@/lib/view-state";
+
 import { ExportDialog } from "./export-dialog";
 import { Facets } from "./facets";
 import { RepoRow } from "./repo-row";
@@ -119,7 +121,6 @@ export function StarsView({ login, hasToken, starred, onEditAccount }: Props) {
   }, [view]);
 
   // A new result list starts from the top with nothing chosen.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: reset on a new list
   useEffect(() => {
     setActive(-1);
     setShown(PAGE);

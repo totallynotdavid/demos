@@ -1,34 +1,34 @@
 <script lang="ts">
-let {
-  title,
-  excerpt,
-  date,
-  slug,
-  tags,
-  matchCount = 0,
-}: {
-  title: string;
-  excerpt: string;
-  date: string;
-  slug: string;
-  tags: string[];
-  matchCount?: number;
-} = $props();
+  let {
+    title,
+    excerpt,
+    date,
+    slug,
+    tags,
+    matchCount = 0,
+  }: {
+    title: string;
+    excerpt: string;
+    date: string;
+    slug: string;
+    tags: string[];
+    matchCount?: number;
+  } = $props();
 
-let formattedDate = $derived(
-  new Date(date).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }),
-);
+  let formattedDate = $derived(
+    new Date(date).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }),
+  );
 </script>
 
 <article class="card">
   <h2><a href="/blog/{slug}">{title}</a></h2>
   <time datetime={date}>{formattedDate}</time>
   <p class="excerpt">{excerpt}</p>
-  
+
   {#if tags.length > 0}
     <div class="tags">
       {#each tags as tag}
@@ -39,7 +39,8 @@ let formattedDate = $derived(
 
   {#if matchCount > 0}
     <div class="match-badge">
-      {matchCount} {matchCount === 1 ? 'match' : 'matches'}
+      {matchCount}
+      {matchCount === 1 ? "match" : "matches"}
     </div>
   {/if}
 </article>

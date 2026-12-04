@@ -1,7 +1,7 @@
 # Simulator
 
-The simulator prints the serial lines the [firmware](firmware.md) prints, so
-the server and the web app run without the board. Run it from `server/`:
+The simulator prints the serial lines the [firmware](firmware.md) prints, so the
+server and the web app run without the board. Run it from `server/`:
 
 ```sh
 uv run python -m astra.simulator --scenario fall --seed 1
@@ -60,16 +60,16 @@ needs fit before the rise.
 
 ## A crew on one port
 
-`--crew` runs several wearers at once. Each comma-separated scenario gets
-the next `astra-0N` device id, keeps its own wearer state and seed, and the
-lines of all devices merge on one output sorted by `uptime_ms`:
+`--crew` runs several wearers at once. Each comma-separated scenario gets the
+next `astra-0N` device id, keeps its own wearer state and seed, and the lines of
+all devices merge on one output sorted by `uptime_ms`:
 
 ```sh
 uv run python -m astra.simulator --crew normal,fall,normal,hr-above-baseline --pty
 ```
 
-One pipeline ingests all four devices from that single pseudo-terminal;
-the real board stays `astra-01` on its own port.
+One pipeline ingests all four devices from that single pseudo-terminal; the real
+board stays `astra-01` on its own port.
 
 [`sessions/crew/`](../sessions/crew) holds one recording of a crew
 (`--crew fall,normal,normal,hr-above-baseline --seed 1`), which the

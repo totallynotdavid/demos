@@ -1,7 +1,7 @@
 # Vision lab
 
-The vision lab turns pose tracks into findings and posts one video `ModelRun`
-to ASTRA. It flags patterns for review. It does not diagnose.
+The vision lab turns pose tracks into findings and posts one video `ModelRun` to
+ASTRA. It flags patterns for review. It does not diagnose.
 
 ## Run it
 
@@ -18,10 +18,10 @@ uv run --project labs/vision python -m astra_vision run --simulate fall
 ```
 
 Post a simulated scene to a running ASTRA server. The runner resolves the crew
-codes to the server's generated crew member IDs before it posts the run.
-Reading the crew list needs a signed-in account, so a run with `--crew` signs
-in with `--username` and `--password` (or `ASTRA_USERNAME` and
-`ASTRA_PASSWORD`). The demo accounts are in [auth.md](auth.md#demo-accounts):
+codes to the server's generated crew member IDs before it posts the run. Reading
+the crew list needs a signed-in account, so a run with `--crew` signs in with
+`--username` and `--password` (or `ASTRA_USERNAME` and `ASTRA_PASSWORD`). The
+demo accounts are in [auth.md](auth.md#demo-accounts):
 
 ```sh
 mise run lab:vision -- run \
@@ -31,16 +31,16 @@ mise run lab:vision -- run \
   --username admin --password astra-admin
 ```
 
-A run without `--crew` can post with the [lab token](auth.md#lab-token)
-instead: set `ASTRA_LAB_TOKEN` to the server's value. The token opens only
+A run without `--crew` can post with the [lab token](auth.md#lab-token) instead:
+set `ASTRA_LAB_TOKEN` to the server's value. The token opens only
 `POST /api/v1/model-runs`, so with `--crew` it fails and names the fix.
 
 Analyze a saved track with `--input FILE`. Without `--server`, the command
 prints the frame count, the findings and the `NewModelRun` it would post under
 `run`. With `--server`, it posts the run. A simulated run keeps the name of its
 scenario in the run's `scenario` field; a run from a file has none. A track from
-a file is reported as `HISTORICAL` by default. Use `--input-source REPLAY` for a track
-replayed from a camera session. A simulated track is `SYNTHETIC`.
+a file is reported as `HISTORICAL` by default. Use `--input-source REPLAY` for a
+track replayed from a camera session. A simulated track is `SYNTHETIC`.
 
 ## Pose track
 
@@ -64,10 +64,10 @@ The track is JSON with this shape:
 }
 ```
 
-Every frame has a strictly increasing timestamp. Each person has a numeric
-track ID and exactly 33 landmarks. Visibility is normalised to 0 through 1.
-Landmark x and y values can fall slightly outside 0 through 1 when a limb is
-outside the camera frame. The landmark order is the MediaPipe Pose order.
+Every frame has a strictly increasing timestamp. Each person has a numeric track
+ID and exactly 33 landmarks. Visibility is normalised to 0 through 1. Landmark x
+and y values can fall slightly outside 0 through 1 when a limb is outside the
+camera frame. The landmark order is the MediaPipe Pose order.
 
 `--crew` maps a crew code to a track ID, such as `AZ-1=0`. The analyzer keeps
 the mapped code until the runner asks the server for its crew member IDs. An
@@ -88,13 +88,13 @@ thresholds:
 | `interaction`          | Hip centres at most `INTERACTION_MAX_DISTANCE` (`0.18`) apart for `INTERACTION_WINDOW_S` (`3.0` seconds).                                                                                                         | The interval from entering the distance to the duration threshold. |
 | `isolation`            | The nearest other hip centre at least `ISOLATION_MIN_DISTANCE` (`0.30`) away for `ISOLATION_WINDOW_S` (`5.0` seconds).                                                                                            | The interval from leaving the distance to the duration threshold.  |
 
-Evidence descriptions are plain Spanish. Confidence rises when the pattern
-holds more clearly. A finding is a signal for human review.
+Evidence descriptions are plain Spanish. Confidence rises when the pattern holds
+more clearly. A finding is a signal for human review.
 
 ## Simulator
 
-The simulator writes four deterministic people. `--seed` selects the random
-seed used for the small track jitter. The named scenarios are:
+The simulator writes four deterministic people. `--seed` selects the random seed
+used for the small track jitter. The named scenarios are:
 
 - `normal-shift`, which produces no findings.
 - `fall`, which moves track 0 down and holds it horizontal near the floor.
@@ -139,5 +139,5 @@ mise run lab:vision:generate-contract
 
 The runner validates the post body as the generated `NewModelRun` model before
 HTTPX sends it to `POST /api/v1/model-runs`. The server owns persistence,
-finding IDs and alert creation. The lab does not copy or redefine server
-payload models.
+finding IDs and alert creation. The lab does not copy or redefine server payload
+models.

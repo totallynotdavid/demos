@@ -120,7 +120,11 @@ h3 {
 }
 
 .scroll-fade-x {
-  mask-image: linear-gradient(to right, black calc(100% - var(--scroll-fade)), transparent);
+  mask-image: linear-gradient(
+    to right,
+    black calc(100% - var(--scroll-fade)),
+    transparent
+  );
 }
 
 @supports (animation-timeline: scroll()) {

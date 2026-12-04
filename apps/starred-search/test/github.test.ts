@@ -1,6 +1,8 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
+
 import { describe, expect, it } from "vitest";
+
 import { ApiError, GitHubClient, RateLimitError } from "../src/lib/github";
 import { useEnv } from "./helpers";
 

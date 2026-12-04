@@ -10,13 +10,16 @@ export const priorityRank: Record<AlertPriority, number> = {
 };
 
 export function pendingAlerts(alerts: Alert[], memberId: string): Alert[] {
-  return alerts.filter((alert) => alert.crew_member_id === memberId && alert.status !== "resolved");
+  return alerts.filter(
+    (alert) => alert.crew_member_id === memberId && alert.status !== "resolved",
+  );
 }
 
 export function highestPriority(alerts: Alert[]): AlertPriority | null {
   let top: AlertPriority | null = null;
   for (const alert of alerts) {
-    if (!top || priorityRank[alert.priority] > priorityRank[top]) top = alert.priority;
+    if (!top || priorityRank[alert.priority] > priorityRank[top])
+      top = alert.priority;
   }
   return top;
 }

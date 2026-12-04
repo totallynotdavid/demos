@@ -1,6 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { Event, Insight, Mission, Reading, Session, Sink, SocketMessage } from "./source";
+import type {
+  Event,
+  Insight,
+  Mission,
+  Reading,
+  Session,
+  Sink,
+  SocketMessage,
+} from "./source";
 import { createStaticSource } from "./static";
 import { buildTimeline, play, type Output, type SessionFile } from "./timeline";
 
@@ -114,13 +122,25 @@ describe("buildTimeline", () => {
           : `e${e.event.id}`,
     );
 
-    expect(kinds).toEqual(["r0", "i0", "r1", "i1", "r2", "i2", "e1", "r3", "i3"]);
+    expect(kinds).toEqual([
+      "r0",
+      "i0",
+      "r1",
+      "i1",
+      "r2",
+      "i2",
+      "e1",
+      "r3",
+      "i3",
+    ]);
   });
 
   it("measures time from the first reading", () => {
     const entries = buildTimeline(file);
 
-    expect(entries.map((e) => e.at)).toEqual([0, 0, 1000, 1000, 2000, 2000, 2000, 3000, 3000]);
+    expect(entries.map((e) => e.at)).toEqual([
+      0, 0, 1000, 1000, 2000, 2000, 2000, 3000, 3000,
+    ]);
   });
 });
 
@@ -135,7 +155,9 @@ describe("play", () => {
     play(buildTimeline(file), speed, out);
     vi.advanceTimersByTime(4000 / speed + 1);
 
-    const times = log.filter((l) => l.includes(" reading ")).map((l) => Number(l.split(" ")[0]));
+    const times = log
+      .filter((l) => l.includes(" reading "))
+      .map((l) => Number(l.split(" ")[0]));
     expect(times).toHaveLength(4);
     times.forEach((time, n) => {
       expect(time).toBeGreaterThanOrEqual(Math.floor(n * gap));
@@ -203,7 +225,11 @@ function stubFiles() {
     "fetch",
     vi.fn((path: string) => {
       const body =
-        path === "sessions/index.json" ? [session] : path === "sessions/fall.json" ? file : null;
+        path === "sessions/index.json"
+          ? [session]
+          : path === "sessions/fall.json"
+            ? file
+            : null;
       return Promise.resolve(
         body === null
           ? new Response("", { status: 404 })
@@ -222,7 +248,9 @@ describe("createStaticSource", () => {
     await source.start(target);
 
     expect(source.speeds).toEqual([1, 10, 60]);
-    expect(target.ready).toHaveBeenCalledWith(expect.objectContaining({ sessions: [session] }));
+    expect(target.ready).toHaveBeenCalledWith(
+      expect.objectContaining({ sessions: [session] }),
+    );
     expect(target.channel).toHaveBeenCalledWith("open");
   });
 
@@ -259,7 +287,14 @@ describe("createStaticSource", () => {
         status: "active",
         started_at: session.started_at,
         ended_at: null,
-        crew: [{ id: "m1", code: "AZ-1", display_name: "Valeria", crew_role: "commander" }],
+        crew: [
+          {
+            id: "m1",
+            code: "AZ-1",
+            display_name: "Valeria",
+            crew_role: "commander",
+          },
+        ],
       },
       latest: { m1: { device_id: "astra-01", reading: crewReading } },
       alerts: [],
@@ -269,7 +304,10 @@ describe("createStaticSource", () => {
     };
     const crewFile: SessionFile = {
       ...file,
-      readings: [0, 1, 2, 3].map((n) => ({ ...reading(n), crew_member_id: "m1" })),
+      readings: [0, 1, 2, 3].map((n) => ({
+        ...reading(n),
+        crew_member_id: "m1",
+      })),
     };
     vi.stubGlobal(
       "fetch",
@@ -303,15 +341,19 @@ describe("createStaticSource", () => {
     });
     const api = source.crew;
     expect(api).not.toBeNull();
-    const readings = await api!.readings("astra-01", new Date(T0 + 2000).toISOString(), 10);
+    const readings = await api!.readings(
+      "astra-01",
+      new Date(T0 + 2000).toISOString(),
+      10,
+    );
     expect(readings.map((r) => r.seq)).toEqual([2, 3]);
     expect(await api!.reviews(4)).toEqual([]);
-    await expect(api!.postReview(4, { status: "acknowledged", comment: "visto" })).rejects.toThrow(
-      "solo lectura",
-    );
-    await expect(api!.patchFinding(1, { review_status: "confirmed" })).rejects.toThrow(
-      "solo lectura",
-    );
+    await expect(
+      api!.postReview(4, { status: "acknowledged", comment: "visto" }),
+    ).rejects.toThrow("solo lectura");
+    await expect(
+      api!.patchFinding(1, { review_status: "confirmed" }),
+    ).rejects.toThrow("solo lectura");
   });
 
   it("rejects a session whose file is missing", async () => {
@@ -320,6 +362,8 @@ describe("createStaticSource", () => {
     const source = createStaticSource();
     await source.start(target);
 
-    await expect(source.startReplay("nope", 1)).rejects.toThrow("respondió 404");
+    await expect(source.startReplay("nope", 1)).rejects.toThrow(
+      "respondió 404",
+    );
   });
 });

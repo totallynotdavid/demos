@@ -1,5 +1,5 @@
 [hidden] {
-  /* biome-ignore lint/complexity/noImportantStyles: hidden must override view display rules */
+  /* hidden must override view display rules */
   display: none !important;
 }
 

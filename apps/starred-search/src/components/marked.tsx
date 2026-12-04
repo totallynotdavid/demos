@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+
 import { highlight } from "@/lib/search";
 
 export function Marked({ text, terms }: { text: string; terms: string[] }) {

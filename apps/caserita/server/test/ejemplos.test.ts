@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+
 import { expect, test } from "vitest";
+
 import { totales } from "../src/book.ts";
 import { escribirFilas, leerMensajes } from "../src/csv.ts";
 import type { Extraccion } from "../src/types.ts";

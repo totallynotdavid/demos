@@ -1,5 +1,6 @@
 import { ArrowLeft, Check, Copy, Shield } from "lucide-react";
 import { useState } from "react";
+
 import { useApp } from "@/lib/appContext";
 
 function CopyableField({ label, value }: { label: string; value: string }) {

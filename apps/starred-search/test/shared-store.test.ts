@@ -1,4 +1,5 @@
 import { expect, it, vi } from "vitest";
+
 import { openStore } from "../src/lib/shared-store";
 
 it("opens again after a failed open instead of keeping the failure", async () => {

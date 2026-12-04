@@ -1,7 +1,8 @@
 <script lang="ts">
-let { count, label = "results" }: { count: number; label?: string } = $props();
+  let { count, label = "results" }: { count: number; label?: string } =
+    $props();
 
-let visible = $derived(count > 0);
+  let visible = $derived(count > 0);
 </script>
 
 <div class="count" class:visible>

@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react";
+
 import type { Account } from "@/lib/account";
 import { type ClientSnapshot, GitHubClient } from "@/lib/github";
 

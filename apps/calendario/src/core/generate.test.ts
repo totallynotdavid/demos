@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { generateCalendar } from "./generate.ts";
 import { ALL_RULES } from "./validation.ts";
 

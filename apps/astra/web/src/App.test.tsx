@@ -35,7 +35,14 @@ function setup() {
   });
   const crew = new CrewStore();
   crew.syncCrew({
-    members: [{ id: "m1", code: "AZ-1", display_name: "Valeria Ramos", crew_role: "commander" }],
+    members: [
+      {
+        id: "m1",
+        code: "AZ-1",
+        display_name: "Valeria Ramos",
+        crew_role: "commander",
+      },
+    ],
     alerts: [],
     latest: {},
     findings: {},
@@ -105,7 +112,13 @@ describe("simulated data note", () => {
     const source = { replayOnly: true, crew: null } as AstraSource;
     location.hash = "#/senales";
     render(
-      <App store={store} crew={crew} source={source} user={userWith("jury")} onLogout={null} />,
+      <App
+        store={store}
+        crew={crew}
+        source={source}
+        user={userWith("jury")}
+        onLogout={null}
+      />,
     );
     expect(screen.getAllByText(note)).toHaveLength(1);
   });
@@ -139,7 +152,13 @@ describe("roles", () => {
     const { store, crew } = setup();
     const source = { replayOnly: true, crew: null } as AstraSource;
     render(
-      <App store={store} crew={crew} source={source} user={userWith("jury")} onLogout={null} />,
+      <App
+        store={store}
+        crew={crew}
+        source={source}
+        user={userWith("jury")}
+        onLogout={null}
+      />,
     );
     expect(nav().includes("Sesiones")).toBe(true);
   });
@@ -148,30 +167,39 @@ describe("roles", () => {
     ["#/vision", "Sin ejecuciones de Visión"],
     ["#/audio", "Sin ejecuciones de Audio"],
     ["#/evaluation", "Sin ejecuciones simuladas"],
-  ] as const)("opens %s for the jury and keeps it from an astronaut", async (hash, title) => {
-    const { store, crew } = setup();
-    const source = { replayOnly: false, crew: {} } as unknown as AstraSource;
-    location.hash = hash;
-    render(
-      <App store={store} crew={crew} source={source} user={userWith("jury")} onLogout={null} />,
-    );
-    await act(async () => {});
-    expect(screen.getByText(title)).toBeTruthy();
-    cleanup();
+  ] as const)(
+    "opens %s for the jury and keeps it from an astronaut",
+    async (hash, title) => {
+      const { store, crew } = setup();
+      const source = { replayOnly: false, crew: {} } as unknown as AstraSource;
+      location.hash = hash;
+      render(
+        <App
+          store={store}
+          crew={crew}
+          source={source}
+          user={userWith("jury")}
+          onLogout={null}
+        />,
+      );
+      await act(async () => {});
+      expect(screen.getByText(title)).toBeTruthy();
+      cleanup();
 
-    location.hash = hash;
-    render(
-      <App
-        store={store}
-        crew={crew}
-        source={source}
-        user={userWith("astronaut", "m1")}
-        onLogout={null}
-      />,
-    );
-    await act(async () => {});
-    expect(screen.queryByText(title)).toBeNull();
-  });
+      location.hash = hash;
+      render(
+        <App
+          store={store}
+          crew={crew}
+          source={source}
+          user={userWith("astronaut", "m1")}
+          onLogout={null}
+        />,
+      );
+      await act(async () => {});
+      expect(screen.queryByText(title)).toBeNull();
+    },
+  );
 
   it("offers a sign out only when the server has accounts", () => {
     const { store, crew, source } = setup();

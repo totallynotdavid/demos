@@ -1,16 +1,16 @@
 <script lang="ts">
-import type { Snippet } from "svelte";
-import { highlightText } from "$lib/utils/search";
+  import { highlightText } from "$lib/utils/search";
+  import type { Snippet } from "svelte";
 
-let { query, children }: { query: string; children?: Snippet } = $props();
+  let { query, children }: { query: string; children?: Snippet } = $props();
 
-let container: HTMLElement;
+  let container: HTMLElement;
 
-$effect(() => {
-  if (container) {
-    highlightText(container, query);
-  }
-});
+  $effect(() => {
+    if (container) {
+      highlightText(container, query);
+    }
+  });
 </script>
 
 <div bind:this={container}>

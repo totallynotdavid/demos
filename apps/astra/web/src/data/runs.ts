@@ -8,7 +8,10 @@ export function runsOf(runs: ModelRun[], modality: LabModality): ModelRun[] {
   return runs.filter((run) => run.modality === modality);
 }
 
-const GROUP_LABELS: ReadonlySet<FindingLabel> = new Set(["interaction", "long_silence"]);
+const GROUP_LABELS: ReadonlySet<FindingLabel> = new Set([
+  "interaction",
+  "long_silence",
+]);
 
 export const GROUP_LANE = "group";
 export const UNASSIGNED_LANE = "unassigned";
@@ -42,11 +45,16 @@ const STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800, 3600];
 const MAX_TICKS = 6;
 
 function tickStep(duration: number): number {
-  return STEPS.find((step) => duration / step <= MAX_TICKS) ?? STEPS[STEPS.length - 1] ?? 1;
+  return (
+    STEPS.find((step) => duration / step <= MAX_TICKS) ??
+    STEPS[STEPS.length - 1] ??
+    1
+  );
 }
 
 function laneKey(finding: Finding, known: Set<string>): string {
-  if (finding.crew_member_id && known.has(finding.crew_member_id)) return finding.crew_member_id;
+  if (finding.crew_member_id && known.has(finding.crew_member_id))
+    return finding.crew_member_id;
   return GROUP_LABELS.has(finding.label) ? GROUP_LANE : UNASSIGNED_LANE;
 }
 
@@ -65,7 +73,10 @@ export function timeline(run: ModelRun, members: CrewMember[]): Timeline {
     bars.push({
       finding,
       left: (finding.start_s / duration) * 100,
-      width: Math.max(MIN_WIDTH, ((finding.end_s - finding.start_s) / duration) * 100),
+      width: Math.max(
+        MIN_WIDTH,
+        ((finding.end_s - finding.start_s) / duration) * 100,
+      ),
     });
     rows.set(finding.label, bars);
     byLane.set(key, rows);
@@ -73,7 +84,10 @@ export function timeline(run: ModelRun, members: CrewMember[]): Timeline {
   const build = (key: string, member: CrewMember | null): Lane => ({
     key,
     member,
-    rows: [...(byLane.get(key) ?? [])].map(([label, bars]) => ({ label, bars })),
+    rows: [...(byLane.get(key) ?? [])].map(([label, bars]) => ({
+      label,
+      bars,
+    })),
   });
   const lanes = members
     .filter((member) => byLane.has(member.id))
@@ -93,7 +107,10 @@ export function timeline(run: ModelRun, members: CrewMember[]): Timeline {
 }
 
 export function mediaOf(run: ModelRun): string | null {
-  return run.findings.find((finding) => finding.evidence.media_ref)?.evidence.media_ref ?? null;
+  return (
+    run.findings.find((finding) => finding.evidence.media_ref)?.evidence
+      .media_ref ?? null
+  );
 }
 
 export interface LabelTally {
@@ -121,7 +138,10 @@ export interface LabEvaluation {
   tallies: LabelTally[];
 }
 
-export function evaluate(runs: ModelRun[], modality: LabModality): LabEvaluation {
+export function evaluate(
+  runs: ModelRun[],
+  modality: LabModality,
+): LabEvaluation {
   const evaluation: LabEvaluation = {
     modality,
     simulated: 0,
@@ -176,7 +196,9 @@ export function evaluate(runs: ModelRun[], modality: LabModality): LabEvaluation
       row.found += 1;
       row[finding.review_status] += 1;
     }
-    const planted = labScenarios[modality].find((scenario) => scenario.name === run.scenario);
+    const planted = labScenarios[modality].find(
+      (scenario) => scenario.name === run.scenario,
+    );
     if (!planted) {
       evaluation.unscored += 1;
     } else if (planted.label === null) {
@@ -185,7 +207,8 @@ export function evaluate(runs: ModelRun[], modality: LabModality): LabEvaluation
     } else {
       const row = tally(planted.label);
       row.scenarioRuns += 1;
-      if (!run.findings.some((finding) => finding.label === planted.label)) row.missed += 1;
+      if (!run.findings.some((finding) => finding.label === planted.label))
+        row.missed += 1;
     }
   }
   evaluation.tallies = [...tallies.values()];

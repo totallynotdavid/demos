@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import type React from "react";
 import { useState } from "react";
+
 import TerminalLoader from "@/components/TerminalLoader";
 import { generateRoadmap } from "@/lib/aiService";
 import { useApp } from "@/lib/appContext";
@@ -115,7 +116,7 @@ export default function Onboarding() {
               onChange={(e) => setName(e.target.value)}
               placeholder="your name"
               className="w-full bg-card border border-surface-border rounded-md px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-neon/50 focus:ring-1 focus:ring-neon/20 transition-colors"
-              // biome-ignore lint/a11y/noAutofocus: the form is the only content on the screen
+              // oxlint-disable-next-line jsx-a11y/no-autofocus -- the form is the only content on the screen
               autoFocus
             />
           </div>

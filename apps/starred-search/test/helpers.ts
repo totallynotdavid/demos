@@ -1,4 +1,5 @@
 import { afterEach, beforeEach } from "vitest";
+
 import { Store } from "../src/lib/db";
 import { GitHubClient } from "../src/lib/github";
 import { FakeGitHub, makeStars } from "./fake-github";

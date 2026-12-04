@@ -1,4 +1,5 @@
 import { RotateCcw, Terminal } from "lucide-react";
+
 import { useApp } from "@/lib/appContext";
 
 export default function Header() {

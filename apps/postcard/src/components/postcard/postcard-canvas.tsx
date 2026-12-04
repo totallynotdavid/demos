@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
+
 import type { PostcardConfig, PostcardContent } from "@/types/config";
+
 import { ClassicLayout } from "./layouts/classic-layout";
 import { EtherealLayout } from "./layouts/ethereal-layout";
 import { OrganicLayout } from "./layouts/organic-layout";

@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import { formatCount } from "@/lib/format";
 import type { Facet, Facets as FacetData, Filters } from "@/lib/search";
 

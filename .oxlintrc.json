@@ -1,0 +1,34 @@
+{
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "prefer-const": "error",
+    "react/exhaustive-deps": "error",
+    "react/rules-of-hooks": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "react/set-state-in-effect": "off",
+    "jsx-a11y/control-has-associated-label": "off",
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "unicorn/no-new-array": "off"
+  },
+  "ignorePatterns": [
+    "**/.agents/**",
+    "**/.claude/**",
+    "**/.devin/**",
+    "apps/asistencia/test/fixtures/**",
+    "apps/cronbach-lab/results/**"
+  ],
+  "overrides": [
+    {
+      "files": ["apps/astra/**"],
+      "rules": { "typescript/no-non-null-assertion": "off" }
+    },
+    {
+      "files": ["**/*.svelte", "**/*.svelte.ts"],
+      "rules": { "no-unused-vars": "off", "prefer-const": "off" }
+    }
+  ]
+}

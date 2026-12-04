@@ -14,8 +14,8 @@ redirect to the new ones, so links elsewhere keep working.
   and role, their device's connection status, the latest heart rate and contact
   temperature, and the count and highest priority of their pending alerts. Each
   card links to the member's profile. A line above the cards names any part of
-  the system that is not healthy. Without a crew, `#/` shows Señales. The
-  old `#/crew` route redirects here.
+  the system that is not healthy. Without a crew, `#/` shows Señales. The old
+  `#/crew` route redirects here.
 - **Alertas** (`#/alertas`, old `#/alerts`): the open and acknowledged alerts,
   filterable by crew member and priority. Each alert shows the findings behind
   it, a review form that posts to `POST /api/v1/alerts/{id}/reviews` with a
@@ -28,17 +28,18 @@ redirect to the new ones, so links elsewhere keep working.
   another member, through `PATCH /api/v1/findings/{id}`.
 - **Señales** (`#/senales`): the wearer's current heart rate, contact
   temperature and motion, the charts of the last 10 minutes, the latest insight
-  of the wearer ("Pulsera ahora") with its reason codes and limitations
-  in plain Spanish, and the ten insights before it as one-line rows. A side column holds the system
-  status (the device, its last reading, the sensor contact, abrupt motion, and
-  the sensor link, the analysis model and storage, each coloured by state), the
-  open alerts and the ten latest events. On a narrow screen the side column comes
-  first, after the metrics. The system status shows even before the first
-  reading. A null value is a gap in the line, never a point at zero. On the
-  published site, before any session is played, the screen shows only its empty
-  state. The old `#/resumen`, `#/live` and `#/insights` routes redirect here.
-- **Laboratorios** (`#/laboratorios`): three tabs for the model labs. Old
-  routes redirect to each tab.
+  of the wearer ("Pulsera ahora") with its reason codes and limitations in plain
+  Spanish, and the ten insights before it as one-line rows. A side column holds
+  the system status (the device, its last reading, the sensor contact, abrupt
+  motion, and the sensor link, the analysis model and storage, each coloured by
+  state), the open alerts and the ten latest events. On a narrow screen the side
+  column comes first, after the metrics. The system status shows even before the
+  first reading. A null value is a gap in the line, never a point at zero. On
+  the published site, before any session is played, the screen shows only its
+  empty state. The old `#/resumen`, `#/live` and `#/insights` routes redirect
+  here.
+- **Laboratorios** (`#/laboratorios`): three tabs for the model labs. Old routes
+  redirect to each tab.
 
   - **Visión** (`#/laboratorios/vision`, old `#/vision`): the video model runs,
     newest first. Each run in the list is named by the label of its first
@@ -57,22 +58,21 @@ redirect to the new ones, so links elsewhere keep working.
     through `PATCH /api/v1/findings/{id}`. The contract has no talk time or
     speech turns, so the screen shows no share of talk time.
   - **Evaluación** (`#/laboratorios/evaluacion`, old `#/evaluation`): for each
-    lab, the findings of its simulated runs per pattern, with the review
-    outcome the doctor recorded: Detectados, Confirmados, Descartados and Sin
-    revisar. A finding the doctor confirmed counts as true and one the doctor
-    dismissed counts as false. A simulated run stores the name of its scenario,
-    so the screen also counts, per pattern, the tests (the runs of the scenario
-    that plants it) and how many of them are No detectados; a pattern no
-    scenario plants says "Sin escenario". A run of a scenario that plants nothing counts
+    lab, the findings of its simulated runs per pattern, with the review outcome
+    the doctor recorded: Detectados, Confirmados, Descartados and Sin revisar. A
+    finding the doctor confirmed counts as true and one the doctor dismissed
+    counts as false. A simulated run stores the name of its scenario, so the
+    screen also counts, per pattern, the tests (the runs of the scenario that
+    plants it) and how many of them are No detectados; a pattern no scenario
+    plants says "Sin escenario". A run of a scenario that plants nothing counts
     toward the false signals, one per finding it produced. A run with no known
     scenario counts its findings but not the missed or the false signals. Runs
     from another source and failed runs are counted apart. Each run in Visión
     and Audio states its own source. The Spanish scenario titles live in
     [`web/src/lib/scenarios.ts`](../web/src/lib/scenarios.ts).
 
-  Laboratorios does not appear for an astronaut. In Visión and Audio the
-  finding controls follow the rule of Alertas: only an admin or a doctor sees
-  them.
+  Laboratorios does not appear for an astronaut. In Visión and Audio the finding
+  controls follow the rule of Alertas: only an admin or a doctor sees them.
 
 - **Sesiones** (`#/sesiones`, old `#/replay`): the stored sessions, a labelled
   "Velocidad" control and a "Reproducir" button per finished session.
@@ -86,17 +86,17 @@ redirect to the new ones, so links elsewhere keep working.
   profile. The analysis card covers the wearable only, so its "Normal" never
   speaks for the video and audio findings. The server lists every run finding
   among the signals, so "Patrones señalados" holds both: a rule pattern and a
-  model finding, each with its pattern name, evidence and source (Pulsera,
-  Vídeo or Audio), never the model name. The public profile, when present,
-  sits in its own block with the photo, name, agency and source link, never
-  mixed with the wearer's data.
+  model finding, each with its pattern name, evidence and source (Pulsera, Vídeo
+  or Audio), never the model name. The public profile, when present, sits in its
+  own block with the photo, name, agency and source link, never mixed with the
+  wearer's data.
 
 A `source` label appears once per scope: when every reading on a screen or a
-card shares one source, the screen or card shows it once; only where sources
-mix does each value carry its own label. A `REPLAY`, `HISTORICAL` or
-`SYNTHETIC` reading is labelled as such and never shown as live. The published
-site states once, in a footer line of the layout, that its data is simulated. The Spanish text for each reason
-code, missing reason, source and status lives in
+card shares one source, the screen or card shows it once; only where sources mix
+does each value carry its own label. A `REPLAY`, `HISTORICAL` or `SYNTHETIC`
+reading is labelled as such and never shown as live. The published site states
+once, in a footer line of the layout, that its data is simulated. The Spanish
+text for each reason code, missing reason, source and status lives in
 [`web/src/lib/copy.ts`](../web/src/lib/copy.ts).
 
 ## Sign in and roles
@@ -106,8 +106,8 @@ The api source needs an account (see [accounts](auth.md)).
 `GET /api/v1/auth/me`. With no session it shows the login screen, and after a
 login it opens the app. When someone is signed in, the right side of the header
 shows the username and a **Cerrar sesión** button; without accounts it shows
-neither. When the server answers 401 or closes the WebSocket with code
-1008, the app returns to the login screen.
+neither. When the server answers 401 or closes the WebSocket with code 1008, the
+app returns to the login screen.
 
 The role decides what the screens offer. The server enforces the same rules; the
 web only hides what the user cannot use.
@@ -154,9 +154,9 @@ Crew state lives in a second store, `CrewStore` in
 [`web/src/data/crew.ts`](../web/src/data/crew.ts), fed by the same source and
 socket as the dashboard store. The api source loads the crew list, the alerts
 and each device's latest reading once. Telemetry messages keep each member's
-latest reading current, and `model_run` messages merge the run and its
-findings. The store keeps every model run, newest first, and the findings index
-is built from them, so a finding reviewed on any screen changes in all of them. A profile
+latest reading current, and `model_run` messages merge the run and its findings.
+The store keeps every model run, newest first, and the findings index is built
+from them, so a finding reviewed on any screen changes in all of them. A profile
 reloads its assessment and the member's recent readings when a `model_run`
 arrives, when the member's alerts change and every 10 seconds. On-demand calls
 (the assessment, the readings behind the chart, the review trail, posting a

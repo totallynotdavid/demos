@@ -13,7 +13,11 @@ describe("describeHealth", () => {
 
     expect(lines).toEqual([
       { label: "Sensor ESP32", value: "Sin datos recientes", tone: "review" },
-      { label: "Análisis automático", value: "Modelo no disponible", tone: "review" },
+      {
+        label: "Análisis automático",
+        value: "Modelo no disponible",
+        tone: "review",
+      },
       { label: "Almacenamiento", value: "Disponible", tone: "success" },
     ]);
   });

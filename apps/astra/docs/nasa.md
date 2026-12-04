@@ -1,12 +1,11 @@
 # NASA reference data
 
 Each crew member can carry a `public_profile`: the name, photo, caption and
-credit of a NASA astronaut, taken from NASA's public Image and Video Library.
-It is a reference card. None of the NASA endpoints checked below returns a
-medical record or a health measurement, and ASTRA never shows a profile as the
-crew member's own data. The three kinds of data stay apart: public NASA
-data (this page), experimental data from the team's sensors, and simulated
-data.
+credit of a NASA astronaut, taken from NASA's public Image and Video Library. It
+is a reference card. None of the NASA endpoints checked below returns a medical
+record or a health measurement, and ASTRA never shows a profile as the crew
+member's own data. The three kinds of data stay apart: public NASA data (this
+page), experimental data from the team's sensors, and simulated data.
 
 ## Import
 
@@ -40,26 +39,25 @@ On failure it prints `error: ...` and exits 1.
 | `--db`            | The SQLite file. Defaults to `$ASTRA_DB`, then `astra.sqlite3`.                                  |
 
 [`nasa.py`](../server/src/astra/nasa.py) searches the library, takes the first
-image whose title or description mentions every word of the name and that has
-a JPEG or PNG at most 700 px wide on `images-assets.nasa.gov`, downloads that
+image whose title or description mentions every word of the name and that has a
+JPEG or PNG at most 700 px wide on `images-assets.nasa.gov`, downloads that
 photo, and stores:
 
-- the `public_profile`: `name`, `agency` (`NASA`), `bio` (NASA's caption for
-  the image, as written), `credit`, `source_url` (the image's page on
+- the `public_profile`: `name`, `agency` (`NASA`), `bio` (NASA's caption for the
+  image, as written), `credit`, `source_url` (the image's page on
   `images.nasa.gov`), `imported_at` and a `photo_url`;
-- the photo itself, which the server serves at
-  `GET /api/v1/crew/{id}/photo`, so the card has no link outside the
-  server;
-- one row in `nasa_imports`: the request URL, `mode` (`live` or `snapshot`),
-  the time, the HTTP status, the response size and a `status` of `ok`,
-  `no_match` or `failed`. A failed import changes no profile.
+- the photo itself, which the server serves at `GET /api/v1/crew/{id}/photo`, so
+  the card has no link outside the server;
+- one row in `nasa_imports`: the request URL, `mode` (`live` or `snapshot`), the
+  time, the HTTP status, the response size and a `status` of `ok`, `no_match` or
+  `failed`. A failed import changes no profile.
 
 The caption is NASA's text and often starts with the image's catalogue number.
 The name on the card is the one given with `--name`: NASA's records hold no
 separate name field.
 
-`--offline` replays the recorded response through the same code. A query that
-is not in the snapshot fails.
+`--offline` replays the recorded response through the same code. A query that is
+not in the snapshot fails.
 
 ## Snapshot
 
@@ -69,8 +67,8 @@ network. The seed in [`seed.py`](../server/src/astra/seed.py) imports each
 entry.
 
 [`index.json`](../server/fixtures/nasa/index.json) lists one entry per crew
-member: the request URL and time, the file of the search response, the photo
-URL and file, and the licence. The four entries:
+member: the request URL and time, the file of the search response, the photo URL
+and file, and the licence. The four entries:
 
 | Crew | Astronaut         | NASA ID          | Credit                     |
 | ---- | ----------------- | ---------------- | -------------------------- |
@@ -80,8 +78,8 @@ URL and file, and the licence. The four entries:
 | AZ-4 | Sally K. Ride     | `S84-37256`      | NASA/JSC                   |
 
 The pairing of an astronaut with a crew code is a choice of the project, by
-role: commander, doctor, engineer, scientist. It says nothing about
-the astronaut's own career.
+role: commander, doctor, engineer, scientist. It says nothing about the
+astronaut's own career.
 
 To refresh an entry, run a live import with `--save-snapshot`.
 
@@ -107,11 +105,12 @@ them.
 
 ## Terms
 
-NASA's [Images and Media Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+NASA's
+[Images and Media Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
 say that NASA content is generally not subject to copyright in the United
-States, that it may be used for educational or informational purposes, that
-NASA should be acknowledged as the source, and that use must not imply NASA's
+States, that it may be used for educational or informational purposes, that NASA
+should be acknowledged as the source, and that use must not imply NASA's
 endorsement. NASA marks third-party copyrighted images with the holder's name.
 
-The cards therefore show the `credit` next to the photo. None of the four snapshot
-captions names a third-party holder.
+The cards therefore show the `credit` next to the photo. None of the four
+snapshot captions names a third-party holder.

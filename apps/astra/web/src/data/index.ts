@@ -42,7 +42,11 @@ export function selectBackend(search = location.search): Backend {
     };
   }
   if (requested === "static") {
-    return { auth: null, user: openUser("jurado", "jury"), createSource: createStaticSource };
+    return {
+      auth: null,
+      user: openUser("jurado", "jury"),
+      createSource: createStaticSource,
+    };
   }
   return { auth: createAuthApi(), user: null, createSource: createApiSource };
 }

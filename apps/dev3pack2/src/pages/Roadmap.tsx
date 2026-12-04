@@ -1,4 +1,5 @@
 import { CheckCircle2, ChevronRight, Circle, Lock } from "lucide-react";
+
 import { useApp } from "@/lib/appContext";
 import type { Skill } from "@/lib/types";
 

@@ -127,7 +127,9 @@ export function Senales({
               : undefined
             : "Últimas lecturas del dispositivo y el análisis que ASTRA produce sobre ellas."
         }
-        aside={uniform && !replayOnly ? <SourceBadge source={uniform} /> : undefined}
+        aside={
+          uniform && !replayOnly ? <SourceBadge source={uniform} /> : undefined
+        }
       />
       {body}
       {!(replay === "idle" && !analysis) && (
@@ -164,14 +166,21 @@ export function Senales({
           {analysis && (
             <div className="space-y-4 lg:col-start-1 lg:row-start-1">
               {latestInsight ? (
-                <InsightCard insight={latestInsight} source={sourceOf?.(latestInsight) ?? null} />
+                <InsightCard
+                  insight={latestInsight}
+                  source={sourceOf?.(latestInsight) ?? null}
+                />
               ) : (
                 <Card>
                   <CardTitle>Pulsera ahora</CardTitle>
-                  <p className="mt-3 text-sm text-muted">Todavía no hay análisis.</p>
+                  <p className="mt-3 text-sm text-muted">
+                    Todavía no hay análisis.
+                  </p>
                 </Card>
               )}
-              {earlier.length > 0 && <InsightHistory insights={earlier} sourceOf={sourceOf} />}
+              {earlier.length > 0 && (
+                <InsightHistory insights={earlier} sourceOf={sourceOf} />
+              )}
             </div>
           )}
         </div>

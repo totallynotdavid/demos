@@ -52,14 +52,19 @@ export function MeasurementChart({
   showSources?: boolean;
 }) {
   const groups = splitBySource(readings)
-    .map((group) => ({ ...group, series: toSeries(group.readings, measurement, now, windowMs) }))
+    .map((group) => ({
+      ...group,
+      series: toSeries(group.readings, measurement, now, windowMs),
+    }))
     .filter((group) => group.series.length > 0);
   return (
     <Card className="p-4">
       <div className="mb-2 flex items-center justify-between gap-2">
         <h2 className="text-sm text-muted">
           {title}
-          <span className="ml-2 text-xs text-faint">{measurementUnit[measurement]}</span>
+          <span className="ml-2 text-xs text-faint">
+            {measurementUnit[measurement]}
+          </span>
         </h2>
         <div className="flex items-center gap-3">
           {(showSources || groups.length > 1 ? groups : []).map((group) => (
@@ -76,12 +81,17 @@ export function MeasurementChart({
       </div>
       <figure className="m-0">
         <figcaption className="sr-only">
-          Gráfica de {title.toLowerCase()} de los últimos {Math.round(windowMs / 60_000)} minutos.
+          Gráfica de {title.toLowerCase()} de los últimos{" "}
+          {Math.round(windowMs / 60_000)} minutos.
         </figcaption>
         <div className="h-44">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart margin={{ top: 4, right: 8, bottom: 0, left: -16 }}>
-              <CartesianGrid stroke="var(--color-border)" strokeOpacity={0.4} vertical={false} />
+              <CartesianGrid
+                stroke="var(--color-border)"
+                strokeOpacity={0.4}
+                vertical={false}
+              />
               <XAxis
                 dataKey="t"
                 type="number"
@@ -110,8 +120,13 @@ export function MeasurementChart({
                 />
               )}
               <Tooltip
-                labelFormatter={(v) => new Date(Number(v)).toLocaleTimeString("es")}
-                formatter={(v, name) => [v === null ? "Sin dato" : String(v), name]}
+                labelFormatter={(v) =>
+                  new Date(Number(v)).toLocaleTimeString("es")
+                }
+                formatter={(v, name) => [
+                  v === null ? "Sin dato" : String(v),
+                  name,
+                ]}
                 contentStyle={{
                   background: "var(--color-surface)",
                   border: "1px solid var(--color-border)",

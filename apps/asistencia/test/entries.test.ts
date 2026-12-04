@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import type { Entry } from "../api/_lib/attendance.ts";
 import { type View, visibleEntries } from "../src/entries.ts";
 

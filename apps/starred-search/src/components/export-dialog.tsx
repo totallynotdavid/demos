@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+
 import { COLUMNS, downloadCsv, toCsv } from "@/lib/csv-exporter";
 import type { Repo } from "@/lib/types";
 
@@ -38,7 +39,7 @@ export function ExportDialog({ open, shown, all, onClose }: Props) {
   };
 
   return (
-    // biome-ignore lint/a11y/useKeyWithClickEvents: the click is a pointer shortcut, Escape closes a dialog
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events -- the click is a pointer shortcut, Escape closes a dialog
     <dialog
       ref={ref}
       onClose={onClose}

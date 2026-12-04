@@ -1,4 +1,5 @@
 import type { PostcardContent } from "@/types/config";
+
 import { ServiceCluster } from "../shared/service-cluster";
 
 interface OrganicLayoutProps {

@@ -2,8 +2,8 @@
 
 ASTRA monitors a crew member's health during a simulated space mission. A wrist
 sensor on an ESP32 measures heart rate, contact temperature and motion. A local
-service validates and stores each reading, runs explainable rules, and shows
-the result on a dashboard that works without internet.
+service validates and stores each reading, runs explainable rules, and shows the
+result on a dashboard that works without internet.
 
 ASTRA flags patterns for a person to review. It does not diagnose.
 
@@ -61,8 +61,8 @@ ASTRA_SERIAL_PORT=/dev/ttyUSB0 mise run demo
 
 and open `http://127.0.0.1:8000`.
 
-`mise run check` runs every lint, type check, test and build. `mise tasks`
-lists the rest.
+`mise run check` runs every lint, type check, test and build. `mise tasks` lists
+the rest.
 
 ## Documentation
 

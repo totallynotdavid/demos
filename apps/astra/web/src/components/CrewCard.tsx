@@ -1,6 +1,10 @@
 import type { components } from "../contract/api";
 import type { MemberLink } from "../data/source";
-import { alertPriorityText, crewRoleText, missingReasonText } from "../lib/copy";
+import {
+  alertPriorityText,
+  crewRoleText,
+  missingReasonText,
+} from "../lib/copy";
 import { highestPriority, pendingAlerts } from "../lib/crew";
 import { formatValue } from "../lib/format";
 import { LinkPill } from "./LinkPill";
@@ -12,7 +16,11 @@ type DeviceStatus = components["schemas"]["DeviceStatus"];
 type Alert = components["schemas"]["Alert"];
 type MissingReason = components["schemas"]["MissingReason"];
 
-const priorityVariant = { high: "critical", medium: "review", low: "neutral" } as const;
+const priorityVariant = {
+  high: "critical",
+  medium: "review",
+  low: "neutral",
+} as const;
 
 export function CrewCard({
   member,
@@ -37,7 +45,8 @@ export function CrewCard({
   const hr = reading?.measurements.heart_rate_bpm ?? null;
   const temp = reading?.measurements.contact_temperature_c ?? null;
   const hrReason: MissingReason | undefined = reading?.missing.heart_rate_bpm;
-  const tempReason: MissingReason | undefined = reading?.missing.contact_temperature_c;
+  const tempReason: MissingReason | undefined =
+    reading?.missing.contact_temperature_c;
 
   return (
     <a
@@ -47,7 +56,9 @@ export function CrewCard({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h2 className="truncate text-lg font-medium tracking-heading">{member.display_name}</h2>
+          <h2 className="truncate text-lg font-medium tracking-heading">
+            {member.display_name}
+          </h2>
           <p className="text-sm text-muted">
             <span>{member.code}</span>
             <span className="mx-1.5 text-faint" aria-hidden="true">
@@ -60,7 +71,10 @@ export function CrewCard({
           <LinkPill status={device} />
         ) : recorded && link?.deviceId ? null : (
           <Badge variant="neutral">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-faint" />
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-faint"
+            />
             Sin dispositivo
           </Badge>
         )}
@@ -69,7 +83,9 @@ export function CrewCard({
         <div>
           <p className="text-3xl font-semibold tracking-heading tabular-nums">
             {formatValue(hr)}
-            {hr !== null && <span className="ml-1 text-sm font-normal text-muted">lpm</span>}
+            {hr !== null && (
+              <span className="ml-1 text-sm font-normal text-muted">lpm</span>
+            )}
           </p>
           <p className="mt-1 text-sm text-muted tabular-nums">
             {formatValue(temp, 1)}
@@ -82,7 +98,11 @@ export function CrewCard({
               <span className="text-text">
                 {open.length} {open.length === 1 ? "alerta" : "alertas"}
               </span>
-              {top && <Badge variant={priorityVariant[top]}>{alertPriorityText[top]}</Badge>}
+              {top && (
+                <Badge variant={priorityVariant[top]}>
+                  {alertPriorityText[top]}
+                </Badge>
+              )}
             </span>
           ) : (
             <span className="text-sm text-muted">Sin alertas</span>

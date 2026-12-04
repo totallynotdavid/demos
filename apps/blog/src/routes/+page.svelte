@@ -1,19 +1,20 @@
 <script lang="ts">
-import PostCard from "$lib/components/blog/PostCard.svelte";
-import TypeWriter from "$lib/components/effects/TypeWriter.svelte";
-import { searchState } from "$lib/state/search.svelte";
-import type { SearchResult } from "$lib/types";
-import type { PageData } from "./$types";
+  import PostCard from "$lib/components/blog/PostCard.svelte";
+  import TypeWriter from "$lib/components/effects/TypeWriter.svelte";
+  import { searchState } from "$lib/state/search.svelte";
+  import type { SearchResult } from "$lib/types";
 
-let { data }: { data: PageData } = $props();
+  import type { PageData } from "./$types";
 
-let displayedPosts = $derived(
-  searchState.query.trim() ? searchState.results : data.posts,
-);
+  let { data }: { data: PageData } = $props();
 
-$effect(() => {
-  searchState.search(data.posts);
-});
+  let displayedPosts = $derived(
+    searchState.query.trim() ? searchState.results : data.posts,
+  );
+
+  $effect(() => {
+    searchState.search(data.posts);
+  });
 </script>
 
 <svelte:head>
@@ -21,7 +22,10 @@ $effect(() => {
 </svelte:head>
 
 <h1>
-  <TypeWriter text="Hello, I'm a curious mind exploring the digital realm" speed={15} />
+  <TypeWriter
+    text="Hello, I'm a curious mind exploring the digital realm"
+    speed={15}
+  />
 </h1>
 
 {#if displayedPosts.length === 0 && searchState.query}
@@ -36,7 +40,9 @@ $effect(() => {
           date={post.date}
           slug={post.slug}
           tags={post.tags}
-          matchCount={'matchCount' in post ? (post as SearchResult).matchCount : 0}
+          matchCount={"matchCount" in post
+            ? (post as SearchResult).matchCount
+            : 0}
         />
       </div>
     {/each}
@@ -59,7 +65,9 @@ $effect(() => {
   }
 
   @keyframes fadeIn {
-    to { opacity: 1; }
+    to {
+      opacity: 1;
+    }
   }
 
   .no-results {

@@ -142,6 +142,6 @@ cd web && bunx vite preview --outDir dist-site
 ```
 
 Open the address it prints. Tripulación opens first. Open AZ-1 for the fall
-pattern and the possible fall the camera found, Alertas for the review trail
-on that alert, and Visión, Audio and Evaluación for the lab runs. Every value
-is labelled `SYNTHETIC`. The review trail is marked as an example.
+pattern and the possible fall the camera found, Alertas for the review trail on
+that alert, and Visión, Audio and Evaluación for the lab runs. Every value is
+labelled `SYNTHETIC`. The review trail is marked as an example.

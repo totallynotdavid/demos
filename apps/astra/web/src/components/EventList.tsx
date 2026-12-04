@@ -12,8 +12,16 @@ const tone: Record<Event["severity"], string> = {
   critical: "text-critical",
 };
 
-export function EventList({ events, shown }: { events: Event[]; shown?: number }) {
-  const ordered = [...events].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+export function EventList({
+  events,
+  shown,
+}: {
+  events: Event[];
+  shown?: number;
+}) {
+  const ordered = [...events].sort(
+    (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at),
+  );
   if (ordered.length === 0) {
     return <p className="text-sm text-muted">Sin eventos registrados.</p>;
   }
@@ -38,7 +46,9 @@ export function EventList({ events, shown }: { events: Event[]; shown?: number }
               <p className="text-sm text-text">{event.message}</p>
               <p className="text-xs text-faint">
                 {severityText[event.severity]}
-                <span className="ml-2 tabular-nums">{formatTime(event.created_at)}</span>
+                <span className="ml-2 tabular-nums">
+                  {formatTime(event.created_at)}
+                </span>
               </p>
             </div>
           </li>

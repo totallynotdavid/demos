@@ -63,7 +63,12 @@ const profiles = {
     risk: "normal",
     reasons: ["BASELINE_PENDING"],
   },
-  "model-down": { ppg: "ok", missingHr: null, risk: "unavailable", reasons: [] },
+  "model-down": {
+    ppg: "ok",
+    missingHr: null,
+    risk: "unavailable",
+    reasons: [],
+  },
 } satisfies Record<string, Profile>;
 
 type ProfileKey = keyof typeof profiles;
@@ -91,7 +96,11 @@ function makeReading(
     sampling_rate_hz: 1,
     measurements: {
       heart_rate_bpm: hr,
-      contact_temperature_c: +(33.4 + Math.sin(seq / 120) * 0.5 + rand() * 0.2).toFixed(1),
+      contact_temperature_c: +(
+        33.4 +
+        Math.sin(seq / 120) * 0.5 +
+        rand() * 0.2
+      ).toFixed(1),
       accel_min_m_s2: +(mean - 0.4 - rand() * 0.2).toFixed(2),
       accel_max_m_s2: +(mean + 0.5 + rand() * 0.3).toFixed(2),
       accel_mean_m_s2: mean,
@@ -133,11 +142,15 @@ function makeInsight(
   };
 }
 
-function deviceStatus(status: DeviceStatus["status"], lastSeenMs: number | null): DeviceStatus {
+function deviceStatus(
+  status: DeviceStatus["status"],
+  lastSeenMs: number | null,
+): DeviceStatus {
   return {
     device_id: DEVICE,
     status,
-    last_seen_at: lastSeenMs === null ? null : new Date(lastSeenMs).toISOString(),
+    last_seen_at:
+      lastSeenMs === null ? null : new Date(lastSeenMs).toISOString(),
   };
 }
 
@@ -192,7 +205,8 @@ export function createFixtureSource(scenario: Scenario): AstraSource {
   let timers: ReturnType<typeof setInterval>[] = [];
   let stopped = false;
   let activeSink: Sink | null = null;
-  const every = (ms: number, fn: () => void) => timers.push(setInterval(fn, ms));
+  const every = (ms: number, fn: () => void) =>
+    timers.push(setInterval(fn, ms));
 
   function replayReadings(sink: Sink, session: Session, speed: number) {
     const profile = profiles.live;
@@ -217,7 +231,11 @@ export function createFixtureSource(scenario: Scenario): AstraSource {
       const profile = profiles[scenario as ProfileKey] ?? profiles.live;
       const modelReady = scenario !== "model-down";
       const link =
-        scenario === "stale" ? "stale" : scenario === "disconnected" ? "disconnected" : "connected";
+        scenario === "stale"
+          ? "stale"
+          : scenario === "disconnected"
+            ? "disconnected"
+            : "connected";
       const health: Health = {
         schema_version: SCHEMA_VERSION,
         serial: link,
@@ -231,15 +249,22 @@ export function createFixtureSource(scenario: Scenario): AstraSource {
         return;
       }
       if (scenario === "error") {
-        sink.fail("No se pudieron cargar los datos. GET /api/v1/devices respondió 503.");
+        sink.fail(
+          "No se pudieron cargar los datos. GET /api/v1/devices respondió 503.",
+        );
         return;
       }
 
       const silent = scenario === "empty";
       const endsAt =
-        scenario === "stale" ? now - 45_000 : scenario === "disconnected" ? now - 300_000 : now;
+        scenario === "stale"
+          ? now - 45_000
+          : scenario === "disconnected"
+            ? now - 300_000
+            : now;
       const source: Source = scenario === "replay" ? "REPLAY" : "SYNTHETIC";
-      const sessionId = scenario === "replay" ? "repeticion-turno-noche" : LIVE_SESSION;
+      const sessionId =
+        scenario === "replay" ? "repeticion-turno-noche" : LIVE_SESSION;
       const readings: Reading[] = silent
         ? []
         : Array.from({ length: 600 }, (_, i) =>
@@ -247,7 +272,9 @@ export function createFixtureSource(scenario: Scenario): AstraSource {
               600 - i,
               endsAt - i * 1000,
               source,
-              i >= 585 && scenario === "live" ? profiles["warming-up"] : profile,
+              i >= 585 && scenario === "live"
+                ? profiles["warming-up"]
+                : profile,
               sessionId,
             ),
           );
@@ -324,12 +351,24 @@ export function createFixtureSource(scenario: Scenario): AstraSource {
           seq += 1;
           sink.apply({
             type: "telemetry",
-            reading: makeReading(seq, Date.now(), "SYNTHETIC", profile, LIVE_SESSION),
+            reading: makeReading(
+              seq,
+              Date.now(),
+              "SYNTHETIC",
+              profile,
+              LIVE_SESSION,
+            ),
           });
           if (seq % 45 === 0) {
             sink.apply({
               type: "insight",
-              insight: makeInsight(seq, Date.now(), profile, modelReady, LIVE_SESSION),
+              insight: makeInsight(
+                seq,
+                Date.now(),
+                profile,
+                modelReady,
+                LIVE_SESSION,
+              ),
             });
           }
         });

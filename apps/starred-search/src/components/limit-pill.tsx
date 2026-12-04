@@ -1,4 +1,5 @@
 import { Gauge } from "lucide-react";
+
 import { useNow } from "@/hooks/use-now";
 import { clock, until } from "@/lib/format";
 import type { ClientSnapshot, RateLimit, Resource } from "@/lib/github";

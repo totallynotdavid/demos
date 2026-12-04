@@ -23,7 +23,11 @@ const badgeText: Record<Source, string> = {
   HISTORICAL: "Histórico",
 };
 
-function reading(id: number, source: Source, memberId: string | null = null): Reading {
+function reading(
+  id: number,
+  source: Source,
+  memberId: string | null = null,
+): Reading {
   return {
     schema_version: "1.0",
     id,
@@ -63,7 +67,13 @@ function dash(over: Partial<DashboardState> = {}): DashboardState {
     error: null,
     channel: "open",
     health: null,
-    devices: [{ device_id: "astra-01", status: "connected", last_seen_at: "2026-01-01T10:00:09Z" }],
+    devices: [
+      {
+        device_id: "astra-01",
+        status: "connected",
+        last_seen_at: "2026-01-01T10:00:09Z",
+      },
+    ],
     sessions: [],
     events: [],
     readings: [],
@@ -94,12 +104,19 @@ function crewOf(sources: Source[]) {
   return store.getSnapshot();
 }
 
-const count = (source: Source) => screen.queryAllByText(badgeText[source]).length;
+const count = (source: Source) =>
+  screen.queryAllByText(badgeText[source]).length;
 
 describe("source label rule", () => {
   describe("crew overview", () => {
     it("leaves a recorded single-source screen to the layout note", () => {
-      render(<Crew state={dash()} crew={crewOf(["SYNTHETIC", "SYNTHETIC"])} recorded />);
+      render(
+        <Crew
+          state={dash()}
+          crew={crewOf(["SYNTHETIC", "SYNTHETIC"])}
+          recorded
+        />,
+      );
       expect(screen.queryAllByText(note)).toHaveLength(0);
       expect(count("SYNTHETIC")).toBe(0);
     });
@@ -111,7 +128,9 @@ describe("source label rule", () => {
     });
 
     it("labels each card when the sources mix and shows no page note", () => {
-      render(<Crew state={dash()} crew={crewOf(["LIVE", "REPLAY"])} recorded />);
+      render(
+        <Crew state={dash()} crew={crewOf(["LIVE", "REPLAY"])} recorded />,
+      );
       expect(count("LIVE")).toBe(1);
       expect(count("REPLAY")).toBe(1);
       expect(screen.queryAllByText(note)).toHaveLength(0);
@@ -120,7 +139,13 @@ describe("source label rule", () => {
 
   describe("signals", () => {
     const view = (readings: Reading[], replayOnly: boolean) =>
-      render(<Senales state={dash({ readings })} replay={null} replayOnly={replayOnly} />);
+      render(
+        <Senales
+          state={dash({ readings })}
+          replay={null}
+          replayOnly={replayOnly}
+        />,
+      );
 
     it("leaves a recorded single-source screen to the layout note", () => {
       view([reading(1, "SYNTHETIC"), reading(2, "SYNTHETIC")], true);
@@ -146,7 +171,9 @@ describe("source label rule", () => {
       render(
         <Sesiones
           state={dash({ sessions })}
-          source={{ replayOnly, speeds: [1], crew: null } as unknown as AstraSource}
+          source={
+            { replayOnly, speeds: [1], crew: null } as unknown as AstraSource
+          }
           store={new DashboardStore()}
           replay={null}
         />,
@@ -176,7 +203,9 @@ describe("crew health line", () => {
       storage: "ok",
     } as const;
     render(<Crew state={dash({ health })} crew={crewOf(["LIVE"])} />);
-    expect(screen.getByText("Análisis automático: Modelo no disponible")).toBeTruthy();
+    expect(
+      screen.getByText("Análisis automático: Modelo no disponible"),
+    ).toBeTruthy();
     expect(screen.queryByText(/Almacenamiento/)).toBeNull();
     expect(screen.queryByText(/Sensor ESP32/)).toBeNull();
   });

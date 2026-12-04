@@ -55,7 +55,9 @@ export function buildTimeline(file: SessionFile): Entry[] {
       event,
     })),
   ];
-  return entries.sort((a, b) => a.at - b.at || rank[a.kind] - rank[b.kind] || order(a) - order(b));
+  return entries.sort(
+    (a, b) => a.at - b.at || rank[a.kind] - rank[b.kind] || order(a) - order(b),
+  );
 }
 
 function stamp(startedAt: number, at: number, speed: number): string {

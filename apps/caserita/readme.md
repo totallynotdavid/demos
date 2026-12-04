@@ -104,4 +104,5 @@ bun run check
 ```
 
 The root check runs the same app typecheck and tests along with the other Bun
-packages. The app check also runs the repository Biome and oxfmt configuration.
+packages. The app check also runs the repository `oxlint` and `oxfmt`
+configuration.

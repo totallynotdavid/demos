@@ -82,7 +82,9 @@ export class DashboardStore implements Sink {
       }
       case "insight":
         this.set({
-          insights: [...this.state.insights, message.insight].slice(-INSIGHT_CAP),
+          insights: [...this.state.insights, message.insight].slice(
+            -INSIGHT_CAP,
+          ),
           error: null,
         });
         break;

@@ -34,16 +34,25 @@ export function linkView(status: DeviceStatus | null): LinkView {
 
 export type ReplayPhase = "idle" | "playing" | "ended";
 
-export function replayPhase(sessions: Session[], readings: Reading[]): ReplayPhase {
+export function replayPhase(
+  sessions: Session[],
+  readings: Reading[],
+): ReplayPhase {
   if (sessions.some((s) => s.ended_at === null)) return "playing";
   return readings.length > 0 ? "ended" : "idle";
 }
 
 export function replayView(phase: ReplayPhase): LinkView {
-  return { label: replayPhaseText[phase], tone: phase === "playing" ? "accent" : "neutral" };
+  return {
+    label: replayPhaseText[phase],
+    tone: phase === "playing" ? "accent" : "neutral",
+  };
 }
 
-export function sourceForSession(sessions: Session[], sessionId: string): Source | null {
+export function sourceForSession(
+  sessions: Session[],
+  sessionId: string,
+): Source | null {
   return sessions.find((s) => s.id === sessionId)?.source ?? null;
 }
 
@@ -60,16 +69,23 @@ export function readingFreshness(
   return device.status === "connected" ? "current" : "outdated";
 }
 
-export function primaryDeviceId(devices: DeviceStatus[], readings: Reading[]): string | null {
+export function primaryDeviceId(
+  devices: DeviceStatus[],
+  readings: Reading[],
+): string | null {
   if (devices.length > 0) return devices[0]?.device_id ?? null;
   let latest: Reading | null = null;
   for (const r of readings) {
-    if (!latest || Date.parse(r.received_at) > Date.parse(latest.received_at)) latest = r;
+    if (!latest || Date.parse(r.received_at) > Date.parse(latest.received_at))
+      latest = r;
   }
   return latest?.device_id ?? null;
 }
 
-export function readingsFor(readings: Reading[], deviceId: string | null): Reading[] {
+export function readingsFor(
+  readings: Reading[],
+  deviceId: string | null,
+): Reading[] {
   if (!deviceId) return readings;
   return readings.filter((r) => r.device_id === deviceId);
 }

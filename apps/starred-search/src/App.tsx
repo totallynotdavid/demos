@@ -1,5 +1,6 @@
 import { LogOut, Pencil } from "lucide-react";
 import { useEffect, useState } from "react";
+
 import { ActivityView } from "@/components/activity-view";
 import { ConnectCard } from "@/components/connect-card";
 import { GithubMark } from "@/components/github-mark";

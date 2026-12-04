@@ -85,7 +85,9 @@ function makeSink(): Sink {
 }
 
 function eventsFetchCount(fetchMock: ReturnType<typeof vi.fn>): number {
-  return fetchMock.mock.calls.filter(([path]) => String(path).includes("/api/v1/events")).length;
+  return fetchMock.mock.calls.filter(([path]) =>
+    String(path).includes("/api/v1/events"),
+  ).length;
 }
 
 let holdEvents = false;
@@ -104,7 +106,9 @@ function stubNetwork() {
     if (holdEvents && String(path).includes("/api/v1/events")) {
       return new Promise<Response>((resolve) => heldEvents.push(resolve));
     }
-    return new Response(JSON.stringify(bodies[String(path)] ?? null), { status: 200 });
+    return new Response(JSON.stringify(bodies[String(path)] ?? null), {
+      status: 200,
+    });
   });
   vi.stubGlobal("fetch", fetchMock);
   vi.stubGlobal("WebSocket", FakeSocket);
@@ -140,7 +144,9 @@ describe("api source", () => {
 
   it("reloads events and health when a device_status message arrives", async () => {
     const { sink, ws } = await startedSource();
-    ws.onmessage?.({ data: JSON.stringify({ type: "device_status", device_status: device }) });
+    ws.onmessage?.({
+      data: JSON.stringify({ type: "device_status", device_status: device }),
+    });
     await vi.waitFor(() => expect(sink.syncEvents).toHaveBeenCalled());
     expect(sink.syncHealth).toHaveBeenCalledWith(health);
   });
@@ -165,7 +171,9 @@ describe("api source", () => {
       severity: "review",
     };
     heldEvents[1]?.(new Response(JSON.stringify([event]), { status: 200 }));
-    await vi.waitFor(() => expect(sink.syncEvents).toHaveBeenLastCalledWith([event]));
+    await vi.waitFor(() =>
+      expect(sink.syncEvents).toHaveBeenLastCalledWith([event]),
+    );
     expect(eventsFetchCount(fetchMock)).toBe(before + 2);
   });
 
@@ -204,7 +212,9 @@ describe("session end", () => {
     const sink = makeSink();
     await createApiSource(ended).start(sink);
     expect(ended).toHaveBeenCalled();
-    expect(sink.fail).toHaveBeenCalledWith(expect.stringContaining("La sesión terminó"));
+    expect(sink.fail).toHaveBeenCalledWith(
+      expect.stringContaining("La sesión terminó"),
+    );
   });
 
   it("does not reconnect a socket the server closed for lack of a session", async () => {

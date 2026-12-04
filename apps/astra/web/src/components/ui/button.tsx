@@ -23,7 +23,13 @@ export function Button({
   type = "button",
   ...props
 }: ComponentProps<"button"> & VariantProps<typeof buttonVariants>) {
-  return <button className={cn(buttonVariants({ variant }), className)} type={type} {...props} />;
+  return (
+    <button
+      className={cn(buttonVariants({ variant }), className)}
+      type={type}
+      {...props}
+    />
+  );
 }
 
 export { buttonVariants };

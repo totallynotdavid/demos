@@ -11,7 +11,11 @@ export interface SeriesPoint {
 
 export const LIVE_WINDOW_MS = 10 * 60 * 1000;
 
-export function inWindow(readings: Reading[], now: number, windowMs = LIVE_WINDOW_MS): Reading[] {
+export function inWindow(
+  readings: Reading[],
+  now: number,
+  windowMs = LIVE_WINDOW_MS,
+): Reading[] {
   const since = now - windowMs;
   return readings.filter((r) => {
     const t = Date.parse(r.received_at);
@@ -26,7 +30,10 @@ export function toSeries(
   windowMs = LIVE_WINDOW_MS,
 ): SeriesPoint[] {
   return inWindow(readings, now, windowMs)
-    .map((r) => ({ t: Date.parse(r.received_at), value: r.measurements[measurement] }))
+    .map((r) => ({
+      t: Date.parse(r.received_at),
+      value: r.measurements[measurement],
+    }))
     .sort((a, b) => a.t - b.t);
 }
 

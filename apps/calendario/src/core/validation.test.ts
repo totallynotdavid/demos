@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import { addDays, allDatesInYear, monthOf, weekday } from "./dates.ts";
 import { Calendar, type Day, type DayType } from "./domain.ts";
 import {
@@ -129,12 +130,10 @@ describe("ordering placement", () => {
 /** A whole year of work, with `rest` dates set to REST. */
 function yearWithRest(rest: Iterable<string>): Calendar {
   const restDates = new Set(rest);
-  const days = allDatesInYear(2025).map(
-    (date): Day => ({
-      date,
-      dayType: restDates.has(date) ? "REST" : "WORK",
-    }),
-  );
+  const days = allDatesInYear(2025).map((date): Day => ({
+    date,
+    dayType: restDates.has(date) ? "REST" : "WORK",
+  }));
   return new Calendar(2025, days);
 }
 

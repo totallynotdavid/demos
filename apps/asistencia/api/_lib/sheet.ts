@@ -22,7 +22,7 @@ export function parseSheetUrl(value: string | undefined): SheetRef {
   } catch {
     throw new ApiError(503, "bad_config", "SHEET_URL no es una dirección.");
   }
-  if (/^\/spreadsheets\/d\/e\//.test(url.pathname)) {
+  if (url.pathname.startsWith("/spreadsheets/d/e/")) {
     throw new ApiError(
       503,
       "bad_config",

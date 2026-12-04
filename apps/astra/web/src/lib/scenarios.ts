@@ -22,8 +22,16 @@ export const labScenarios: Record<LabModality, Scenario[]> = {
   audio: [
     { name: "normal-briefing", title: "reunión normal", label: null },
     { name: "isolation", title: "aislamiento", label: "isolation" },
-    { name: "distress-phrase", title: "frase de alarma", label: "explicit_distress_phrase" },
-    { name: "interruptions", title: "interrupciones", label: "frequent_interruptions" },
+    {
+      name: "distress-phrase",
+      title: "frase de alarma",
+      label: "explicit_distress_phrase",
+    },
+    {
+      name: "interruptions",
+      title: "interrupciones",
+      label: "frequent_interruptions",
+    },
   ],
 };
 

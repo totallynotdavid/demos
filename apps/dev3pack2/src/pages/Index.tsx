@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import { AppProvider, useApp } from "@/lib/appContext";
+
 import Achievement from "./Achievement";
 import Challenge from "./Challenge";
 import Onboarding from "./Onboarding";

@@ -40,7 +40,10 @@ export function Login({
   }
 
   return (
-    <main id="main" className="mx-auto flex min-h-screen max-w-sm flex-col justify-center p-6">
+    <main
+      id="main"
+      className="mx-auto flex min-h-screen max-w-sm flex-col justify-center p-6"
+    >
       <p className="mb-6 text-base font-semibold">ASTRA</p>
       <Card className="p-6">
         <h1 className="text-xl font-semibold">Iniciar sesión</h1>
@@ -68,7 +71,10 @@ export function Login({
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />
-          <label htmlFor="password" className="mt-6 mb-1 block text-sm text-muted">
+          <label
+            htmlFor="password"
+            className="mt-6 mb-1 block text-sm text-muted"
+          >
             Contraseña
           </label>
           <input

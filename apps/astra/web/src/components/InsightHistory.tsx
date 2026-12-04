@@ -31,7 +31,10 @@ export function InsightHistory({
   return (
     <Card>
       <CardTitle id={titleId}>Análisis anteriores</CardTitle>
-      <ul aria-labelledby={titleId} className="mt-2 divide-y divide-border text-sm">
+      <ul
+        aria-labelledby={titleId}
+        className="mt-2 divide-y divide-border text-sm"
+      >
         {shown.map((insight) => {
           const source = sourceOf?.(insight) ?? null;
           return (
@@ -47,7 +50,9 @@ export function InsightHistory({
               </span>
               {insight.reason_codes.length > 0 && (
                 <span className="text-muted">
-                  {insight.reason_codes.map((code) => reasonCodeText[code]).join(" ")}
+                  {insight.reason_codes
+                    .map((code) => reasonCodeText[code])
+                    .join(" ")}
                 </span>
               )}
               {source && <SourceBadge source={source} />}

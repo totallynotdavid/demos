@@ -28,7 +28,10 @@ type Send = <T>(method: string, path: string, body: unknown) => Promise<T>;
 
 const SESSION_ENDED = 1008;
 
-async function crewSnapshot(get: Get, devices: DeviceStatus[]): Promise<CrewSnapshot> {
+async function crewSnapshot(
+  get: Get,
+  devices: DeviceStatus[],
+): Promise<CrewSnapshot> {
   const [members, alerts, runs] = await Promise.all([
     get<CrewMember[]>("/api/v1/crew"),
     get<Alert[]>("/api/v1/alerts"),
@@ -42,24 +45,35 @@ async function crewSnapshot(get: Get, devices: DeviceStatus[]): Promise<CrewSnap
         `/api/v1/measurements/latest?device_id=${device.device_id}`,
       );
       if (reading?.crew_member_id && memberIds.has(reading.crew_member_id)) {
-        latest[reading.crew_member_id] = { deviceId: device.device_id, reading };
+        latest[reading.crew_member_id] = {
+          deviceId: device.device_id,
+          reading,
+        };
       }
     }),
   );
   return { members, alerts, latest, runs };
 }
 
-export function createApiSource(onSessionEnd: () => void = () => {}): AstraSource {
-  async function answer(method: string, path: string, response: Response): Promise<unknown> {
+export function createApiSource(
+  onSessionEnd: () => void = () => {},
+): AstraSource {
+  async function answer(
+    method: string,
+    path: string,
+    response: Response,
+  ): Promise<unknown> {
     if (response.status === 401) {
       onSessionEnd();
       throw new Error("La sesión terminó. Inicia sesión de nuevo.");
     }
-    if (!response.ok) throw new Error(`${method} ${path} respondió ${response.status}`);
+    if (!response.ok)
+      throw new Error(`${method} ${path} respondió ${response.status}`);
     return response.json();
   }
 
-  const get: Get = async <T>(path: string) => (await answer("GET", path, await fetch(path))) as T;
+  const get: Get = async <T>(path: string) =>
+    (await answer("GET", path, await fetch(path))) as T;
 
   const send: Send = async <T>(method: string, path: string, body: unknown) =>
     (await answer(
@@ -127,10 +141,14 @@ export function createApiSource(onSessionEnd: () => void = () => {}): AstraSourc
     ]);
     const deviceId = devices[0]?.device_id;
     const readings = deviceId
-      ? await get<Reading[]>(`/api/v1/measurements?device_id=${deviceId}&limit=600`)
+      ? await get<Reading[]>(
+          `/api/v1/measurements?device_id=${deviceId}&limit=600`,
+        )
       : [];
     const insight = deviceId
-      ? await get<Insight | null>(`/api/v1/insights/latest?device_id=${deviceId}`)
+      ? await get<Insight | null>(
+          `/api/v1/insights/latest?device_id=${deviceId}`,
+        )
       : null;
     try {
       sink.syncCrew?.(await crewSnapshot(get, devices));
@@ -160,7 +178,11 @@ export function createApiSource(onSessionEnd: () => void = () => {}): AstraSourc
       sink.channel("open");
       if (connectedOnce) {
         snapshot(sink).catch(() =>
-          note(sink, "RESYNC_FAILED", "No se pudieron recargar los datos tras la reconexión."),
+          note(
+            sink,
+            "RESYNC_FAILED",
+            "No se pudieron recargar los datos tras la reconexión.",
+          ),
         );
       }
       connectedOnce = true;
@@ -207,14 +229,22 @@ export function createApiSource(onSessionEnd: () => void = () => {}): AstraSourc
       return get(`/api/v1/crew/${memberId}/assessment${query}`);
     },
     readings(deviceId, start, limit) {
-      const params = new URLSearchParams({ device_id: deviceId, start, limit: String(limit) });
+      const params = new URLSearchParams({
+        device_id: deviceId,
+        start,
+        limit: String(limit),
+      });
       return get<Reading[]>(`/api/v1/measurements?${params}`);
     },
     reviews(alertId) {
       return get<AlertReview[]>(`/api/v1/alerts/${alertId}/reviews`);
     },
     postReview(alertId, request: AlertReviewRequest) {
-      return send<AlertReview>("POST", `/api/v1/alerts/${alertId}/reviews`, request);
+      return send<AlertReview>(
+        "POST",
+        `/api/v1/alerts/${alertId}/reviews`,
+        request,
+      );
     },
     patchFinding(findingId, patch: FindingPatch) {
       return send<Finding>("PATCH", `/api/v1/findings/${findingId}`, patch);

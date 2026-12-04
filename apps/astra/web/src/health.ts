@@ -31,7 +31,11 @@ const storage: Record<Health["storage"], [string, Tone]> = {
 };
 
 export function describeHealth(health: Health): HealthLine[] {
-  const line = (label: string, [value, tone]: [string, Tone]) => ({ label, value, tone });
+  const line = (label: string, [value, tone]: [string, Tone]) => ({
+    label,
+    value,
+    tone,
+  });
   return [
     line("Sensor ESP32", serial[health.serial]),
     line("Análisis automático", model[health.model]),

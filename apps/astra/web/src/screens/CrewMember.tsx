@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 
-import type { components } from "../contract/api";
 import { InsightCard } from "../components/InsightCard";
 import { LinkPill } from "../components/LinkPill";
 import { MeasurementChart } from "../components/MeasurementChart";
+import { PageHead } from "../components/PageHead";
 import { SourceBadge } from "../components/SourceBadge";
 import { EmptyView, ErrorView } from "../components/StateView";
 import { Badge } from "../components/ui/badge";
 import { Card, CardTitle } from "../components/ui/card";
+import { Segmented, SegmentedButton } from "../components/ui/segmented";
 import { Skeleton } from "../components/ui/skeleton";
+import type { components } from "../contract/api";
 import type { CrewState, CrewStore } from "../data/crew";
 import { assessmentKey, CHART_WINDOW_MS } from "../data/crew";
 import type { AstraSource } from "../data/source";
@@ -25,8 +27,6 @@ import {
 } from "../lib/copy";
 import { formatDateTime, formatValue } from "../lib/format";
 import { useNow } from "../lib/useNow";
-import { PageHead } from "../components/PageHead";
-import { Segmented, SegmentedButton } from "../components/ui/segmented";
 
 type AssessmentFinding = components["schemas"]["AssessmentFinding"];
 type AssessmentSignal = components["schemas"]["AssessmentSignal"];
@@ -39,9 +39,21 @@ const periods = [
   { id: "all", label: "Todo el registro", ms: null },
 ] as const;
 
-const statusVariant = { open: "critical", acknowledged: "review", resolved: "success" } as const;
-const priorityVariant = { high: "critical", medium: "review", low: "neutral" } as const;
-const reviewVariant = { pending: "review", confirmed: "success", dismissed: "neutral" } as const;
+const statusVariant = {
+  open: "critical",
+  acknowledged: "review",
+  resolved: "success",
+} as const;
+const priorityVariant = {
+  high: "critical",
+  medium: "review",
+  low: "neutral",
+} as const;
+const reviewVariant = {
+  pending: "review",
+  confirmed: "success",
+  dismissed: "neutral",
+} as const;
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
@@ -52,7 +64,10 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function signalOrigin(signal: AssessmentSignal, finding: AssessmentFinding | undefined): string {
+function signalOrigin(
+  signal: AssessmentSignal,
+  finding: AssessmentFinding | undefined,
+): string {
   return [
     modalityText[finding?.modality ?? "wearable"],
     signal.quality.ppg_contact &&
@@ -81,15 +96,21 @@ function SignalRow({
         <span className="text-sm font-medium text-text">
           {signal.labels.map(alertReasonText).join(", ")}
         </span>
-        {showSource && signal.quality.source && <SourceBadge source={signal.quality.source} />}
+        {showSource && signal.quality.source && (
+          <SourceBadge source={signal.quality.source} />
+        )}
         {signal.review_status && signal.review_status !== "pending" && (
           <Badge variant={reviewVariant[signal.review_status]}>
             {reviewStatusText[signal.review_status]}
           </Badge>
         )}
-        <span className="ml-auto text-xs text-muted tabular-nums">{formatDateTime(signal.at)}</span>
+        <span className="ml-auto text-xs text-muted tabular-nums">
+          {formatDateTime(signal.at)}
+        </span>
       </div>
-      {signal.evidence && <p className="mt-1 text-sm text-muted">{signal.evidence.description}</p>}
+      {signal.evidence && (
+        <p className="mt-1 text-sm text-muted">{signal.evidence.description}</p>
+      )}
       <p className="mt-1 text-xs text-faint">{signalOrigin(signal, finding)}</p>
     </li>
   );
@@ -161,9 +182,19 @@ export function CrewMemberScreen({
   useEffect(() => {
     if (!source.crew || !member) return;
     const windowMs = periods.find((p) => p.id === period)?.ms ?? null;
-    const start = windowMs === null ? null : new Date(Date.now() - windowMs).toISOString();
+    const start =
+      windowMs === null ? null : new Date(Date.now() - windowMs).toISOString();
     void store.loadAssessment(source.crew, member.id, period, start, deviceId);
-  }, [member, period, crew.activity, alertsSignature, deviceId, tick, source.crew, store]);
+  }, [
+    member,
+    period,
+    crew.activity,
+    alertsSignature,
+    deviceId,
+    tick,
+    source.crew,
+    store,
+  ]);
 
   if (!member) {
     return (
@@ -175,15 +206,22 @@ export function CrewMemberScreen({
 
   const assessment = entry?.assessment ?? null;
   const readings = entry?.readings ?? [];
-  const chartEnd = source.replayOnly && assessment ? Date.parse(assessment.end) : now;
+  const chartEnd =
+    source.replayOnly && assessment ? Date.parse(assessment.end) : now;
   const chartMs = Math.min(
     CHART_WINDOW_MS,
-    Math.max(60_000, chartEnd - Date.parse(assessment?.start ?? new Date(chartEnd).toISOString())),
+    Math.max(
+      60_000,
+      chartEnd -
+        Date.parse(assessment?.start ?? new Date(chartEnd).toISOString()),
+    ),
   );
   const sources = [
     ...new Set([
       ...readings.map((r) => r.source),
-      ...(assessment?.signals.flatMap((s) => (s.quality.source ? [s.quality.source] : [])) ?? []),
+      ...(assessment?.signals.flatMap((s) =>
+        s.quality.source ? [s.quality.source] : [],
+      ) ?? []),
     ]),
   ];
   const uniform = sources.length === 1 ? sources[0] : null;
@@ -204,7 +242,9 @@ export function CrewMemberScreen({
             {device ? (
               <LinkPill status={device} />
             ) : (
-              !source.replayOnly && <Badge variant="neutral">Sin dispositivo</Badge>
+              !source.replayOnly && (
+                <Badge variant="neutral">Sin dispositivo</Badge>
+              )
             )}
             {!source.replayOnly && (
               <Segmented label="Periodo de la evaluación">
@@ -224,7 +264,9 @@ export function CrewMemberScreen({
       />
 
       {entry?.phase === "error" && (
-        <ErrorView message={entry.error ?? "No se pudo cargar la evaluación."} />
+        <ErrorView
+          message={entry.error ?? "No se pudo cargar la evaluación."}
+        />
       )}
       {(!entry || entry.phase === "loading") && (
         <div className="grid gap-4 lg:grid-cols-2">
@@ -237,11 +279,17 @@ export function CrewMemberScreen({
         <>
           <div className="grid items-start gap-4 lg:grid-cols-2">
             <Card className="p-5">
-              <CardTitle className="text-sm font-normal text-muted">Frecuencia cardíaca</CardTitle>
+              <CardTitle className="text-sm font-normal text-muted">
+                Frecuencia cardíaca
+              </CardTitle>
               <p className="mt-2 text-3xl font-semibold tracking-heading tabular-nums">
-                {hr?.latest_bpm == null ? "Sin dato" : formatValue(hr.latest_bpm)}
+                {hr?.latest_bpm == null
+                  ? "Sin dato"
+                  : formatValue(hr.latest_bpm)}
                 {hr?.latest_bpm != null && (
-                  <span className="ml-1.5 text-base font-normal text-muted">lpm</span>
+                  <span className="ml-1.5 text-base font-normal text-muted">
+                    lpm
+                  </span>
                 )}
               </p>
               <p className="mt-1 text-sm text-muted">
@@ -268,7 +316,11 @@ export function CrewMemberScreen({
                 />
                 <Stat
                   label="Media"
-                  value={hr?.mean_bpm == null ? "Sin dato" : `${formatValue(hr.mean_bpm, 1)} lpm`}
+                  value={
+                    hr?.mean_bpm == null
+                      ? "Sin dato"
+                      : `${formatValue(hr.mean_bpm, 1)} lpm`
+                  }
                 />
                 <Stat
                   label="Muestras válidas"
@@ -282,14 +334,17 @@ export function CrewMemberScreen({
                 source={
                   uniform
                     ? null
-                    : (state.sessions.find((s) => s.id === assessment.latest_insight?.session_id)
-                        ?.source ?? null)
+                    : (state.sessions.find(
+                        (s) => s.id === assessment.latest_insight?.session_id,
+                      )?.source ?? null)
                 }
               />
             ) : (
               <Card className="p-4">
                 <CardTitle>Pulsera ahora</CardTitle>
-                <p className="mt-3 text-sm text-muted">Sin análisis en este periodo.</p>
+                <p className="mt-3 text-sm text-muted">
+                  Sin análisis en este periodo.
+                </p>
               </Card>
             )}
           </div>
@@ -307,7 +362,9 @@ export function CrewMemberScreen({
           <Card className="p-4">
             <CardTitle>Patrones señalados</CardTitle>
             {assessment.signals.length === 0 ? (
-              <p className="mt-3 text-sm text-muted">Nada señalado en este periodo.</p>
+              <p className="mt-3 text-sm text-muted">
+                Nada señalado en este periodo.
+              </p>
             ) : (
               <ul className="mt-3">
                 {assessment.signals.map((signal, i) => (
@@ -333,7 +390,9 @@ export function CrewMemberScreen({
                     key={alert.id}
                     className="flex flex-wrap items-center gap-2 border-t border-border/50 py-2 first:border-t-0 first:pt-0"
                   >
-                    <span className="text-sm text-text">{alertReasonText(alert.reason)}</span>
+                    <span className="text-sm text-text">
+                      {alertReasonText(alert.reason)}
+                    </span>
                     <Badge variant={priorityVariant[alert.priority]}>
                       {alertPriorityText[alert.priority]}
                     </Badge>

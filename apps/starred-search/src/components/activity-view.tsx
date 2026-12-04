@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+
 import { useNow } from "@/hooks/use-now";
 import {
   type ActivityEvent,
@@ -97,7 +98,7 @@ export function ActivityView({ login, client }: Props) {
 
   const days = RANGES.find((entry) => entry.id === range)?.days ?? 30;
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` retries
+  // `attempt` retries
   useEffect(() => {
     const controller = new AbortController();
     setError(null);

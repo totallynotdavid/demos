@@ -19,7 +19,7 @@ published: true
 
 <AsciiArt art={shipArt} topic="Ship of Theseus" />
 
-# {title}
+# {metadata.title}
 
 The ancient Greeks had a thought experiment: Theseus has a ship. Over time, each plank rots and gets replaced. Eventually, every single piece of the original ship has been replaced.
 
@@ -29,14 +29,15 @@ Now add a twist: someone collects all the discarded planks and rebuilds the orig
 
 ## Your Body Is The Ship
 
-Here's what makes this more than abstract philosophy: **you are the Ship of Theseus**.
+Here's what makes this more than abstract philosophy: *you are the Ship of Theseus*.
 
 Every atom in your body (except for some in your DNA) is replaced over time:
-- **Stomach lining**: 2-5 days
-- **Skin**: 2-4 weeks  
-- **Red blood cells**: 4 months
-- **Liver**: 5 months
-- **Skeleton**: 10 years
+
+- *Stomach lining*: 2-5 days
+- *Skin*: 2-4 weeks
+- *Red blood cells*: 4 months
+- *Liver*: 5 months
+- *Skeleton*: 10 years
 
 Within about 7-10 years, almost nothing in your body is the same matter that was there before. You are not the same physical object you were a decade ago.
 
@@ -44,16 +45,16 @@ Within about 7-10 years, almost nothing in your body is the same matter that was
 
 If you're not the atoms, what are you?
 
-**Option 1: The Pattern**  
+*Option 1: The Pattern*\
 You're not the matter but the arrangement of it—like a wave is a pattern in water, not the water itself. The atoms change, but the pattern persists.
 
-**Option 2: The Process**  
+*Option 2: The Process*\
 You're not a thing at all, but an ongoing process—a verb, not a noun. You are "happening" rather than "being."
 
-**Option 3: The Story**  
+*Option 3: The Story*\
 You're the narrative that connects all these changing states. Memory is the glue that holds the selves together into a continuous identity.
 
-**Option 4: The Observer**  
+*Option 4: The Observer*\
 You're the subjective experience itself—the consciousness that watches all this change but remains fundamentally unchanged.
 
 ## The Paradox Deepens
@@ -66,7 +67,7 @@ In what sense are you the same person?
 
 ## Kintsugi: Broken and Beautiful
 
-The Japanese art of **kintsugi** repairs broken pottery with gold, making the cracks visible. The bowl is broken, repaired, and more beautiful for having been broken.
+The Japanese art of *kintsugi* repairs broken pottery with gold, making the cracks visible. The bowl is broken, repaired, and more beautiful for having been broken.
 
 Maybe that's what we are: constantly breaking and repairing ourselves, marked by our repairs, made more interesting by our changes.
 
@@ -75,6 +76,7 @@ The Ship of Theseus sails on, plank by different plank, still itself and forever
 ## The Practical Implication
 
 This isn't just philosophy. It's deeply practical:
+
 - That person who hurt you 5 years ago? They don't exist anymore. Literally.
 - That mistake you made? Done by someone who is now just a memory.
 - The person you'll be in 5 years? They don't exist yet.
@@ -85,9 +87,9 @@ We spend so much energy defending a self that's already gone or hasn't arrived y
 
 So is it the same ship?
 
-**Yes**, because continuity matters.  
-**No**, because nothing is permanent.  
-**Both**, because these aren't contradictions—they're different perspectives on the same process.
+*Yes*, because continuity matters.\
+*No*, because nothing is permanent.\
+*Both*, because these aren't contradictions—they're different perspectives on the same process.
 
 You are the Ship of Theseus, sailing through time, repairing yourself with every breath, every thought, every moment.
 
@@ -95,4 +97,4 @@ And that's not a problem to solve—it's the nature of being alive.
 
 ---
 
-*The person who started reading this post is not the same person finishing it. Welcome aboard, new you.*
+_The person who started reading this post is not the same person finishing it. Welcome aboard, new you._

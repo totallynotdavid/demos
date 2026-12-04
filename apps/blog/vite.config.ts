@@ -10,10 +10,17 @@ const isDev = process.argv.includes("dev");
 
 export default defineConfig({
   plugins: [
+    // The posts use curly quotes and dashes, which mdsvex leaves off by default.
+    // No highlighting theme is loaded, so code blocks render as plain text.
+    mdsvex({
+      extensions: [".md", ".svx"],
+      smart_punctuation: true,
+      highlight: false,
+    }),
     sveltekit({
       adapter: adapter(),
       extensions: [".svelte", ".md", ".svx"],
-      preprocess: [vitePreprocess(), mdsvex({ extensions: [".md", ".svx"] })],
+      preprocess: vitePreprocess(),
       inspector: isDev
         ? {
             toggleKeyCombo: "control-shift",

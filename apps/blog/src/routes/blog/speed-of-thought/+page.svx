@@ -18,15 +18,16 @@ published: true
 
 <AsciiArt art={speedArt} topic="Speed Comparison" />
 
-# {title}
+# {metadata.title}
 
-According to Einstein, nothing can travel faster than light. The speed of light—approximately 299,792,458 meters per second—is the universe's ultimate speed limit. 
+According to Einstein, nothing can travel faster than light. The speed of light—approximately 299,792,458 meters per second—is the universe's ultimate speed limit.
 
-But here's a strange thought experiment: **How fast can you imagine traveling faster than light?**
+But here's a strange thought experiment: *How fast can you imagine traveling faster than light?*
 
 ## The Physics Constraint
 
 When you approach the speed of light, weird things happen:
+
 - Time dilates (slows down for you, speeds up for everyone else)
 - Mass increases (approaching infinite mass at light speed)
 - Length contracts (distances shrink in your direction of travel)
@@ -39,6 +40,7 @@ At exactly light speed, time stops. Past light speed? The equations produce imag
 Now consider this: your thoughts move at the speed of neurons firing—roughly 120 meters per second. A snail's pace compared to light.
 
 Yet in the time it takes me to write this sentence, you can imagine:
+
 - Traveling to Alpha Centauri (4.37 light-years away)
 - Crossing the Milky Way (100,000 light-years across)
 - Reaching the edge of the observable universe (46.5 billion light-years)
@@ -48,13 +50,14 @@ How can something traveling at 120 m/s conceive of something traveling at 299,79
 
 ## The Map Is Not The Territory
 
-The answer is simple yet profound: **thought doesn't actually travel anywhere**. 
+The answer is simple yet profound: *thought doesn't actually travel anywhere*.
 
 When you imagine Alpha Centauri, you're not sending a signal there. You're manipulating symbols in your brain—creating a map, not making a journey.
 
 This is the power and the limitation of consciousness:
-- **Power**: We can model infinities in finite hardware
-- **Limitation**: The model is never the thing itself
+
+- *Power*: We can model infinities in finite hardware
+- *Limitation*: The model is never the thing itself
 
 ## Quantum Thoughts?
 
@@ -78,4 +81,4 @@ And somehow, impossibly, we succeed.
 
 ---
 
-*Time taken to read this post: ~3 minutes. Distance your imagination traveled: immeasurable.*
+_Time taken to read this post: \~3 minutes. Distance your imagination traveled: immeasurable._

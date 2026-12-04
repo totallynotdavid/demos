@@ -24,7 +24,7 @@ published: true
 
 <AsciiArt art={recursionArt} topic="Recursion" />
 
-# {title}
+# {metadata.title}
 
 Imagine a mirror facing another mirror. What do you see? An infinite tunnel of reflections, each containing all the others. This is recursion—a concept so elegant it appears in mathematics, nature, art, and of course, computer science.
 
@@ -65,10 +65,10 @@ The universe itself might be recursive. Each atom could contain a universe, each
 
 ## The Way Out
 
-In programming, we use **tail recursion** and **iteration** to tame infinite recursion. In philosophy, we accept that some questions loop back to themselves—and that's okay.
+In programming, we use *tail recursion* and *iteration* to tame infinite recursion. In philosophy, we accept that some questions loop back to themselves—and that's okay.
 
-Perhaps the real insight is this: **recursion teaches us that complexity can emerge from simplicity, and that the infinite can be expressed in finite terms.**
+Perhaps the real insight is this: *recursion teaches us that complexity can emerge from simplicity, and that the infinite can be expressed in finite terms.*
 
 ---
 
-*To truly understand this post, you must read it again. Recursively.*
+_To truly understand this post, you must read it again. Recursively._

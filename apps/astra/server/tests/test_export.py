@@ -4,7 +4,6 @@ from pathlib import Path
 
 import pytest
 
-from astra.contract import EventKind, ReasonCode, Source
 from astra.export import (
     INDEX,
     MISSION_FILE,
@@ -15,6 +14,7 @@ from astra.export import (
     main,
 )
 from astra.ingest import DISCONNECT_AFTER, STALE_AFTER
+from astra_contract import EventKind, ReasonCode, Source
 
 
 @pytest.mark.parametrize("source", [Source.SYNTHETIC, Source.REPLAY])

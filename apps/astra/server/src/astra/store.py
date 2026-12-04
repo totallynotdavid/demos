@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from uuid import uuid4
 
-from astra.contract import (
+from astra_contract import (
     SCHEMA_VERSION,
     Alert,
     AlertPriority,

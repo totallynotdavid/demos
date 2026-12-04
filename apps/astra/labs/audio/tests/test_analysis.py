@@ -1,4 +1,5 @@
 import pytest
+from astra_contract import FindingLabel
 
 from astra_audio.analysis import (
     INTERRUPTION_MIN_COUNT,
@@ -7,14 +8,13 @@ from astra_audio.analysis import (
     participation,
 )
 from astra_audio.segments import Segment
-from astra_audio.server_contract import FindingLabel
 from astra_audio.simulator import SCENARIOS, simulate
 
 EXPECTED = {
     "normal-briefing": set(),
-    "isolation": {FindingLabel.isolation},
-    "distress-phrase": {FindingLabel.explicit_distress_phrase},
-    "interruptions": {FindingLabel.frequent_interruptions},
+    "isolation": {FindingLabel.ISOLATION},
+    "distress-phrase": {FindingLabel.EXPLICIT_DISTRESS_PHRASE},
+    "interruptions": {FindingLabel.FREQUENT_INTERRUPTIONS},
 }
 
 
@@ -82,7 +82,7 @@ def test_long_silence_needs_a_gap_above_the_threshold(
     findings = analyze(segments)
 
     assert [finding.label for finding in findings] == (
-        [FindingLabel.long_silence] if flagged else []
+        [FindingLabel.LONG_SILENCE] if flagged else []
     )
     if flagged:
         assert (findings[0].start_s, findings[0].end_s) == (5, 5 + gap_s)
@@ -95,7 +95,7 @@ def test_silence_before_the_first_voice_is_a_gap_and_after_the_last_is_not() -> 
     findings = analyze(segments)
 
     assert [(f.label, f.start_s, f.end_s) for f in findings] == [
-        (FindingLabel.long_silence, 0, 90)
+        (FindingLabel.LONG_SILENCE, 0, 90)
     ]
 
 
@@ -121,7 +121,7 @@ def test_an_interruption_of_a_shorter_turn_counts_while_a_longer_one_continues()
     findings = analyze(segments, {"B": "crew-b"})
 
     assert [(f.label, f.crew_member_id) for f in findings] == [
-        (FindingLabel.frequent_interruptions, "crew-b")
+        (FindingLabel.FREQUENT_INTERRUPTIONS, "crew-b")
     ]
 
 
@@ -146,7 +146,7 @@ def test_frequent_interruptions_count_overlaps_that_take_the_floor(
     findings = analyze(_interrupting(turns, overlap_s, takes_floor))
 
     assert [finding.label for finding in findings] == (
-        [FindingLabel.frequent_interruptions] if flagged else []
+        [FindingLabel.FREQUENT_INTERRUPTIONS] if flagged else []
     )
 
 
@@ -169,7 +169,7 @@ def test_distress_phrases_match_words_not_tone(text: str, matches: bool) -> None
     findings = analyze([_talk("A", 3, 5, text)])
 
     assert [finding.label for finding in findings] == (
-        [FindingLabel.explicit_distress_phrase] if matches else []
+        [FindingLabel.EXPLICIT_DISTRESS_PHRASE] if matches else []
     )
 
 

@@ -199,12 +199,7 @@ behind both extras publish wheels: onnxruntime (faster-whisper) and torchcodec
 
 ## Contract boundary
 
-`src/astra_audio/server_contract.py` is generated from the server's
-`contract/openapi.json`. Regenerate it after a contract change with:
-
-```sh
-mise run lab:audio:generate-contract
-```
-
-The runner validates the post body as the generated `NewModelRun` model before
-HTTPX sends it. The server owns persistence, finding IDs and alert creation.
+The lab imports the payload models from the `astra_contract` package in
+[`contract/`](../contract), which the server imports too. The runner validates
+the post body as `NewModelRun` before HTTPX sends it. The server owns
+persistence, finding IDs and alert creation.

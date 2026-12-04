@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from astra.app import create_app
-from astra.contract import DeviceSample, MissingReason, PpgContact
+from astra_contract import DeviceSample, MissingReason, PpgContact
 
 FIRMWARE_LINE = (
     '{"schema_version":"1.0","device_id":"astra-01","seq":101,"uptime_ms":101000,'

@@ -6,15 +6,15 @@ functions. Every other role sees everything and never reaches this module.
 
 from datetime import datetime
 
-from astra.contract import (
+from astra.hub import Message
+from astra.store import Store
+from astra_contract import (
     DeviceStatusMessage,
     InsightMessage,
     ModelRun,
     ModelRunMessage,
     TelemetryMessage,
 )
-from astra.hub import Message
-from astra.store import Store
 
 
 def owns_device(store: Store, device_id: str, member_id: str, at: datetime) -> bool:

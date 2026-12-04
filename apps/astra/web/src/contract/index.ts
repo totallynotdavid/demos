@@ -26,7 +26,6 @@ export type AssessmentFinding = Schemas["AssessmentFinding"];
 export type AssessmentSignal = Schemas["AssessmentSignal"];
 export type CrewAssessment = Schemas["CrewAssessment"];
 export type CrewRole = Schemas["CrewRole"];
-export type FindingKind = Schemas["FindingKind"];
 export type FindingLabel = Schemas["FindingLabel"];
 export type FindingPatch = Schemas["FindingPatch"];
 export type Modality = Schemas["Modality"];

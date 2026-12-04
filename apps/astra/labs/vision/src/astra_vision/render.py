@@ -2,7 +2,8 @@ import importlib
 from pathlib import Path
 from typing import Any
 
-from astra_vision.server_contract import NewFinding
+from astra_contract import NewFinding
+
 from astra_vision.track import PoseTrack
 
 _CONNECTIONS = (

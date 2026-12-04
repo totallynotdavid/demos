@@ -1,0 +1,5 @@
+{
+  "name": "astra",
+  "compatibility_date": "2026-11-11",
+  "assets": { "directory": "web/dist-site" },
+}

@@ -1,9 +1,9 @@
 # Contract
 
 Schema version `1.0`. The models in
-[`server/src/astra/contract.py`](../server/src/astra/contract.py) are the
-source; this page describes them. Times are UTC ISO 8601. Every unit is in the
-field name.
+[`astra_contract`](../contract/src/astra_contract/__init__.py) are the source;
+this page describes them. Times are UTC ISO 8601. Every unit is in the field
+name.
 
 ## Serial line
 

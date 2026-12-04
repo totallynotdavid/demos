@@ -28,8 +28,8 @@ from urllib.request import Request, urlopen
 
 from pydantic import AwareDatetime, BaseModel
 
-from astra.contract import PublicProfile
 from astra.store import NasaImport, Store
+from astra_contract import PublicProfile
 
 SEARCH_ENDPOINT = "https://images-api.nasa.gov/search"
 ASSET_HOST = "images-assets.nasa.gov"

@@ -205,6 +205,7 @@ name = "astra-audio"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "astra-contract" },
     { name = "httpx" },
     { name = "pydantic" },
 ]
@@ -228,6 +229,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "astra-contract", editable = "../../contract" },
     { name = "av", marker = "extra == 'transcribe'", specifier = ">=16,<19" },
     { name = "faster-whisper", marker = "extra == 'transcribe'", specifier = ">=1.2,<2" },
     { name = "httpx", specifier = ">=0.28,<1" },
@@ -243,6 +245,17 @@ dev = [
     { name = "pytest", specifier = ">=8.3,<10" },
     { name = "ruff", specifier = ">=0.9,<1" },
 ]
+
+[[package]]
+name = "astra-contract"
+version = "0.1.0"
+source = { editable = "../../contract" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pydantic", specifier = ">=2.14.3" }]
 
 [[package]]
 name = "attrs"

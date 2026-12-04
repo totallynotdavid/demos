@@ -1,5 +1,4 @@
 [tools]
-bun = "1.4.5"
 python = "3.15.2"
 uv = "0.13.12"
 
@@ -51,7 +50,10 @@ depends = ["lint:*"]
 
 [tasks."lint:python"]
 dir = "server"
-run = ["uv run ruff check --no-fix .", "uv run ruff format --check ."]
+run = [
+  "uv run ruff check --no-fix . ../contract",
+  "uv run ruff format --check . ../contract",
+]
 
 [tasks."lint:vision"]
 dir = "labs/vision"
@@ -67,7 +69,7 @@ run = ["bun run --cwd web lint", "bunx oxfmt --check web/src web/vite.config.ts"
 [tasks.fix]
 description = "Apply safe lint fixes and format source files"
 run = [
-  "cd server && uv run ruff check --fix . && uv run ruff format .",
+  "cd server && uv run ruff check --fix . ../contract && uv run ruff format . ../contract",
   "cd labs/vision && uv run --python 3.14 ruff check --fix . && uv run --python 3.14 ruff format .",
   "cd labs/audio && uv run --python 3.14 ruff check --fix . && uv run --python 3.14 ruff format .",
   "bunx oxfmt web/src web/vite.config.ts",
@@ -75,21 +77,31 @@ run = [
 
 [tasks.typecheck]
 description = "Typecheck the server, labs and web app"
+run = ["mise run typecheck:python", "mise run typecheck:web"]
+
+[tasks."typecheck:python"]
 run = [
   "cd server && uv run mypy",
   "cd labs/vision && uv run --python 3.14 mypy",
   "cd labs/audio && uv run --python 3.14 mypy",
-  "bun run --cwd web typecheck",
 ]
+
+[tasks."typecheck:web"]
+run = "bun run --cwd web typecheck"
 
 [tasks.test]
 description = "Run the server, lab and web test suites"
+run = ["mise run test:python", "mise run test:web"]
+
+[tasks."test:python"]
 run = [
   "cd server && uv run pytest -q",
   "cd labs/vision && uv run --python 3.14 pytest -q",
   "cd labs/audio && uv run --python 3.14 pytest -q",
-  "bun run --cwd web test",
 ]
+
+[tasks."test:web"]
+run = "bun run --cwd web test"
 
 [tasks."lab:vision"]
 description = "Run the ASTRA vision lab"
@@ -100,22 +112,6 @@ run = "uv run --python 3.14 python -m astra_vision"
 description = "Run the ASTRA audio lab"
 dir = "labs/audio"
 run = "uv run --python 3.14 python -m astra_audio"
-
-[tasks."lab:audio:generate-contract"]
-description = "Generate audio lab payload models from the server OpenAPI contract"
-dir = "labs/audio"
-run = [
-  "uvx --python 3.14 --from datamodel-code-generator==0.93.0 datamodel-codegen --input ../../contract/openapi.json --input-file-type openapi --output src/astra_audio/server_contract.py --output-model-type pydantic_v2.BaseModel --target-python-version 3.14 --disable-timestamp --formatters builtin",
-  "uv run --python 3.14 ruff format src/astra_audio/server_contract.py",
-]
-
-[tasks."lab:vision:generate-contract"]
-description = "Generate vision lab payload models from the server OpenAPI contract"
-dir = "labs/vision"
-run = [
-  "uvx --python 3.14 --from datamodel-code-generator==0.93.0 datamodel-codegen --input ../../contract/openapi.json --input-file-type openapi --output src/astra_vision/server_contract.py --output-model-type pydantic_v2.BaseModel --target-python-version 3.14 --disable-timestamp --formatters builtin",
-  "uv run --python 3.14 ruff format src/astra_vision/server_contract.py",
-]
 
 [tasks.build]
 description = "Build the web app into web/dist"
@@ -129,12 +125,24 @@ run = ["cd server && uv run python -m astra.export", "bun run --cwd web build:si
 description = "Build the static demo, then drive it in headless Chromium with no server"
 run = "bun run --cwd web test:e2e"
 
-[tasks.check]
-description = "Run every repository check without writing files"
+[tasks."check:service"]
+description = "Run the checks that `bun run check` at the repository root does not cover"
 run = [
-  "mise run lint",
-  "mise run typecheck",
-  "mise run test",
-  "mise run build",
+  "mise run lint:python",
+  "mise run lint:vision",
+  "mise run lint:audio",
+  "mise run lint:contract",
+  "mise run typecheck:python",
+  "mise run test:python",
   "mise run test:e2e",
+]
+
+[tasks.check]
+description = "Run every ASTRA check without writing files"
+run = [
+  "mise run check:service",
+  "mise run lint:web",
+  "mise run typecheck:web",
+  "mise run test:web",
+  "mise run build",
 ]

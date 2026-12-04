@@ -11,7 +11,9 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from astra.app import create_app
-from astra.contract import (
+from astra.ingest import Pipeline
+from astra.simulator import crew_lines
+from astra_contract import (
     SCHEMA_VERSION,
     Insight,
     Measurements,
@@ -23,8 +25,6 @@ from astra.contract import (
     RiskLevel,
     Source,
 )
-from astra.ingest import Pipeline
-from astra.simulator import crew_lines
 
 
 @pytest.fixture

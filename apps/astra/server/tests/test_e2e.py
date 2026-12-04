@@ -16,9 +16,9 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from astra.app import create_app
-from astra.contract import LinkStatus
 from astra.ingest import Pipeline
 from astra.simulator import lines
+from astra_contract import LinkStatus
 
 DEVICE_ID = "astra-01"
 SEED = 1

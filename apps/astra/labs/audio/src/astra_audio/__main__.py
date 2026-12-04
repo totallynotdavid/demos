@@ -5,6 +5,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from astra_contract import (
+    Modality,
+    ModelRunStatus,
+    NewFinding,
+    NewModelRun,
+    Source,
+)
+
 from astra_audio import __version__
 from astra_audio.analysis import analyze, participation
 from astra_audio.segments import (
@@ -14,13 +22,6 @@ from astra_audio.segments import (
     write_conversation,
 )
 from astra_audio.server import Server
-from astra_audio.server_contract import (
-    Modality,
-    ModelRunStatus,
-    NewFinding,
-    NewModelRun,
-    Source,
-)
 from astra_audio.simulator import SCENARIOS, simulate
 
 MODEL_NAME = "astra-audio-speech"
@@ -118,9 +119,9 @@ def _new_run(
     return NewModelRun(
         model_name=MODEL_NAME,
         model_version=version,
-        status=ModelRunStatus.completed,
+        status=ModelRunStatus.COMPLETED,
         source=source,
-        modality=Modality.audio,
+        modality=Modality.AUDIO,
         crew_member_id=None,
         scenario=scenario,
         input_duration_s=max((s.end_s for s in conversation.segments), default=0)

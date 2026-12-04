@@ -12,7 +12,6 @@ from accounts import sign_in_as_admin
 from fastapi.testclient import TestClient
 
 from astra.app import create_app
-from astra.contract import CrewMember, CrewRole
 from astra.nasa import (
     FetchError,
     LiveFetcher,
@@ -28,6 +27,7 @@ from astra.nasa import (
     snapshot_dir,
 )
 from astra.store import Store
+from astra_contract import CrewMember, CrewRole
 
 NOW = datetime(2026, 11, 11, 12, 0, tzinfo=UTC)
 ENTRIES = read_index(snapshot_dir()).entries

@@ -8,7 +8,8 @@ instead of a duplicate.
 
 from datetime import datetime
 
-from astra.contract import (
+from astra.store import Store
+from astra_contract import (
     Alert,
     AlertPriority,
     Finding,
@@ -18,7 +19,6 @@ from astra.contract import (
     Reading,
     ReasonCode,
 )
-from astra.store import Store
 
 MIN_CONFIDENCE = 0.6
 

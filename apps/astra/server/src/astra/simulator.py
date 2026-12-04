@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import get_args
 
-from astra.contract import (
+from astra_contract import (
     SCHEMA_VERSION,
     DeviceSample,
     MeasurementName,

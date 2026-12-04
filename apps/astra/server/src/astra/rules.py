@@ -8,7 +8,7 @@ from enum import Enum, auto
 from statistics import median
 from typing import Final
 
-from astra.contract import (
+from astra_contract import (
     SCHEMA_VERSION,
     Insight,
     Method,

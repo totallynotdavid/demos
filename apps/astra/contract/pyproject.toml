@@ -1,0 +1,16 @@
+[project]
+name = "astra-contract"
+version = "0.1.0"
+description = "The ASTRA data contract as Pydantic models"
+# The labs stop at Python 3.14, so this package must not need more.
+requires-python = ">=3.14"
+dependencies = [
+    "pydantic>=2.14.3",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+extend = "../server/pyproject.toml"

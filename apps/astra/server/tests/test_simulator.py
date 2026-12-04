@@ -3,7 +3,6 @@ import random
 
 import pytest
 
-from astra.contract import DeviceSample, MissingReason, PpgContact
 from astra.simulator import (
     MOTION_RANGE_M_S2,
     SCENARIOS,
@@ -14,6 +13,7 @@ from astra.simulator import (
     main,
     samples,
 )
+from astra_contract import DeviceSample, MissingReason, PpgContact
 
 SEED = 7
 BASELINE_SAMPLES = 120

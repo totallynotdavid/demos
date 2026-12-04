@@ -1,8 +1,7 @@
 from typing import Any, cast
 
 import httpx
-
-from astra_audio.server_contract import LoginRequest, NewModelRun
+from astra_contract import LoginRequest, NewModelRun
 
 
 class ServerError(RuntimeError):

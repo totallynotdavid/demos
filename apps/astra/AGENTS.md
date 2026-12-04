@@ -5,10 +5,10 @@ Read [docs/architecture.md](docs/architecture.md) for the code map and
 
 ## The contract
 
-- [`server/src/astra/contract.py`](server/src/astra/contract.py) is the only
-  definition of a payload. Change it there, then run `mise run generate` and
-  commit the regenerated `contract/openapi.json` and `web/src/contract/api.ts`.
-  Never edit those two files by hand.
+- [`contract/src/astra_contract`](contract/src/astra_contract/__init__.py) is
+  the only definition of a payload. Change it there, then run
+  `mise run generate` and commit the regenerated `contract/openapi.json` and
+  `web/src/contract/api.ts`. Never edit those two files by hand.
 - A measurement a sensor could not give is `null` with a reason in `missing`.
   Never send or store `0` in its place.
 - Every reading carries its `source`. Never show a `REPLAY`, `HISTORICAL` or

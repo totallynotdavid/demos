@@ -5,7 +5,8 @@ together.
 
 | Path                                                  | Owns                                                          |
 | ----------------------------------------------------- | ------------------------------------------------------------- |
-| [`server/`](../server)                                | The contract models and the API. Python, run with uv.         |
+| [`contract/src/`](../contract/src)                    | The contract models, shared by the server and the labs.       |
+| [`server/`](../server)                                | The API. Python, run with uv.                                 |
 | [`web/`](../web)                                      | The dashboard. React, Vite and Tailwind, run with Bun.        |
 | [`contract/openapi.json`](../contract/openapi.json)   | The OpenAPI document generated from the server models.        |
 | [`tools/contract/`](../tools/contract)                | The generator that turns the OpenAPI document into web types. |
@@ -13,7 +14,7 @@ together.
 
 ## The contract
 
-[`server/src/astra/contract.py`](../server/src/astra/contract.py) defines every
+[`astra_contract`](../contract/src/astra_contract/__init__.py) defines every
 payload as a Pydantic model: the serial line (`DeviceSample`), the stored
 reading (`Reading`), the analysis (`Insight`), events, statuses and the
 WebSocket messages (`SocketMessage`). [contract.md](contract.md) describes them.

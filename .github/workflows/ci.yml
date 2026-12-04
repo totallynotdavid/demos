@@ -46,7 +46,8 @@ jobs:
       - run: |
           mise exec -- bun run --cwd web playwright-core install-deps chromium
 
-      - run: mise run check
+      # The `check` job covers the web app through the root workspace.
+      - run: mise run check:service
 
   image:
     runs-on: ubuntu-latest

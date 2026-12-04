@@ -2,7 +2,8 @@ import sqlite3
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from astra.contract import (
+from astra.store import Store
+from astra_contract import (
     SCHEMA_VERSION,
     EventKind,
     Insight,
@@ -16,7 +17,6 @@ from astra.contract import (
     Severity,
     Source,
 )
-from astra.store import Store
 
 T0 = datetime(2026, 1, 1, tzinfo=UTC)
 

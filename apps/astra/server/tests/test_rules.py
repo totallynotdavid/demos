@@ -8,7 +8,8 @@ from pathlib import Path
 import pytest
 
 from astra.analysis import ML_TIMEOUT_S, MlModel, new_analyzer
-from astra.contract import (
+from astra.rules import RULES_VERSION
+from astra_contract import (
     Insight,
     Measurements,
     Method,
@@ -19,7 +20,6 @@ from astra.contract import (
     RiskLevel,
     Source,
 )
-from astra.rules import RULES_VERSION
 
 B = ReasonCode.BASELINE_PENDING
 

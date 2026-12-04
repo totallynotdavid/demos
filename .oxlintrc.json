@@ -15,9 +15,6 @@
     "unicorn/no-new-array": "off"
   },
   "ignorePatterns": [
-    "**/.agents/**",
-    "**/.claude/**",
-    "**/.devin/**",
     "apps/asistencia/test/fixtures/**",
     "apps/cronbach-lab/results/**"
   ],

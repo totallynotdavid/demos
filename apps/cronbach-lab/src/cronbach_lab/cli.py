@@ -16,12 +16,12 @@ def main(argv=None):
     run = commands.add_parser(
         "run", help="run every scenario; write CSV, PNGs, findings.md, datasets and workbooks"
     )
-    run.add_argument("--out", type=Path, default=Path("results"))
+    run.add_argument("--out", type=Path, default=Path("out"))
     run.add_argument("--reps", type=int, default=1000, help="replicates per setting")
     run.add_argument("--seed", type=int, default=1)
 
     data = commands.add_parser("datasets", help="write only the R cross-check datasets")
-    data.add_argument("--out", type=Path, default=Path("results/datasets"))
+    data.add_argument("--out", type=Path, default=Path("out/datasets"))
     data.add_argument("--seed", type=int, default=1)
 
     args = parser.parse_args(argv)

@@ -3,8 +3,8 @@
 ## Install
 
 The project requires Python 3.11 or newer and uses
-[uv](https://docs.astral.sh/uv/) to install its dependencies. The repository's
-`mise.toml` pins Python 3.14.8 and uv 0.12.21 for contributors who use mise.
+[uv](https://docs.astral.sh/uv/) to install its dependencies.
+[`mise.toml`](../mise.toml) pins the versions for contributors who use mise.
 
 ```sh
 uv sync
@@ -28,7 +28,7 @@ uv run cronbach-lab run --out "$TMPDIR/cronbach-lab-run" --reps 100 --seed 7
 `--reps` is the requested number of simulated samples for a scenario setting.
 Most settings use that count; `bootstrap_interval` uses `max(reps // 5, 1)`. For
 `run`, `--seed` initializes separate NumPy generators for the scenario results
-and dataset generation. The default output directory is `results/`.
+and dataset generation. The default output directory is `out/`.
 
 See all flags with:
 
@@ -45,8 +45,8 @@ without running scenarios, plots, findings, or workbooks:
 uv run cronbach-lab datasets --out "$TMPDIR/cronbach-lab-datasets" --seed 1
 ```
 
-The default directory is `results/datasets/`. Use the same seed when comparing
-two generated datasets.
+The default directory is `out/datasets/`. Use the same seed when comparing two
+generated datasets.
 
 ## Compare Python with R
 

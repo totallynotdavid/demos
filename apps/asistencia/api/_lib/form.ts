@@ -13,6 +13,9 @@ export interface FormInfo {
   noOption: string;
 }
 
+// What `GET /api/form` tells the pages.
+export type FormMeta = Pick<FormInfo, "title" | "heading" | "details">;
+
 const SHORT_TEXT = 0;
 const MULTIPLE_CHOICE = 2;
 const DROPDOWN = 3;

@@ -26,19 +26,19 @@ docs/                 this manual
 The folder name and the package name differ for some apps. `bun run --filter`
 takes the package name.
 
-| Folder         | Package                   | Stack                       | Entry points                                 |
-| -------------- | ------------------------- | --------------------------- | -------------------------------------------- |
-| asistencia     | `asistencia-site`         | Vite, TypeScript            | `index.html`, `panel/index.html`, `api/*.ts` |
-| astra          | `astra`                   | Python, uv, React, ESP32    | `server/src`, `web/src`, `firmware`          |
-| blog           | `another-blog`            | SvelteKit, Svelte 5, mdsvex | `src/routes`                                 |
-| calendario     | `calendario`              | Vite, TypeScript            | `src/main.ts` (page), `src/core` (generator) |
-| caserita       | `caserita`                | Bun workspace, Hono, Worker | `server/src`, `web/src`                      |
-| cronbach-lab   | —                         | Python, uv, pytest, R       | `src/cronbach_lab`, `r/crosscheck.R`         |
-| dev3pack2      | `plena-react-starter-app` | Vite, React, Tailwind       | `src/main.tsx`                               |
-| dokploy-status | `dokploy-status`          | Bun, no dependencies        | `src/index.ts`                               |
-| postcard       | `a-nice-postcard`         | Vite, React, Tailwind       | `src/index.tsx` (the Vite root is `src`)     |
-| starred-search | `starred-search`          | Vite, React, Tailwind       | `src/main.tsx`                               |
-| tim-apple      | `tim-apples`              | SvelteKit, Svelte 5, Sass   | `src/routes`                                 |
+| Folder         | Package           | Stack                       | Entry points                                 |
+| -------------- | ----------------- | --------------------------- | -------------------------------------------- |
+| asistencia     | `asistencia-site` | Vite, TypeScript            | `index.html`, `panel/index.html`, `api/*.ts` |
+| astra          | `astra`           | Python, uv, React, ESP32    | `server/src`, `web/src`, `firmware`          |
+| blog           | `another-blog`    | SvelteKit, Svelte 5, mdsvex | `src/routes`                                 |
+| calendario     | `calendario`      | Vite, TypeScript            | `src/main.ts` (page), `src/core` (generator) |
+| caserita       | `caserita`        | Bun workspace, Hono, Worker | `server/src`, `web/src`                      |
+| cronbach-lab   | —                 | Python, uv, pytest, R       | `src/cronbach_lab`, `r/crosscheck.R`         |
+| dev3pack2      | `dev3pack2`       | Vite, React, Tailwind       | `src/main.tsx`                               |
+| dokploy-status | `dokploy-status`  | Bun, no dependencies        | `src/index.ts`                               |
+| postcard       | `a-nice-postcard` | Vite, React, Tailwind       | `src/index.tsx` (the Vite root is `src`)     |
+| starred-search | `starred-search`  | Vite, React, Tailwind       | `src/main.tsx`                               |
+| tim-apple      | `tim-apples`      | SvelteKit, Svelte 5, Sass   | `src/routes`                                 |
 
 Each app's readme describes what it does and how its code is organised.
 `dokploy-status` also has a [manual](../apps/dokploy-status/docs/readme.md).

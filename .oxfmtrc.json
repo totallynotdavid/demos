@@ -4,10 +4,6 @@
   "sortImports": true,
   "svelte": true,
   "ignorePatterns": [
-    "**/.agents/**",
-    "**/.claude/**",
-    "**/.devin/**",
-    "**/skills-lock.json",
     "**/*.svg",
     "**/*.toml",
     "apps/asistencia/test/fixtures/**",

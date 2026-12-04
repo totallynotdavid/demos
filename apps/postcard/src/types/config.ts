@@ -23,6 +23,7 @@ export interface PostcardConfig {
 export interface PostcardContent {
   title: string;
   subtitle: string;
+  established: string;
   services: string[];
   contact: {
     address: string[]; // array allows for multi-line formatting

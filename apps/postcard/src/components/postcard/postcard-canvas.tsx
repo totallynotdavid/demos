@@ -40,13 +40,12 @@ export function PostcardCanvas({
 
   return (
     <div
-      id="postcard-export-target"
       style={{
         width: config.dimensions.width,
         height: config.dimensions.height,
         ...dynamicStyles,
       }}
-      className="bg-white shadow-2xl transition-all duration-300 relative transition-preview isolate overflow-hidden"
+      className="bg-white shadow-2xl transition-all duration-300 motion-reduce:transition-none relative isolate overflow-hidden print:shadow-none print:transition-none"
     >
       <LayoutComponent content={content} />
 

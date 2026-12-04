@@ -12,11 +12,11 @@ bun run test   # run the tests
 bun run build  # build to dist/
 ```
 
-In the page, pick a year (2024 to 2030), add workers by name and press "Generar
-horario". Each worker gets a calendar. The seed comes from the worker's name and
-the year, so the same name and year always give the same calendar. "Guardar
-configuración" stores the year and the names in `localStorage` under
-`calendario:config`. The page passes no holidays.
+In the page, pick a year (the current one by default), add workers by name and
+press "Generar horario". Each worker gets a calendar. The seed comes from the
+worker's name and the year, so the same name and year always give the same
+calendar. "Guardar configuración" stores the year and the names in
+`localStorage` under `calendario:config`. The page passes no holidays.
 
 ## Rules
 

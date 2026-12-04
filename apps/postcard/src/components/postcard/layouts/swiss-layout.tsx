@@ -29,14 +29,14 @@ export function SwissLayout({ content }: SwissLayoutProps) {
           <h3 className="text-xs font-bold uppercase mb-4 opacity-50">
             Treatment menu
           </h3>
-          <ul className="space-y-1">
-            {content.services.slice(0, 5).map((service, i) => (
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+            {content.services.map((service, i) => (
               <li
                 key={i}
-                className="text-sm font-medium flex items-center justify-between"
+                className="text-xs font-medium flex items-center gap-1.5"
               >
-                <span>{service}</span>
                 <span className="text-[10px] opacity-50">+</span>
+                <span>{service}</span>
               </li>
             ))}
           </ul>

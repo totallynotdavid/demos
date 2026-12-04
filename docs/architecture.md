@@ -50,11 +50,11 @@ runs `bun run --filter '*' <script>` for `typecheck`, `test` and `build`, so it
 runs the script of that name in every app that has one and skips the rest. An
 app opts in by defining the script in its `package.json`:
 
-| Script      | Defined by                                                                                 |
-| ----------- | ------------------------------------------------------------------------------------------ |
-| `typecheck` | every app                                                                                  |
-| `test`      | `asistencia`, `calendario`, `dokploy-status` (`bun test`), `starred-search` (`vitest run`) |
-| `build`     | every app except `dokploy-status`, which runs from source                                  |
+| Script      | Defined by                                                                                         |
+| ----------- | -------------------------------------------------------------------------------------------------- |
+| `typecheck` | every app                                                                                          |
+| `test`      | `asistencia`, `blog`, `calendario`, `dokploy-status` (`bun test`), `starred-search` (`vitest run`) |
+| `build`     | every app except `dokploy-status`, which runs from source                                          |
 
 `lint` and `fix` run once over the whole repository, not per app. `lint` runs
 `oxlint` and `oxfmt --check`. `fix` applies `oxlint`'s safe fixes and formats

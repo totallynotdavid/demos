@@ -29,6 +29,6 @@ bun run build    # build to dist/
 - **View**: zoom from 50% to 150% and a toggle for the print texture
   ([`view-toolbar.tsx`](src/components/editor/view-toolbar.tsx)).
 - **Export PDF**: sets the page title to the card title and opens the browser's
-  print dialog. Choose "Save as PDF".
+  print dialog. Choose "Save as PDF". The page is the card's size.
 
 The Vite root is `src`, so `index.html` is at `src/index.html`.

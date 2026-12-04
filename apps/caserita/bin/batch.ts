@@ -8,7 +8,7 @@ import { Store } from "../src/store.ts";
 
 const [entrada, salida] = process.argv.slice(2);
 if (!entrada || !salida) {
-  console.error("Uso: node server/bin/batch.ts <entrada.csv> <salida.csv>");
+  console.error("Uso: node bin/batch.ts <entrada.csv> <salida.csv>");
   process.exit(2);
 }
 

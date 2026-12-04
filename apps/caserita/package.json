@@ -3,13 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit && tsc --noEmit -p web",
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "web:dev": "cd web && bunx wrangler dev -c wrangler.dev.jsonc -c dev/wrangler.jsonc --port 8799",
-    "web:deploy": "cd web && sed \"s/VPC_SERVICE_ID/$VPC_SERVICE_ID/\" wrangler.jsonc > wrangler.deploy.jsonc && bunx wrangler deploy -c wrangler.deploy.jsonc",
-    "eval": "node server/bin/eval.ts",
-    "deploy:server": "docker compose --env-file \"${CASERITA_ENV_FILE:-../../../caserita.env}\" up -d --build",
-    "deploy:web": "cd web && bunx wrangler deploy"
+    "eval": "node bin/eval.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "baileys": "7.0.2",
+    "hono": "4.13.23",
+    "openai": "7.69.0",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

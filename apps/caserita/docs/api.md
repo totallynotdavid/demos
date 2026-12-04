@@ -1,8 +1,8 @@
 # HTTP API
 
-The routes are in [`app.ts`](../server/src/app.ts), started by
-[`server.ts`](../server/src/server.ts). Every route belongs to one account: Doña
-Rosa's week.
+The routes are in [`app.ts`](../src/app.ts), started by
+[`server.ts`](../src/server.ts). Every route belongs to one account: Doña Rosa's
+week.
 
 ## Rows
 
@@ -39,7 +39,7 @@ Voice note, as `multipart/form-data` with an `audio` file and an optional `id`:
 curl -s localhost:8787/api/mensaje -F 'audio=@nota.ogg;type=audio/ogg'
 ```
 
-[`transcribe.ts`](../server/src/transcribe.ts) transcribes the audio (Groq
+[`transcribe.ts`](../src/transcribe.ts) transcribes the audio (Groq
 `whisper-large-v3`, Spanish) and the text is then handled like any message.
 Accepted types: webm, ogg (Opus), mp4, m4a, mp3, wav and flac, up to 25 MB. A
 `codecs=` parameter on the type is ignored.
@@ -124,7 +124,9 @@ clear is therefore booked again.
 
 ## `GET /api/resumen`
 
-The week's totals as strings in soles: `ventas`, `cobros_fiado`, `gastos`,
-`flujo_semanal`, `fiado_abierto`, the `pendientes` rows, and `estimacion` with
-`flujo_mensual`, `cuota` (`null` when there is none) and the `explicacion` text.
-The rules are in [the payment estimate](rules.md#payment-estimate).
+`texto` is the summary in plain Spanish, the same sentences a chat gets. The
+rest are the week's totals as strings in soles: `ventas`, `cobros_fiado`,
+`gastos`, `flujo_semanal`, `fiado_abierto`, the `pendientes` rows, and
+`estimacion` with `flujo_mensual`, `cuota` (`null` when there is none) and the
+`explicacion` text. The rules are in
+[the payment estimate](rules.md#payment-estimate).

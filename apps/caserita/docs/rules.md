@@ -1,8 +1,8 @@
 # Business rules
 
 What Caserita records and how it counts. The code is in
-[`book.ts`](../server/src/book.ts). The answer key it must match is
-[`ejemplos_respuestas.csv`](../server/fixtures/ejemplos_respuestas.csv).
+[`book.ts`](../src/book.ts). The answer key it must match is
+[`ejemplos_respuestas.csv`](../fixtures/ejemplos_respuestas.csv).
 
 ## Row types
 
@@ -65,7 +65,7 @@ loan approval. Caserita never promises or approves a loan.
 ## Row names
 
 The answer key fixes how a row is named. The reading prompt in
-[`prompt.ts`](../server/src/prompt.ts) teaches the model these forms.
+[`prompt.ts`](../src/prompt.ts) teaches the model these forms.
 
 | Case                            | `producto`                                                                                                                          |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |

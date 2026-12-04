@@ -50,15 +50,14 @@ bun run eval
 It reads the 30 example messages with the real model and compares the rows with
 the answer key. It prints each mismatched row, the score and the weekly cash
 flow, and exits non-zero below full marks. On full marks it records the
-extractions in `server/fixtures/extracciones.json`, which the offline test
-replays.
+extractions in `fixtures/extracciones.json`, which the offline test replays.
 
 ## Process a CSV
 
 Run this from `apps/caserita`:
 
 ```sh
-node server/bin/batch.ts server/fixtures/ejemplos_mensajes.csv salida.csv
+node bin/batch.ts fixtures/ejemplos_mensajes.csv salida.csv
 ```
 
 The input has the columns `id_mensaje,dia,mensaje`. The messages are processed
@@ -70,25 +69,20 @@ in order as one week, in memory, and `salida.csv` gets the columns
 Run this from `apps/caserita`:
 
 ```sh
-node server/src/server.ts
+bun run start
+```
+
+It serves the chat page on `http://localhost:8787` and the API under `/api`. It
+listens on this machine only:
+
+```sh
 curl -s localhost:8787/api/mensaje -H 'content-type: application/json' \
   -d '{"texto":"vendí 3 atunes"}'
 ```
 
-Routes, request and response shapes, and the voice-note upload are in
-[the API reference](docs/api.md).
-
-## Open the chat page
-
-Run this from `apps/caserita`:
-
-```sh
-bun run web:dev
-```
-
-It serves the chat page on `http://localhost:8799`, with `/api` relayed to the
-server on port 8787. Running it for real, and deploying it, are in
-[the web channel](docs/web.md).
+The page is described in [the web channel](docs/web.md). Routes, request and
+response shapes, and the voice-note upload are in
+[the API reference](docs/api.md). Caserita is not deployed anywhere.
 
 ## Answer on WhatsApp
 

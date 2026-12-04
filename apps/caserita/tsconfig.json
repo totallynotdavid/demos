@@ -11,5 +11,5 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["server", "vitest.config.ts"]
+  "include": ["src", "bin", "test", "vitest.config.ts"]
 }

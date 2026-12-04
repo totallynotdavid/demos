@@ -3,10 +3,11 @@
 The run sheet for showing ASTRA end to end, with the board or with the
 simulator. Everything runs on one laptop; no network is needed.
 
-Run the event from the `v0.1.0` tag, the version this sheet was checked against:
+Run the event from the `astra-v0.1.0` tag, the version this sheet was checked
+against. The tag holds ASTRA at the repository root:
 
 ```sh
-git fetch --tags && git switch --detach v0.1.0 && mise run install
+git fetch --tags && git switch --detach astra-v0.1.0 && mise run install
 ```
 
 ## Start the service
@@ -130,7 +131,7 @@ curl http://127.0.0.1:8000/health
 
 ## Phase 3: the crew without a server
 
-This section is not part of the `v0.1.0` run sheet above. The
+This section is not part of the `astra-v0.1.0` run sheet above. The
 [published demo](site.md) carries the crew of four, the lab findings, the alert
 reviews and the NASA profiles in static files. It needs no board, no simulator
 and no sign-in, and the jury can only read it. Build and serve it:

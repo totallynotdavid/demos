@@ -17,6 +17,9 @@ updates:
 
   - package-ecosystem: uv
     directories:
+      - /apps/astra/labs/audio
+      - /apps/astra/labs/vision
+      - /apps/astra/server
       - /apps/cronbach-lab
     schedule:
       interval: weekly

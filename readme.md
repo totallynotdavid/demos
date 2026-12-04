@@ -1,6 +1,6 @@
 # demos
 
-Ten small demos in one workspace. Each lives in `apps/<name>`, builds on its
+Eleven small demos in one workspace. Each lives in `apps/<name>`, builds on its
 own, and shares one lockfile, one lint config and one CI run. Most are static
 front ends. `asistencia` adds serverless functions and `dokploy-status` is a Bun
 server; `cronbach-lab` is a Python and R analysis lab. Every package is private:
@@ -26,6 +26,7 @@ Bun server on port 3000 rather than a Vite app.
 | Demo                                  | What it is                                                      | Live                                    |
 | ------------------------------------- | --------------------------------------------------------------- | --------------------------------------- |
 | [asistencia](apps/asistencia)         | Attendance on a Google Form, with a live list from its Sheet.   | https://asistencia-vert.vercel.app      |
+| [astra](apps/astra)                   | Crew health monitor: ESP32 wrist sensor, Python service, React. | https://astra.empirical.workers.dev     |
 | [blog](apps/blog)                     | Static SvelteKit blog with search.                              | https://demos-blog.vercel.app           |
 | [calendario](apps/calendario)         | Work and rest calendar generator under seven rules.             | https://demos-calendario.vercel.app     |
 | [caserita](apps/caserita)             | WhatsApp bookkeeping agent for a small shop.                    |                                         |

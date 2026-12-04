@@ -3,6 +3,8 @@
   "private": true,
   "workspaces": [
     "apps/*",
+    "apps/astra/tools/contract",
+    "apps/astra/web",
     "apps/caserita/server",
     "apps/caserita/web"
   ],

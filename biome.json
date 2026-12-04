@@ -16,6 +16,7 @@
       "!**/*.md",
       "!**/*.scss",
       "!**/*.svg",
+      "!apps/astra",
       "!apps/cronbach-lab/results",
       "!apps/cronbach-lab/r",
       "!apps/cronbach-lab/src"

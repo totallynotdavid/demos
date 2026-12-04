@@ -68,6 +68,11 @@ ls .vercel/output
 `dokploy-status` is a Docker image built from the repository root, not a Vercel
 project. See its [deployment guide](../apps/dokploy-status/docs/deployment.md).
 
+## astra
+
+`astra` is not a Vercel project. Its published demo is a Cloudflare Worker that
+serves only static assets. See its [site guide](../apps/astra/docs/site.md).
+
 ## caserita
 
 `caserita` is not a Vercel project. Its Node server and Cloudflare Worker use

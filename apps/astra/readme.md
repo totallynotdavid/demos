@@ -7,6 +7,13 @@ the result on a dashboard that works without internet.
 
 ASTRA flags patterns for a person to review. It does not diagnose.
 
+Team AZRIEL built it for the NASA Space Apps space health monitoring challenge.
+It is no longer developed. Its history comes from the `totallynotdavid/astra`
+repository. The `astra-v0.1.0` tag holds the event build with ASTRA at the
+repository root.
+
+Published demo: https://astra.empirical.workers.dev
+
 ## What it does
 
 - Shows one wearer live: heart rate, contact temperature and motion, each

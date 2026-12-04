@@ -1,12 +1,14 @@
 # Architecture
 
-The repository is a Bun workspace. It includes `apps/*` plus the two nested
-caserita packages listed in `package.json`. Each folder in `apps/` is an
+The repository is a Bun workspace. It includes `apps/*` plus the nested astra
+and caserita packages listed in `package.json`. Each folder in `apps/` is an
 independent demo. The apps share tooling and nothing else: no app imports from
 another, and there is no shared package.
 
 ```text
 apps/<name>/          one demo: its own package.json, scripts and readme
+apps/astra/web        astra's React package
+apps/astra/tools/     astra's contract type generator
 apps/caserita/server  caserita's Bun server package
 apps/caserita/web     caserita's Cloudflare Worker package
 package.json          the Bun workspace and the repository's scripts
@@ -26,6 +28,7 @@ takes the package name.
 | Folder         | Package                   | Stack                       | Entry points                                 |
 | -------------- | ------------------------- | --------------------------- | -------------------------------------------- |
 | asistencia     | `asistencia-site`         | Vite, TypeScript            | `index.html`, `panel/index.html`, `api/*.ts` |
+| astra          | `astra`                   | Python, uv, React, ESP32    | `server/src`, `web/src`, `firmware`          |
 | blog           | `another-blog`            | SvelteKit, Svelte 5, mdsvex | `src/routes`                                 |
 | calendario     | `calendario`              | Vite, TypeScript            | `src/main.ts` (page), `src/core` (generator) |
 | caserita       | `caserita`                | Bun workspace, Hono, Worker | `server/src`, `web/src`                      |

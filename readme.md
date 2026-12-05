@@ -35,7 +35,6 @@ Bun server on port 3000 rather than a Vite app.
 | [dokploy-status](apps/dokploy-status) | Public server monitoring page (Bun, Docker).                    |                                         |
 | [postcard](apps/postcard)             | Postcard design editor with live preview (React).               | https://demos-postcard.vercel.app       |
 | [starred-search](apps/starred-search) | Search the READMEs of your GitHub stars (React).                | https://demos-starred-search.vercel.app |
-| [tim-apple](apps/tim-apple)           | App Store front page clone with mock data (SvelteKit).          | https://demos-tim-apple.vercel.app      |
 
 ## Documentation
 

@@ -33,7 +33,7 @@ turns that into a build.
 | Apps                                                        | `build` writes | Served as                          |
 | ----------------------------------------------------------- | -------------- | ---------------------------------- |
 | asistencia, calendario, dev3pack2, postcard, starred-search | `dist/`        | static files at `/`                |
-| blog, tim-apple (SvelteKit with `@sveltejs/adapter-static`) | `build/`       | on Vercel, `.vercel/output/static` |
+| blog (SvelteKit with `@sveltejs/adapter-static`)            | `build/`       | on Vercel, `.vercel/output/static` |
 
 `asistencia` also deploys `api/attendance.ts`, `api/form.ts` and
 `api/register.ts` as serverless functions, and builds two pages: `/` and

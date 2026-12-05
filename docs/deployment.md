@@ -30,10 +30,10 @@ command falls back to `HEAD^`, the commit before the latest one. If the base
 commit is not in Vercel's shallow clone, `git diff` exits 128 and `|| exit 1`
 turns that into a build.
 
-| Apps                                                        | `build` writes | Served as                          |
-| ----------------------------------------------------------- | -------------- | ---------------------------------- |
-| asistencia, calendario, dev3pack2, postcard, starred-search | `dist/`        | static files at `/`                |
-| blog (SvelteKit with `@sveltejs/adapter-static`)            | `build/`       | on Vercel, `.vercel/output/static` |
+| Apps                                                       | `build` writes | Served as                          |
+| ---------------------------------------------------------- | -------------- | ---------------------------------- |
+| asistencia, calendario, devproof, postcard, starred-search | `dist/`        | static files at `/`                |
+| blog (SvelteKit with `@sveltejs/adapter-static`)           | `build/`       | on Vercel, `.vercel/output/static` |
 
 `asistencia` also deploys `api/attendance.ts`, `api/form.ts` and
 `api/register.ts` as serverless functions, and builds two pages: `/` and

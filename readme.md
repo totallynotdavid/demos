@@ -31,7 +31,7 @@ Bun server on port 3000 rather than a Vite app.
 | [calendario](apps/calendario)         | Work and rest calendar generator under seven rules.             | https://demos-calendario.vercel.app     |
 | [caserita](apps/caserita)             | WhatsApp bookkeeping agent for a small shop.                    |                                         |
 | [cronbach-lab](apps/cronbach-lab)     | Python and R lab for simulated survey reliability.              |                                         |
-| [dev3pack2](apps/dev3pack2)           | DevProof, a skills roadmap with challenges (React, no backend). | https://demos-dev3pack2.vercel.app      |
+| [devproof](apps/devproof)             | Coding challenges the browser runs, with proof links (React).   | https://demos-devproof.vercel.app       |
 | [dokploy-status](apps/dokploy-status) | Public server monitoring page (Bun, Docker).                    |                                         |
 | [postcard](apps/postcard)             | Postcard design editor with live preview (React).               | https://demos-postcard.vercel.app       |
 | [starred-search](apps/starred-search) | Search the READMEs of your GitHub stars (React).                | https://demos-starred-search.vercel.app |

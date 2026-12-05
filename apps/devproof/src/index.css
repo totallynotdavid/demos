@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-background: hsl(0 0% 5%);
+  --color-foreground: hsl(0 0% 90%);
+  --color-card: hsl(0 0% 8%);
+  --color-muted-foreground: hsl(0 0% 60%);
+  --color-neon: hsl(135 55% 49%);
+  --color-blue: hsl(212 100% 67%);
+  --color-destructive: hsl(0 80% 64%);
+  --color-surface-hover: hsl(0 0% 11%);
+  --color-surface-border: hsl(0 0% 18%);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono antialiased;
+    /* Joined `!==` or `/=` read as other operators in code. */
+    font-variant-ligatures: none;
+  }
+
+  textarea,
+  input {
+    font-variant-ligatures: none;
+  }
+
+  :focus-visible {
+    @apply outline-blue outline-2 outline-offset-2;
+  }
+}
+
+@utility card {
+  @apply border-surface-border bg-card rounded-md border p-3;
+}
+
+@utility field {
+  @apply border-surface-border bg-card text-foreground w-full rounded-md border p-3 text-sm;
+}
+
+@utility button {
+  @apply bg-neon text-background cursor-pointer rounded-md px-4 py-2 text-sm font-bold disabled:cursor-wait disabled:opacity-60;
+}
+
+@utility link {
+  @apply text-blue cursor-pointer underline-offset-4 hover:underline;
+}

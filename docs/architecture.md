@@ -32,7 +32,7 @@ takes the package name.
 | calendario                                                                   | `calendario`      | Vite, TypeScript            | `src/main.ts` (page), `src/core` (generator) |
 | caserita                                                                     | `caserita`        | Node, Hono, SQLite          | `src/server.ts`, `public/`, `bin/`           |
 | cronbach-lab                                                                 | —                 | Python, uv, pytest, R       | `src/cronbach_lab`, `r/crosscheck.R`         |
-| dev3pack2                                                                    | `dev3pack2`       | Vite, React, Tailwind       | `src/main.tsx`                               |
+| devproof                                                                     | `devproof`        | Vite, React, Tailwind       | `src/main.tsx`                               |
 | dokploy-status                                                               | `dokploy-status`  | Bun, no dependencies        | `src/index.ts`                               |
 | postcard                                                                     | `a-nice-postcard` | Vite, React, Tailwind       | `src/index.tsx` (the Vite root is `src`)     |
 | starred-search                                                               | `starred-search`  | Vite, React, Tailwind       | `src/main.tsx`                               |
@@ -46,11 +46,11 @@ runs `bun run --filter '*' <script>` for `typecheck`, `test` and `build`, so it
 runs the script of that name in every app that has one and skips the rest. An
 app opts in by defining the script in its `package.json`:
 
-| Script      | Defined by                                                                                         |
-| ----------- | -------------------------------------------------------------------------------------------------- |
-| `typecheck` | every app                                                                                          |
-| `test`      | `asistencia`, `blog`, `calendario`, `dokploy-status` (`bun test`), `starred-search` (`vitest run`) |
-| `build`     | every app except `dokploy-status`, which runs from source                                          |
+| Script      | Defined by                                                                                                     |
+| ----------- | -------------------------------------------------------------------------------------------------------------- |
+| `typecheck` | every app                                                                                                      |
+| `test`      | `asistencia`, `blog`, `calendario`, `devproof`, `dokploy-status` (`bun test`), `starred-search` (`vitest run`) |
+| `build`     | every app except `dokploy-status`, which runs from source                                                      |
 
 `lint` and `fix` run once over the whole repository, not per app. `lint` runs
 `oxlint` and `oxfmt --check`. `fix` applies `oxlint`'s safe fixes and formats

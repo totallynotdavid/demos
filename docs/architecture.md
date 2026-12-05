@@ -24,22 +24,20 @@ docs/                 this manual
 The folder name and the package name differ for some apps. `bun run --filter`
 takes the package name.
 
-| Folder         | Package           | Stack                       | Entry points                                 |
-| -------------- | ----------------- | --------------------------- | -------------------------------------------- |
-| asistencia     | `asistencia-site` | Vite, TypeScript            | `index.html`, `panel/index.html`, `api/*.ts` |
-| astra          | `astra`           | Python, uv, React, ESP32    | `server/src`, `web/src`, `firmware`          |
-| blog           | `another-blog`    | SvelteKit, Svelte 5, mdsvex | `src/routes`                                 |
-| calendario     | `calendario`      | Vite, TypeScript            | `src/main.ts` (page), `src/core` (generator) |
-| caserita       | `caserita`        | Node, Hono, SQLite          | `src/server.ts`, `public/`, `bin/`           |
-| cronbach-lab   | —                 | Python, uv, pytest, R       | `src/cronbach_lab`, `r/crosscheck.R`         |
-| dev3pack2      | `dev3pack2`       | Vite, React, Tailwind       | `src/main.tsx`                               |
-| dokploy-status | `dokploy-status`  | Bun, no dependencies        | `src/index.ts`                               |
-| postcard       | `a-nice-postcard` | Vite, React, Tailwind       | `src/index.tsx` (the Vite root is `src`)     |
-| starred-search | `starred-search`  | Vite, React, Tailwind       | `src/main.tsx`                               |
-| tim-apple      | `tim-apples`      | SvelteKit, Svelte 5, Sass   | `src/routes`                                 |
-
-Each app's readme describes what it does and how its code is organised.
-`dokploy-status` also has a [manual](../apps/dokploy-status/docs/readme.md).
+| Folder                                                                       | Package           | Stack                       | Entry points                                 |
+| ---------------------------------------------------------------------------- | ----------------- | --------------------------- | -------------------------------------------- |
+| asistencia                                                                   | `asistencia-site` | Vite, TypeScript            | `index.html`, `panel/index.html`, `api/*.ts` |
+| astra                                                                        | `astra`           | Python, uv, React, ESP32    | `server/src`, `web/src`, `firmware`          |
+| blog                                                                         | `another-blog`    | SvelteKit, Svelte 5, mdsvex | `src/routes`                                 |
+| calendario                                                                   | `calendario`      | Vite, TypeScript            | `src/main.ts` (page), `src/core` (generator) |
+| caserita                                                                     | `caserita`        | Node, Hono, SQLite          | `src/server.ts`, `public/`, `bin/`           |
+| cronbach-lab                                                                 | —                 | Python, uv, pytest, R       | `src/cronbach_lab`, `r/crosscheck.R`         |
+| dev3pack2                                                                    | `dev3pack2`       | Vite, React, Tailwind       | `src/main.tsx`                               |
+| dokploy-status                                                               | `dokploy-status`  | Bun, no dependencies        | `src/index.ts`                               |
+| postcard                                                                     | `a-nice-postcard` | Vite, React, Tailwind       | `src/index.tsx` (the Vite root is `src`)     |
+| starred-search                                                               | `starred-search`  | Vite, React, Tailwind       | `src/main.tsx`                               |
+| Each app's readme describes what it does and how its code is organised.      |
+| `dokploy-status` also has a [manual](../apps/dokploy-status/docs/readme.md). |
 
 ## What the tooling expects of an app
 
@@ -65,11 +63,11 @@ changes tracked files.
   every app. Each lists the generated files, fixtures and vendored folders it
   skips. A rule that differs for some files goes in `overrides` in
   `.oxlintrc.json`.
-- **TypeScript**: each app's `tsconfig.json` extends `tsconfig.base.json`. The
-  SvelteKit apps also extend `$app/tsconfig` and typecheck with `svelte-check`.
-  The other apps typecheck with TypeScript 7. `svelte-check` and SvelteKit need
-  the TypeScript 6 API, so `blog` and `tim-apple` install `typescript@~6`, and
-  `blog` adds TypeScript 7 as `@typescript/native` for `svelte-check --tsgo`.
+- **TypeScript**: each app's `tsconfig.json` extends `tsconfig.base.json`.
+  `blog` also extends `$app/tsconfig` and typechecks with `svelte-check`. The
+  other apps typecheck with TypeScript 7. `svelte-check` and SvelteKit need the
+  TypeScript 6 API, so `blog` installs `typescript@~6` and adds TypeScript 7 as
+  `@typescript/native` for `svelte-check --tsgo`.
 - **Tools**: `mise.toml` pins `bun` and `node`. `package.json` pins `oxlint` and
   `oxfmt`.
 

@@ -1,0 +1,19 @@
+@layer vendor, theme;
+
+@import url(vendor.css) layer(vendor);
+
+@layer theme {
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+  }
+  #app.dark {
+    background: #111;
+    padding: 24px;
+  }
+
+  .dark .btn {
+    color: #fff;
+    background: #333;
+  }
+}

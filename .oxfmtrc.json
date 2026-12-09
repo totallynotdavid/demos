@@ -9,6 +9,8 @@
     "apps/asistencia/test/fixtures/**",
     "apps/astra/contract/openapi.json",
     "apps/astra/server/fixtures/**",
-    "apps/cronbach-lab/results/**"
+    "apps/cronbach-lab/results/**",
+    "apps/theme-devin/index.html",
+    "apps/theme-devin/vendor.css"
   ]
 }

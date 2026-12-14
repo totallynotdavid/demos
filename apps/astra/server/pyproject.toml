@@ -17,7 +17,7 @@ dev = [
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.4",
-    "types-pyserial>=3.5.0.20261104",
+    "types-pyserial>=3.5.0.20261206",
 ]
 
 [build-system]

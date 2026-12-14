@@ -10,9 +10,9 @@
   },
   "dependencies": {
     "@hono/node-server": "2.1.11",
-    "baileys": "7.0.2",
+    "baileys": "7.1.1",
     "hono": "5.0.0",
-    "openai": "7.69.0",
+    "openai": "7.71.0",
     "pino": "10.4.0",
     "zod": "4.6.7"
   },

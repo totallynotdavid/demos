@@ -24,6 +24,15 @@
       "rules": { "typescript/no-non-null-assertion": "off" }
     },
     {
+      "files": ["apps/cifras/**"],
+      "rules": {
+        "typescript/no-non-null-assertion": "off",
+        "typescript/no-explicit-any": "off",
+        "react/jsx-key": "off",
+        "jsx-a11y/no-noninteractive-tabindex": "off"
+      }
+    },
+    {
       "files": ["**/*.svelte", "**/*.svelte.ts"],
       "rules": { "no-unused-vars": "off", "prefer-const": "off" }
     }

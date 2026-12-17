@@ -1,0 +1,68 @@
+==Box office performance==
+<section begin=BoxOffice />
+{| class="wikitable plainrowheaders" style="text-align:center;"
+! scope="col" | Film
+! scope="col" | U.S. release date
+! scope="col" | U.S. and Canada
+! scope="col" | Other territories
+! scope="col" | Worldwide
+! scope="col" colspan="2" | All-time ranking
+! scope="col" | Budget
+! scope="col" class="unsortable" | {{abbr|Ref.|Reference}}
+|-
+! scope="col" colspan="2" |
+! scope="col" colspan="2" | U.S. and Canada
+! scope="col" | Worldwide
+! scope="col" colspan="3" |
+|-
+! scope="row" | ''[[First Film (film)#Box office|First Film]]''
+| {{#invoke:dts|main|2020|5|1}}
+| $274,286,610
+| $247,572,118
+| $521,858,728{{efn|This figure includes a later re-release.<ref name="FF" />}}
+| 145
+| 265
+| $200&nbsp;million
+| <ref name="FirstFilmBOM">{{Cite Box Office Mojo |id=1234567 |title=First Film |access-date=November 27, 2020 |archive-url=https://web.archive.org/web/20201127165355/https://www.boxofficemojo.com/title/tt1234567/ |archive-date=November 27, 2020 |url-status=live}}</ref><ref name="FirstFilmNUM">{{Cite NUM |id=First-Film |title=First Film (2020) |access-date=April 10, 2022}}</ref>
+|-
+! scope="row" | ''[[Second Film#Box office|Second Film]]''
+| {{#invoke:dts|main|2021|7|9}}
+| $183,651,655
+| $196,100,000
+| $379,751,655
+| 210
+| 300
+| $160–200&nbsp;million
+| <ref name="SecondBudget">{{Cite magazine |title=Second Film budget |url=https://example.com/budget |access-date=May 1, 2022}}</ref><ref name="SecondBOM">{{#invoke:cite|web|title=Second Film |url=https://www.boxofficemojo.com/release/rl3111421441/ |url-status=live |archive-url=https://web.archive.org/web/20241213143253/https://www.boxofficemojo.com/release/rl3111421441/ |archive-date=December 13, 2024 |access-date=January 11, 2025 |website=[[Box Office Mojo]]}}</ref>
+|-
+! scope="row" colspan="2" | '''Total'''
+| ${{val|fmt=commas|{{#expr:274286610+183651655}}}}
+| ${{val|fmt=commas|{{#expr:247572118+196100000}}}}
+| ${{val|fmt=commas|{{#expr:521858728+379751655}}}}
+| colspan="2" |
+| ${{val|fmt=commas|{{#expr:200+160}}}}–{{val|fmt=commas|{{#expr:200+200}}}}&nbsp;million
+|
+|}<section end=BoxOffice />
+== Films ==
+{{Episode table
+| title1       = ''[[First Film (film)|First Film]]''
+| date1        = {{Start date|2020|5|1}}
+| director1    = [[Director One]]
+| writer1      = [[Writer One]]
+| producer1    = [[Kevin Feige]]
+| status1      = Released
+
+| title2       = ''[[Second Film]]''
+| date2        = {{Start date|2021|7|9}}
+| director2    = [[Director Two]]
+| writer2      = [[Writer Two]]
+| producer2    = Kevin Feige
+| status2      = Released
+
+| title3       = ''[[Future Film]]''
+| date3        = {{Start date|2027|12|17}}<ref name="FutureDate" />
+| director3    = [[Director Three]]
+| writer3      = [[Writer Three]]
+| producer3    = Kevin Feige
+| status3      = In production
+}}

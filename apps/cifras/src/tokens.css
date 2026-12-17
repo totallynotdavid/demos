@@ -1,0 +1,47 @@
+/* Cifras on the @risinghq/ui theme: its own type and hue. Every token not set
+   here comes from the theme. */
+:root {
+  /* Cobalt, the ink of grid-paper notebooks: red would read as loss on neutral
+     highlights. */
+  --hue: 265;
+  /* Greys carry the cobalt too, like ruled paper. */
+  --tint: 1;
+
+  --font-body:
+    "Source Serif 4 Variable", "Source Serif 4 Variable Fallback", serif;
+  --font-display: var(--font-body);
+  /* The serif narrows with its optical size, so text at --text-2xl takes a
+     fallback scaled to the display cut. */
+  --font-large:
+    "Source Serif 4 Variable", "Source Serif 4 Large Fallback", serif;
+  --font-mono: "Departure Mono", "Departure Mono Fallback", monospace;
+
+  /* The serif reads a step larger than the theme's sans sizes. */
+  --text-sm: 0.9375rem;
+  --text-base: 1.125rem;
+  --text-2xl: 2.25rem;
+  /* The measure follows each block's own size: a lead runs wider than a cite.
+     34em is 68 of the serif's half-em digits; ch would follow the fallback's
+     wider digit until the web font loads, and the lines would rewrap. */
+  --prose-width: 34em;
+
+  /* A dense data page: a narrower frame and tighter sections than the theme. */
+  --page-width: 72rem;
+  --section-gap: var(--space-16);
+
+  /* Departure Mono is drawn on an 11 px grid. */
+  --mono-sm: 0.6875rem;
+  --mono-md: 0.8125rem;
+  --mono-lg: 1.375rem;
+  --tracking-caps: 0.1em;
+  --leading-table: 1.4;
+
+  --grid-size: 16px;
+  --grid-line: color-mix(in oklch, var(--fg) 5%, transparent);
+}
+
+@media (max-width: 39.99rem) {
+  :root {
+    --section-gap: var(--space-12);
+  }
+}

@@ -30,6 +30,7 @@ Bun server on port 3000 rather than a Vite app.
 | [blog](apps/blog)                     | Static SvelteKit blog with search.                              | https://demos-blog.vercel.app           |
 | [calendario](apps/calendario)         | Work and rest calendar generator under seven rules.             | https://demos-calendario.vercel.app     |
 | [caserita](apps/caserita)             | WhatsApp bookkeeping agent for a small shop.                    |                                         |
+| [cifras](apps/cifras)                 | Public event figures with their sources and forecasts (Solid).  | https://demos-cifras.vercel.app         |
 | [cronbach-lab](apps/cronbach-lab)     | Python and R lab for simulated survey reliability.              |                                         |
 | [devproof](apps/devproof)             | Coding challenges the browser runs, with proof links (React).   | https://demos-devproof.vercel.app       |
 | [dokploy-status](apps/dokploy-status) | Public server monitoring page (Bun, Docker).                    |                                         |

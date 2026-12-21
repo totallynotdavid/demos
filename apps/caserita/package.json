@@ -9,15 +9,15 @@
     "eval": "node bin/eval.ts"
   },
   "dependencies": {
-    "@hono/node-server": "2.1.11",
-    "baileys": "7.0.2",
-    "hono": "5.0.0",
-    "openai": "7.69.0",
+    "@hono/node-server": "2.1.12",
+    "baileys": "7.2.2",
+    "hono": "5.0.3",
+    "openai": "7.74.0",
     "pino": "10.4.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }

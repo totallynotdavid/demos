@@ -12,23 +12,23 @@
     "mock": "bun test/serve.ts"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
-    "@fontsource-variable/geist-mono": "^5.3.0",
-    "lucide-react": "^1.87.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@octokit/graphql-schema": "^16.0.0",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "fake-indexeddb": "^6.2.9",
     "graphql": "^17.1.0",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }

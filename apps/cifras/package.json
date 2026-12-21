@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.3.1",
-    "@risinghq/ui": "^0.0.5",
+    "@risinghq/ui": "^0.0.9",
     "@solidjs/web": "^2.0.4",
     "solid-js": "^2.0.4"
   },

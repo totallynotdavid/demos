@@ -5,7 +5,7 @@ description = "Local ingest, rules and API service for the ASTRA wearable"
 requires-python = ">=3.15"
 dependencies = [
     "astra-contract",
-    "fastapi>=0.162.4",
+    "fastapi>=0.168.0",
     "pydantic>=2.14.3",
     "pyserial>=3.5",
     "uvicorn[standard]>=0.54.0",
@@ -13,10 +13,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.16.0",
+    "httpx2>=2.18.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
-    "ruff>=0.17.4",
+    "ruff>=0.17.7",
     "types-pyserial>=3.5.0.20261104",
 ]
 

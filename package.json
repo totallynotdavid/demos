@@ -12,8 +12,8 @@
     "check": "bun run lint && bun run --filter '*' typecheck && bun run --filter '*' test && bun run --filter '*' build"
   },
   "devDependencies": {
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "typescript": "^7.0.2"
   }
 }

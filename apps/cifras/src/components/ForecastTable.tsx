@@ -26,7 +26,7 @@ export function ForecastTable(props: {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="forecast-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Probabilidad de cada equipo de ganar el Clausura y la temporada y de
           descender
         </caption>
@@ -68,7 +68,7 @@ export function MatchForecastTable(props: {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="forecast-matches-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Probabilidades de local, empate y visita para cada partido por jugar
         </caption>
         <thead>

@@ -111,7 +111,7 @@ export function Lede(props: { event: EventRecord; answer: Answer | null }) {
         <>
           <Meta event={props.event} title={false} />
           <h1 class="question">{props.event.title}</h1>
-          <p class="lead">{props.event.summary}</p>
+          <p class="ui-lead">{props.event.summary}</p>
         </>
       }
     >

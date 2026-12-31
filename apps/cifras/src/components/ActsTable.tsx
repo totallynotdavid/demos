@@ -137,7 +137,7 @@ export function ActsTable(props: { acts: Act[] }) {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="acts-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Actos de la gira, con la asistencia estimada y sus fuentes
         </caption>
         <thead>

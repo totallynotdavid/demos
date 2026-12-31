@@ -246,7 +246,7 @@ export function Home(props: {
   );
   return (
     <>
-      <h1 class="visually-hidden">Análisis y pronósticos</h1>
+      <h1 class="ui-visually-hidden">Análisis y pronósticos</h1>
       <For each={events}>
         {(event) => {
           if (event.kind === "temporada") {

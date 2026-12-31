@@ -1,4 +1,5 @@
 @import "@risinghq/ui/theme.css";
+@import "@risinghq/ui/theme/layout.css";
 @import "./tokens.css";
 
 @font-face {
@@ -126,7 +127,7 @@ thead th,
   border-bottom: 1px solid var(--border);
 }
 
-.masthead .page {
+.masthead .ui-page {
   display: flex;
   align-items: center;
   min-height: var(--space-16);
@@ -161,7 +162,7 @@ main {
   text-transform: uppercase;
 }
 
-.lead {
+.ui-lead {
   margin-top: var(--space-3);
   font-size: var(--text-xl);
   line-height: 1.4;
@@ -194,12 +195,12 @@ main {
   background: var(--accent-fill);
 }
 
-.section > h2 {
+.ui-section > h2 {
   padding-top: var(--space-4);
   border-top: 1px solid var(--fg);
 }
 
-:where(.section, .block) > p {
+:where(.ui-section, .block) > p {
   max-width: var(--prose-width);
 }
 
@@ -208,12 +209,12 @@ main {
  * and a wider one around figures and sub-blocks. The selectors carry no
  * specificity, so a component that needs its own gap overrides them.
  */
-:where(.section, .block) > * + * {
+:where(.ui-section, .block) > * + * {
   margin-top: var(--space-4);
 }
 
-:where(.section, .block) > * + :where(.figure, .block),
-:where(.section, .block) > :where(.figure, .block) + * {
+:where(.ui-section, .block) > * + :where(.figure, .block),
+:where(.ui-section, .block) > :where(.figure, .block) + * {
   margin-top: var(--space-8);
 }
 
@@ -296,10 +297,6 @@ thead th.num {
 
 .strong {
   font-weight: 600;
-}
-
-.stack {
-  --stack-gap: var(--space-1);
 }
 
 .acts-table {

@@ -167,7 +167,7 @@ function ForecastFigures(props: {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="forecast-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Cifras previstas para {snap().target.title} con su intervalo,
           calculadas el {day(snap().date)}
         </caption>
@@ -257,7 +257,7 @@ function Worldwide(props: { snap: McuSnapshot }) {
         </Show>
         <div class="table-scroll" tabindex="0">
           <table class="backtest-table">
-            <caption class="visually-hidden">
+            <caption class="ui-visually-hidden">
               Probabilidad de que la recaudación mundial de{" "}
               {props.snap.target.title} supere cada cifra
             </caption>
@@ -332,7 +332,7 @@ function Projections(props: { projections: Projection[]; target: string }) {
         </p>
         <div class="table-scroll" tabindex="0">
           <table class="projections-table">
-            <caption class="visually-hidden">
+            <caption class="ui-visually-hidden">
               Proyecciones publicadas del fin de semana de estreno de{" "}
               {props.target}
             </caption>
@@ -383,7 +383,7 @@ export function McuForecast(props: {
 }) {
   const snap = () => props.forecast;
   return (
-    <section class="section" aria-labelledby="pronostico">
+    <section class="ui-section" aria-labelledby="pronostico">
       <h2 id="pronostico">Pronóstico</h2>
       <p>
         Calculado el {day(snap().date)} con los {snap().filmsUsed.length}{" "}

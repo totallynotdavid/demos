@@ -123,7 +123,7 @@ export function AltitudeTable(props: { points: AltitudePoint[] }) {
   return (
     <div class="table-scroll" tabindex="0" id="altitud-tabla">
       <table class="altitude-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Puntos del local por partido en cada estadio, ordenados por altitud
         </caption>
         <thead>

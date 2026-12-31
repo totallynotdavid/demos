@@ -40,9 +40,9 @@
           date={post.date}
           slug={post.slug}
           tags={post.tags}
-          matchCount={"matchCount" in post
-            ? (post as SearchResult).matchCount
-            : 0}
+          matchCount={
+            "matchCount" in post ? (post as SearchResult).matchCount : 0
+          }
         />
       </div>
     {/each}

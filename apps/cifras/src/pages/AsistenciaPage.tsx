@@ -33,7 +33,7 @@ export function AsistenciaPage(props: { event: AsistenciaRecord }) {
     <>
       <Lede event={event} answer={papalAnswer(event)} />
       <Show when={held.length > 0}>
-        <section class="section" aria-labelledby="por-acto">
+        <section class="ui-section" aria-labelledby="por-acto">
           <h2 id="por-acto">Asistencia por acto</h2>
           <p>
             Las cifras de los actos realizados suman entre{" "}
@@ -43,14 +43,14 @@ export function AsistenciaPage(props: { event: AsistenciaRecord }) {
           <ActsChart acts={held} />
         </section>
 
-        <section class="section" aria-labelledby="por-dia">
+        <section class="ui-section" aria-labelledby="por-dia">
           <h2 id="por-dia">Asistencia por día</h2>
           <DailyChart days={days} />
           <DailyTable days={days} />
         </section>
       </Show>
 
-      <section class="section" id="actos" aria-labelledby="actos-titulo">
+      <section class="ui-section" id="actos" aria-labelledby="actos-titulo">
         <h2 id="actos-titulo">Actos</h2>
         <p>
           Cada fila dice quién dio la cifra y enlaza al informe. La cifra
@@ -62,11 +62,11 @@ export function AsistenciaPage(props: { event: AsistenciaRecord }) {
       </section>
 
       <Show when={comparison.length > 0}>
-        <section class="section" aria-labelledby="comparacion">
+        <section class="ui-section" aria-labelledby="comparacion">
           <h2 id="comparacion">Comparación con otros actos</h2>
           <div class="table-scroll" tabindex="0">
             <table class="compare-table">
-              <caption class="visually-hidden">
+              <caption class="ui-visually-hidden">
                 Asistencia a otros actos multitudinarios, con su fuente
               </caption>
               <thead>
@@ -104,12 +104,12 @@ export function AsistenciaPage(props: { event: AsistenciaRecord }) {
         </section>
       </Show>
 
-      <section class="section" aria-labelledby="metodo">
+      <section class="ui-section" aria-labelledby="metodo">
         <h2 id="metodo">Método</h2>
         <p>{event.method}</p>
       </section>
 
-      <section class="section" aria-labelledby="descargas">
+      <section class="ui-section" aria-labelledby="descargas">
         <h2 id="descargas">Descargas</h2>
         <ul class="downloads">
           <li>
@@ -125,7 +125,7 @@ export function AsistenciaPage(props: { event: AsistenciaRecord }) {
         </ul>
       </section>
 
-      <section class="section" aria-labelledby="citar">
+      <section class="ui-section" aria-labelledby="citar">
         <h2 id="citar">Cómo citar</h2>
         <p class="cite">
           {event.title}. {SITE_NAME}, actualizado el{" "}

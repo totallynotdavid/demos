@@ -88,7 +88,7 @@ export function DailyTable(props: { days: Day[] }) {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="days-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Asistencia por día y acumulada, con su rango
         </caption>
         <thead>

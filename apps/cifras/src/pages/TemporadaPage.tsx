@@ -115,7 +115,7 @@ export function TemporadaPage(props: {
 
       <Show when={forecast}>
         {(snap) => (
-          <section class="section" aria-labelledby="pronostico">
+          <section class="ui-section" aria-labelledby="pronostico">
             <h2 id="pronostico">Pronóstico</h2>
             <p>
               Probabilidades calculadas el{" "}
@@ -137,7 +137,7 @@ export function TemporadaPage(props: {
 
       <Show when={backtest}>
         {(bt) => (
-          <section class="section" aria-labelledby="acierto">
+          <section class="ui-section" aria-labelledby="acierto">
             <h2 id="acierto">Qué tan bien acierta</h2>
             <p>
               Para medir el modelo se repitió el pronóstico hacia atrás: antes
@@ -148,7 +148,7 @@ export function TemporadaPage(props: {
             </p>
             <div class="table-scroll" tabindex="0">
               <table class="backtest-table">
-                <caption class="visually-hidden">
+                <caption class="ui-visually-hidden">
                   Error del modelo y de las dos bases en las fechas pasadas del
                   Clausura
                 </caption>
@@ -209,7 +209,7 @@ export function TemporadaPage(props: {
       </Show>
 
       <Show when={scores.length > 0}>
-        <section class="section" aria-labelledby="publicados">
+        <section class="ui-section" aria-labelledby="publicados">
           <h2 id="publicados">Pronósticos publicados</h2>
           <p>
             Cada pronóstico publicado se guarda con su fecha y no se vuelve a
@@ -220,7 +220,7 @@ export function TemporadaPage(props: {
           <Show when={scored.length > 0}>
             <div class="table-scroll" tabindex="0">
               <table class="backtest-table">
-                <caption class="visually-hidden">
+                <caption class="ui-visually-hidden">
                   Puntaje de cada pronóstico publicado en los partidos jugados
                   después de su fecha
                 </caption>
@@ -296,7 +296,7 @@ export function TemporadaPage(props: {
         </section>
       </Show>
 
-      <section class="section" aria-labelledby="posiciones">
+      <section class="ui-section" aria-labelledby="posiciones">
         <h2 id="posiciones">Tabla de posiciones</h2>
         <p>
           La tabla sale de los resultados de este archivo: 3 puntos por
@@ -329,7 +329,7 @@ export function TemporadaPage(props: {
 
       <Show when={timing}>
         {(periods) => (
-          <section class="section" aria-labelledby="goles">
+          <section class="ui-section" aria-labelledby="goles">
             <h2 id="goles">Cuándo caen los goles</h2>
             <p>
               Los {formatNumber(figures.held)} partidos jugados suman{" "}
@@ -343,7 +343,7 @@ export function TemporadaPage(props: {
       </Show>
 
       <Show when={averages.length > 0}>
-        <section class="section" aria-labelledby="estadisticas">
+        <section class="ui-section" aria-labelledby="estadisticas">
           <h2 id="estadisticas">Estadísticas por equipo</h2>
           <p>
             Promedio por partido de cada equipo en los partidos que tienen
@@ -356,7 +356,7 @@ export function TemporadaPage(props: {
       </Show>
 
       <Show when={points.length > 1}>
-        <section class="section" aria-labelledby="altitud">
+        <section class="ui-section" aria-labelledby="altitud">
           <h2 id="altitud">Ventaja de local por altitud</h2>
           <p>
             En toda la temporada gana el local el {share(figures.homeWins)} de
@@ -371,7 +371,7 @@ export function TemporadaPage(props: {
         </section>
       </Show>
 
-      <section class="section" aria-labelledby="resultados">
+      <section class="ui-section" aria-labelledby="resultados">
         <h2 id="resultados">Resultados por fecha</h2>
         <p>
           Se jugaron {formatNumber(figures.held)} de los{" "}
@@ -420,7 +420,7 @@ export function TemporadaPage(props: {
         </For>
       </section>
 
-      <section class="section" aria-labelledby="metodo">
+      <section class="ui-section" aria-labelledby="metodo">
         <h2 id="metodo">Método</h2>
         <p>{event.method}</p>
         <Show when={forecast}>
@@ -457,7 +457,7 @@ export function TemporadaPage(props: {
         </ul>
       </section>
 
-      <section class="section" aria-labelledby="descargas">
+      <section class="ui-section" aria-labelledby="descargas">
         <h2 id="descargas">Descargas</h2>
         <ul class="downloads">
           <li>
@@ -476,7 +476,7 @@ export function TemporadaPage(props: {
         </p>
       </section>
 
-      <section class="section" aria-labelledby="citar">
+      <section class="ui-section" aria-labelledby="citar">
         <h2 id="citar">Cómo citar</h2>
         <p class="cite">
           {event.title}. {SITE_NAME}, actualizado el{" "}

@@ -42,7 +42,7 @@ export function TaquillaPage(props: {
         )}
       </Show>
 
-      <section class="section" aria-labelledby="en-el-tiempo">
+      <section class="ui-section" aria-labelledby="en-el-tiempo">
         <h2 id="en-el-tiempo">Taquilla en el tiempo</h2>
         <p>
           Las {figures.released} películas estrenadas de {figures.total}{" "}
@@ -59,7 +59,7 @@ export function TaquillaPage(props: {
         </div>
       </section>
 
-      <section class="section" aria-labelledby="peliculas">
+      <section class="ui-section" aria-labelledby="peliculas">
         <h2 id="peliculas">Películas</h2>
         <p>
           Todas las películas en orden de estreno. Cada cifra nominal va seguida
@@ -70,7 +70,7 @@ export function TaquillaPage(props: {
         <FilmsTable films={event.films} cpi={cpi} />
       </section>
 
-      <section class="section" aria-labelledby="metodo">
+      <section class="ui-section" aria-labelledby="metodo">
         <h2 id="metodo">Método</h2>
         <p>{event.method}</p>
         <Show when={forecast}>
@@ -129,7 +129,7 @@ export function TaquillaPage(props: {
         </ul>
       </section>
 
-      <section class="section" aria-labelledby="descargas">
+      <section class="ui-section" aria-labelledby="descargas">
         <h2 id="descargas">Descargas</h2>
         <ul class="downloads">
           <li>
@@ -148,7 +148,7 @@ export function TaquillaPage(props: {
         </p>
       </section>
 
-      <section class="section" aria-labelledby="citar">
+      <section class="ui-section" aria-labelledby="citar">
         <h2 id="citar">Cómo citar</h2>
         <p class="cite">
           {event.title}. {SITE_NAME}, actualizado el{" "}

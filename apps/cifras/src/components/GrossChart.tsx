@@ -146,7 +146,7 @@ export function GrossTable(props: { points: GrossPoint[]; dollars: number }) {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="gross-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Recaudación mundial de cada estreno en dólares de {props.dollars}
         </caption>
         <thead>

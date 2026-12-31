@@ -15,7 +15,7 @@ export function StandingsTable(props: {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="standings-table">
-        <caption class="visually-hidden">{props.caption}</caption>
+        <caption class="ui-visually-hidden">{props.caption}</caption>
         <thead>
           <tr>
             <th scope="col" class="num">

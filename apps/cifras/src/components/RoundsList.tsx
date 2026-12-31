@@ -34,7 +34,7 @@ export function RoundTable(props: {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="matches-table">
-        <caption class="visually-hidden">{props.caption}</caption>
+        <caption class="ui-visually-hidden">{props.caption}</caption>
         <thead>
           <tr>
             <th scope="col">Inicio (hora de Lima)</th>

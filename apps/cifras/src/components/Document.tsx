@@ -59,17 +59,19 @@ export function Document(props: {
         ))}
         <link rel="stylesheet" href={props.assets.stylesheet} />
       </head>
-      <body class="site">
+      <body class="ui-site">
         <header class="masthead">
-          <div class="page">
+          <div class="ui-page">
             <a class="brand" href="/" aria-label={SITE_NAME}>
               <span class="accent">Cifras</span>
             </a>
           </div>
         </header>
-        <main class="page">{props.children}</main>
+        <main class="ui-page">{props.children}</main>
         <footer class="colophon">
-          <div class="page">Cada análisis ofrece sus datos en JSON y CSV.</div>
+          <div class="ui-page">
+            Cada análisis ofrece sus datos en JSON y CSV.
+          </div>
         </footer>
       </body>
     </html>

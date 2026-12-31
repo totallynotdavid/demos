@@ -171,7 +171,7 @@ export function FilmsTable(props: { films: Film[]; cpi: CpiData }) {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="films-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Películas en orden de estreno con su recaudación nominal y real en
           dólares de {props.cpi.base} y la fuente de cada cifra
         </caption>

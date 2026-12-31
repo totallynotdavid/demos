@@ -78,7 +78,7 @@ export function GoalTimingTable(props: { periods: GoalPeriod[] }) {
   return (
     <div class="table-scroll" tabindex="0" id="goles-tabla">
       <table class="timing-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Goles por tramo de 15 minutos, local y visitante
         </caption>
         <thead>

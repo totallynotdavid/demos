@@ -10,7 +10,7 @@ export function TeamStatsTable(props: {
   return (
     <div class="table-scroll" tabindex="0">
       <table class="team-stats-table">
-        <caption class="visually-hidden">
+        <caption class="ui-visually-hidden">
           Promedio por partido de cada equipo en los partidos con estadísticas
         </caption>
         <thead>
